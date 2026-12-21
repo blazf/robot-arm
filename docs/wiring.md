@@ -1,0 +1,56 @@
+# Wiring
+
+## One-servo test
+
+Only for the small **9g servo**, with nothing attached to it.
+
+| Servo wire | Pico |
+|---|---|
+| Brown or black (GND) | GND, pin 38 |
+| Red (+5 V) | VBUS, pin 40 |
+| Orange, yellow or white (signal) | GP2, pin 4 |
+
+Pins 38 and 40 are on the right side, 3rd and 1st from the top, with the USB connector up and the chips facing you. Unplug the USB before changing any wire. If the Pico restarts when the servo moves, the servo is pulling too much: stop and use the 5 V supply.
+
+**Never power a DS3218 from the Pico.**
+
+## The full arm
+
+```
+5 V 10 A supply ── jack ─ + ── 7.5 or 10 A fuse ──▶ terminal block + ──▶ servo red wires
+                        └ − ──────────────────────▶ terminal block − ──▶ servo black/brown wires
+                                                          │
+                                                          └── Pico GND (pin 38)
+```
+
+| Joint | Signal pin | Pico physical pin |
+|---|---|---|
+| Base turn | GP2 | 4 |
+| Shoulder | GP3 | 5 |
+| Elbow | GP4 | 6 |
+| Wrist tilt | GP5 | 7 |
+
+- **Join the grounds.** Without the wire from Pico GND to the supply's minus, the servos can't read the signals.
+- **Don't join the + sides.** The Pico gets its power from the Mac's USB. The supply's +5 V goes only to the servos.
+- **Capacitors:** both across + and − at the terminal block, stripe to minus. The wrong way round they can burst.
+- **No servo power through the breadboard.** It can't carry that much current.
+- Keep the wire slack at each joint long enough for the full movement, and tie it down on both sides of the joint.
+- In the finished arm the four signal wires and the ground wire are one five-wire plug on Pico pins 3 to 7, held by a printed clip ([design notes](design.md#electronics-area-and-the-pico-plug)). The breadboard is only for testing.
+
+## First power-up, every time something was rewired
+
+1. Arm in its rest position, nothing in reach. Fingers and cables clear.
+2. Servo + disconnected: plug in the supply and measure about 5 V at the terminal block, with + and − the right way round.
+3. Unplug, connect **one** servo, plug in, and test it. Then add the next.
+4. Smell, smoke, or a servo too hot to touch: pull the supply's plug.
+
+Servos can jump when they get power, and the arm **drops** when it loses power. Park it in the rest position before unplugging.
+
+## Signals
+
+| | |
+|---|---|
+| Frequency | 50 Hz |
+| Middle | 1500 µs |
+| Safe range to start with | 1000–2000 µs |
+| Full range | often 500–2500 µs; find it carefully for each servo |

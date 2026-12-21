@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot arm viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f4f2; font-family: Helvetica, Arial, sans-serif; overflow: hidden; }
+  #bar { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+  #panel { position: absolute; bottom: 10px; left: 10px; z-index: 2; background: rgba(255,255,255,.92); border: 1px solid #bbb;
+           border-radius: 8px; padding: 10px 12px; width: 270px; font-size: 13px; }
+  #panel label { display: grid; grid-template-columns: 78px 1fr 40px; align-items: center; gap: 6px; margin: 4px 0; }
+  #panel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  #panel output { text-align: right; font-variant-numeric: tabular-nums; }
+  #poses { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  #note { color: #555; margin-top: 8px; line-height: 1.35; }
+  button { padding: 6px 10px; border: 1px solid #bbb; background: white; border-radius: 6px; cursor: pointer; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="bar">
+  <button data-v="34">3/4</button>
+  <button data-v="side">Side</button>
+  <button data-v="front">Front</button>
+  <button data-v="top">Top</button>
+  <button data-v="34r">3/4 rear</button>
+</div>
+<div id="panel">
+  <label><span><i class="dot" style="background:#cd2d28"></i>Base</span><input type="range" id="turret"><output></output></label>
+  <label><span><i class="dot" style="background:#f0aa1e"></i>Shoulder</span><input type="range" id="upper"><output></output></label>
+  <label><span><i class="dot" style="background:#2878c8"></i>Elbow</span><input type="range" id="fore"><output></output></label>
+  <label><span><i class="dot" style="background:#3ca05a"></i>Wrist</span><input type="range" id="hand"><output></output></label>
+  <div id="poses">
+    <button data-p="60,60,-70,-50">Ready</button>
+    <button data-p="0,0,0,0">Straight out</button>
+    <button data-p="0,90,0,0">Straight up</button>
+    <button data-p="0,125,-90,-35">Bent</button>
+    <button data-p="-40,25,-75,-40">Reach down</button>
+  </div>
+  <div id="note">Drag to turn the view, scroll to zoom. Each floor square is 1 cm.<br>Colours only tell the sections apart. Black parts are servos. The light green blocks behind the base are space kept for the Pico and the terminal block.</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf4f4f2);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(60, 90, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(150, 250, 200); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(-200, 100, -150); scene.add(fill);
+const grid = new THREE.GridHelper(600, 60, 0x999999, 0xd0d0cc); grid.position.y = -0.2; scene.add(grid);
+
+const Q = new URLSearchParams(location.search);
+const joints = {};                      // group name -> Object3D that turns
+const info = await (await fetch("arm.json?t=" + Date.now())).json();
+const gl = (p) => new THREE.Vector3(p[0], p[2], -p[1]);       // model (z up) -> glTF (y up)
+
+new GLTFLoader().load("arm.glb?t=" + Date.now(), (g) => {
+  const meshes = [];
+  g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  let parent = scene, before = new THREE.Vector3();
+  for (const name of info.groups) {     // each section hangs on the one before it, at its joint
+    const piv = gl(info.pivots[name]);
+    const j = new THREE.Group();
+    j.position.copy(piv).sub(before);
+    parent.add(j);
+    joints[name] = j; parent = j; before = piv;
+  }
+  for (const m of meshes) {
+    const name = (m.name.includes("__") ? m.name : m.parent.name).split("__")[0];
+    m.material = new THREE.MeshStandardMaterial({ vertexColors: !!m.geometry.attributes.color, roughness: 0.55,
+                                                   metalness: 0.05, flatShading: true });
+    m.geometry.computeVertexNormals();
+    m.position.copy(gl(info.pivots[name])).negate();
+    joints[name].add(m);
+  }
+  setPose((Q.get("p") || "60,60,-70,-50").split(",").map(Number));
+  view(location.hash.slice(1) || "34");
+});
+
+const sliders = ["turret", "upper", "fore", "hand"].map((id) => document.getElementById(id));
+for (const s of sliders) {
+  [s.min, s.max] = info.limits[s.id]; s.step = 1;
+  s.oninput = apply;
+}
+function apply() {
+  for (const s of sliders) {
+    s.nextElementSibling.textContent = s.value + "°";
+    const j = joints[s.id]; if (!j) continue;
+    const a = THREE.MathUtils.degToRad(Number(s.value));
+    if (s.id === "turret") j.rotation.y = a; else j.rotation.z = a;
+  }
+}
+function setPose(p) { sliders.forEach((s, i) => s.value = p[i]); apply(); }
+document.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => setPose(b.dataset.p.split(",").map(Number)));
+
+const D = Number(Q.get("d") || 800);
+const views = { "34": [0.8, 0.5, 0.9], side: [0, 0.05, 1], front: [1, 0.1, 0], top: [0.0001, 1, 0], "34r": [-0.9, 0.5, 0.7] };
+function view(k) {
+  const v = new THREE.Vector3(...(views[k] || views["34"])).normalize().multiplyScalar(D);
+  camera.position.copy(controls.target).add(v);
+  controls.update();
+}
+document.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => view(b.dataset.v));
+addEventListener("hashchange", () => view(location.hash.slice(1)));
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

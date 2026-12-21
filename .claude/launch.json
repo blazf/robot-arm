@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "arm-viewer",
+      "runtimeExecutable": "/Users/blazf/Projects/hobby/mars-rover/.venv-cad/bin/python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "hardware/arm"],
+      "port": 8765
+    }
+  ]
+}
