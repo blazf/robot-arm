@@ -5,17 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot arm viewer</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #f4f4f2; font-family: Helvetica, Arial, sans-serif; overflow: hidden; }
+  /* same look as the project website */
+  html, body { margin: 0; height: 100%; background: #f4f4f2; color: #1c241c; overflow: hidden;
+               font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Courier New", monospace; }
   #bar { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
-  #panel { position: absolute; bottom: 10px; left: 10px; z-index: 2; background: rgba(255,255,255,.92); border: 1px solid #bbb;
-           border-radius: 8px; padding: 10px 12px; width: 270px; font-size: 13px; }
-  #panel label { display: grid; grid-template-columns: 78px 1fr 40px; align-items: center; gap: 6px; margin: 4px 0; }
-  #panel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  #panel { position: absolute; bottom: 10px; left: 10px; z-index: 2; background: rgba(243,244,239,.94); border: 1px solid #cfd6cd;
+           padding: 10px 12px; width: 280px; max-width: calc(100% - 20px); font-size: 12px; }
+  #panel label { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 6px; margin: 4px 0; }
+  #panel .dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
   #panel output { text-align: right; font-variant-numeric: tabular-nums; }
+  #panel input { accent-color: #0a5d18; min-width: 0; }
   #poses { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-  #note { color: #555; margin-top: 8px; line-height: 1.35; }
-  button { padding: 6px 10px; border: 1px solid #bbb; background: white; border-radius: 6px; cursor: pointer; }
+  #note { color: #5d6b5d; margin-top: 8px; line-height: 1.4; font-size: 11px; }
+  button { font: 600 12px inherit; font-family: inherit; padding: 3px 8px; border: 1px solid #0a5d18; background: #f3f4ef;
+           color: #0a5d18; cursor: pointer; }
+  button:hover { background: #0a5d18; color: #f3f4ef; }
   canvas { display: block; }
+  @media (max-height: 400px) { #note { display: none; } }
 </style>
 <script type="importmap">
 { "imports": {

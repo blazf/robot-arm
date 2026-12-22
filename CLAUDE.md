@@ -13,8 +13,9 @@ Desk robot arm: 4 joints, 25 cm reach, 100 g lift, 4 × DS3218 servos, old Raspb
 - Don't print servo holders until a real servo has been measured. `hardware/arm/arm.py` is a draft from listing sizes.
 
 ## Website
-- `index.html` in the repo's top folder is the showcase page, served by GitHub Pages from the `main` branch, top folder (`.nojekyll` keeps GitHub from rebuilding it). It embeds `hardware/arm/viewer.html` and pictures from `docs/`.
-- When the status, the parts or the plan change, update the page's Progress, parts table and status line too. No names or email on the page.
+- `site/` is the build report, in the same look as blazfortuna.com (made with the `project-website` skill). `.github/workflows/pages.yml` publishes it to https://blazf.github.io/robot-arm/ on every push to `main` that changes `site/`.
+- `site/` holds copies of the 3D model, the viewer, the wiring diagram, the measuring sheets and the app pictures. After changing any of them, run `python3 site/refresh.py`.
+- When the status, the parts or the plan change, update the page's Now list, build log, parts table and sidebar too. Written as "we". No names, ages or email on the page.
 - Preview: the `website` entry in `.claude/launch.json` (port 8766).
 
 ## Working with the user

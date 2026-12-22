@@ -1,6 +1,8 @@
 # Robot arm
 
-A desk-sized, 3D-printed robot arm, built with a kid and controlled from the Mac. It ends in a flat plate for now, ready for a gripper later. Later it could ride on the [Mars rover](https://github.com/blazf/mars-rover).
+**Website:** [blazf.github.io/robot-arm](https://blazf.github.io/robot-arm/)
+
+A desk-sized, 3D-printed robot arm, built together by a parent and a kid, and controlled from the Mac. It ends in a flat plate for now, ready for a gripper later. Later it could ride on the [Mars rover](https://github.com/blazf/mars-rover).
 
 **Status (2026-12-21):** a first 3D draft of the whole arm exists, the parts are ordered, and the Mac app and Pico program are written but not yet tried on a real Pico. Nothing is printed yet.
 
@@ -31,7 +33,7 @@ Xbox controller ──▶ Mac ──USB──▶ Pico ──signal wires──�
 | [Safety](docs/safety.md) | What can hurt, the house rules, and the two ways to stop the arm |
 | [Wiring](docs/wiring.md) | The one-servo test and the full arm |
 | [Design notes](docs/design.md) | Strength numbers, sizes, printing rules, open questions |
-| [Website](index.html) | The project's showcase page, for GitHub Pages: https://blazf.github.io/robot-arm/ once Pages is switched on |
+| [Website](site/index.html) | The build report in `site/`, published at https://blazf.github.io/robot-arm/ |
 | [Mac app](docs/app.md) | The Robot Arm app: a 3D twin with a slider per joint, and how it talks to the Pico |
 | [3D draft](hardware/arm/arm.py) | The arm as a 3D model, with a [viewer](docs/design.md#3d-draft) where the joints move |
 | [CLAUDE.md](CLAUDE.md) | Instructions for Claude sessions in this folder |

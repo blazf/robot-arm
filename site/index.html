@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk robot arm: build report</title>
+<meta name="description" content="A small 3D-printed robot arm with four joints, built at home as a parent-and-kid project, with a Mac app that shows a live 3D twin.">
+<meta property="og:title" content="Desk robot arm: build report">
+<meta property="og:description" content="A small 3D-printed robot arm with four joints, built at home as a parent-and-kid project, with a Mac app that shows a live 3D twin.">
+<meta property="og:image" content="img/twin.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦾</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Desk Robot Arm</h1>
+  <p class="tagline">A parent-and-kid project · four joints, 3D-printed, driven from the Mac · December 2026</p>
+</header>
+
+<div class="container">
+<main>
+
+  <h2>Now</h2>
+  <p>We're building a small robot arm for the desk, together, one small step at a time. The whole arm is drawn in 3D, the parts are ordered, and the Mac app and the Pico program are written. Nothing is printed yet, and nothing has moved yet.</p>
+  <ul class="entries">
+    <li><b>Draw the whole arm in 3D</b> <span class="ok">[done]</span>: from the sizes in shop listings, to see the shape and check that nothing bumps into anything.</li>
+    <li><b>Order the parts</b> <span class="ok">[done]</span>: servos, power supply, wires, bearings and a stop button.</li>
+    <li><b>Move one small servo</b> [now]: the app and the Pico program are tested against a pretend Pico. Next we try them on the real Pico with a tiny servo.</li>
+    <li><b>Test a real servo and measure it</b> [next]: then the true sizes go into the 3D design.</li>
+    <li><b>Print the base and shoulder</b>: test with a stick and a 100 g weight. Nothing else is printed until this works.</li>
+    <li><b>Print the elbow, wrist and end plate</b>: and set safe limits so the arm can't hit itself or the table.</li>
+    <li><b>Drive it with an Xbox controller</b>: later a gripper, and maybe a ride on <a href="https://blazf.github.io/mars-rover/">our rover</a>.</li>
+  </ul>
+
+  <h2 id="model">Try it</h2>
+  <p>This is the real 3D model, the same one the parts will be printed from. Move a slider to turn a joint, or pick a pose. Drag to look around.</p>
+  <div class="viewer"><iframe title="3D model of the robot arm with a slider for each joint" loading="lazy" src="3d/index.html"></iframe></div>
+  <p class="muted">Colours only tell the sections apart: red base, yellow upper arm, blue forearm, green end plate. Black parts are servos. The design is a draft until real parts are measured, so please don't print from it yet.</p>
+
+  <h2 id="how">How it works</h2>
+  <p>A <b>servo</b> is a small motor that turns to an angle you tell it and then holds there. The arm has one at every joint: the base turns, the shoulder lifts, the elbow bends, and the wrist tilts a flat end plate.</p>
+<div class="flow"><b>Mac app</b> ─USB cable─▸ <b>Pico</b>
+<b>Pico</b> ─4 signal wires─▸ <b>4 servos</b>
+<b>5 V supply</b> ─fuse─stop button─▸ <b>4 servos</b></div>
+  <ul class="entries">
+    <li><b>The Mac app</b>: we move a slider, and the app sends a short line of text such as <code>J 30 60 -20 0</code>, the angle for each of the four joints.</li>
+    <li><b>The Pico</b>: a Raspberry Pi Pico, a tiny computer the size of a stick of gum. It turns the angles into signals, and speeds each joint up and slows it down gently.</li>
+    <li><b>The servos</b>: four DS3218 servos do the moving. They get their own strong 5 V power supply, because the Pico can't feed them.</li>
+  </ul>
+
+  <h2 id="app">The app and its twin</h2>
+  <p>The Mac app shows a <b>twin</b>: a copy of the arm on the screen that does what the real arm does. It's written in Swift for macOS. The Pico runs MicroPython.</p>
+  <ul class="entries">
+    <li>A slider for every joint, and saved poses.</li>
+    <li><b>Practice mode</b> when no arm is plugged in: only the picture moves.</li>
+    <li>The twin's shape comes straight from the 3D design, so when the design changes, the twin changes.</li>
+    <li>An honest limit: a hobby servo can't say where it really is. The twin shows where the Pico is <i>telling</i> it to be.</li>
+  </ul>
+
+  <h2 id="safety">Safety</h2>
+  <p>The arm is small, but each servo is strong enough to pinch a finger hard, and the arm can't feel when it's pushing against someone. So these are built in.</p>
+  <ul class="entries">
+    <li><b>Nothing moves by itself</b>: after switching on, the Pico sends nothing. A servo only starts when someone presses "Power servos" and confirms.</li>
+    <li><b>It moves slowly</b>: top speed is capped at 60° a second, in the app and again in the Pico, and every joint has limits.</li>
+    <li><b>It holds, it doesn't fall</b>: if the app closes or the cable to the Mac comes out, the arm stays where it is.</li>
+    <li><b>It can't tip over</b>: the foot is clamped to the desk edge, and later screwed to a wooden board.</li>
+  </ul>
+  <p>There are two ways to stop it:</p>
+  <ul class="entries">
+    <li><b>Space bar: freeze.</b> Every joint stops where it is and keeps holding. For "wait, not there!"</li>
+    <li><b>Red button: let go.</b> It cuts the servo power, so the arm goes limp. For when something is caught, because a limp arm lets go.</li>
+  </ul>
+  <p>We also have <a href="https://github.com/blazf/robot-arm/blob/main/docs/safety.md">nine house rules</a>, such as hands off while the servos have power, and an adult next to the red button.</p>
+
+  <h2 id="wiring">Wiring</h2>
+  <p>Red is power for the servos, black is ground, orange is the signal from the Pico to each servo. The fuse and the red stop button sit in the power line.</p>
+  <div class="wiring"><a href="img/wiring.svg"><img src="img/wiring.svg" alt="Wiring diagram: the 5 volt supply feeds a terminal block through a fuse and the stop button; the terminal block feeds four servos; the Pico sends one signal wire to each servo and shares its ground with the supply."></a></div>
+
+  <h2 id="log">Build log</h2>
+
+  <article class="entry">
+    <time>2026-12-21</time>
+    <h3>A plan, a parts list and a first 3D draft</h3>
+    <p>We started with the questions: how far should it reach (25 cm), how much should it lift (100 g), and how many joints (four). Then we wrote the plan as small steps that each end in a test, and drew the whole arm in 3D to see if the idea holds together.</p>
+    <p>The drawing uses the sizes from shop listings, so it's a draft. We ordered the parts the same day.</p>
+    <div class="gallery wide">
+      <figure><img src="img/draft.jpg" alt="First 3D draft of the arm, seen from the front." loading="lazy"><figcaption>The first draft: foot, turntable, two arm sections and an end plate</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="entry">
+    <time>2026-12-21</time>
+    <h3>A Mac app with a 3D twin</h3>
+    <p>We wrote the Mac app and the program for the Pico, and tested them against a <b>pretend Pico</b>: a small program on the Mac that behaves like the real one, so we can try everything before any motor is connected.</p>
+    <div class="gallery wide">
+      <figure><img src="img/twin.jpg" alt="The 3D twin of the arm in the Mac app: a black foot, a red turntable, a yellow upper arm, a blue forearm and a green end plate." loading="lazy"><figcaption>The twin in the app</figcaption></figure>
+      <figure><img src="img/twin-rear.jpg" alt="The twin seen from behind, with the red stop button on its yellow lid at the back corner of the foot." loading="lazy"><figcaption>From behind: the red stop button on the foot</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="entry">
+    <time>2026-12-21</time>
+    <h3>Holding it down, and a red stop button</h3>
+    <p>An arm that reaches out can tip over. We thought about weights, and chose to hold the foot down instead: two clamps on the desk edge first, a wooden board later. The foot got two clamp pads at the back corners.</p>
+    <p>We also added a real emergency stop button that cuts the servo power, and gave it a place on the foot.</p>
+    <div class="lesson"><b>What we learned:</b> with the button in the drawing, the fit check found that the arm would hit it when the shoulder leans all the way back. So the shoulder now stops at 150° instead of 180°. Better found on the screen than on the desk.</div>
+  </article>
+
+  <article class="entry">
+    <time>2026-12-21</time>
+    <h3>Measuring sheets</h3>
+    <p>Shop listings are often a little wrong. Before printing anything that holds a servo, every part gets measured for real. We made two sheets to print, with a drawing for each part and a letter for each size to fill in.</p>
+    <p><a href="measuring-sheet.pdf">The measuring sheets (PDF)</a></p>
+    <div class="gallery wide">
+      <figure><img src="img/measure-1.jpg" alt="Measuring sheet 1: the servo and its horn, with lettered sizes to fill in." loading="lazy"><figcaption>Sheet 1: the servo and its horn</figcaption></figure>
+      <figure><img src="img/measure-2.jpg" alt="Measuring sheet 2: the stop button, the terminal block and small parts." loading="lazy"><figcaption>Sheet 2: stop button, terminal block, small parts</figcaption></figure>
+    </div>
+  </article>
+
+  <h2 id="parts">Parts</h2>
+  <table>
+    <tr><th>Part</th><th>What it's for</th><th>Price</th></tr>
+    <tr><td>5 × DS3218 servo, 180°</td><td>One per joint, and a spare</td><td>$61.98</td></tr>
+    <tr><td>5 V 10 A power supply</td><td>Power for the servos</td><td>$19.99</td></tr>
+    <tr><td>Terminal block, power cable, capacitors</td><td>Sharing the power out safely</td><td>$32.97</td></tr>
+    <tr><td>Servo extension leads</td><td>Reaching the far joints</td><td>$11.99</td></tr>
+    <tr><td>608 ball bearings</td><td>So each joint is held on both sides</td><td>$6.99</td></tr>
+    <tr><td>Emergency stop button</td><td>The red button</td><td>$9.99</td></tr>
+    <tr><td>Raspberry Pi Pico, M3 screws, PLA filament</td><td>Already at home</td><td></td></tr>
+    <tr><td><b>Total so far</b></td><td></td><td><b>$143.91</b></td></tr>
+  </table>
+  <p class="muted">Full list: <a href="https://github.com/blazf/robot-arm/blob/main/docs/bom.md">bill of materials</a>.</p>
+
+  <h2 id="more">Read more</h2>
+  <ul class="entries">
+    <li><a href="https://github.com/blazf/robot-arm/blob/main/docs/plan.md">Plan</a>: the steps and what's ticked off</li>
+    <li><a href="https://github.com/blazf/robot-arm/blob/main/docs/design.md">Design notes</a>: why the arm is shaped this way</li>
+    <li><a href="https://github.com/blazf/robot-arm/blob/main/docs/app.md">The app</a>: how the Mac and the Pico talk</li>
+    <li><a href="https://github.com/blazf/robot-arm/blob/main/docs/safety.md">Safety</a>: what can hurt, and the house rules</li>
+    <li><a href="https://github.com/blazf/robot-arm/blob/main/docs/wiring.md">Wiring</a>: which wire goes where</li>
+  </ul>
+
+</main>
+
+<aside class="side"><div class="sticky">
+  <h2>Robot arm</h2>
+  <img class="photo" src="img/twin.jpg" alt="3D picture of the robot arm">
+  <div class="field"><span class="label">Joints</span>4: base, shoulder, elbow, wrist</div>
+  <div class="field"><span class="label">Reach</span>25 cm</div>
+  <div class="field"><span class="label">Lift</span>100 g</div>
+  <div class="field"><span class="label">Motors</span>4 × DS3218 servo</div>
+  <div class="field"><span class="label">Brain</span>Raspberry Pi Pico</div>
+  <div class="field"><span class="label">Control</span>Mac app with a 3D twin</div>
+  <div class="field"><span class="label">Printed plastic</span>about 520 g</div>
+  <div class="field"><span class="label">Parts so far</span>$144</div>
+  <div class="field"><span class="label">Started</span>December 2026</div>
+  <div class="links">
+    <a href="#model">Try it</a>
+    <a href="#how">How it works</a>
+    <a href="#app">The app</a>
+    <a href="#safety">Safety</a>
+    <a href="#wiring">Wiring</a>
+    <a href="#log">Build log</a>
+    <a href="#parts">Parts</a>
+    <a href="https://github.com/blazf/robot-arm">GitHub</a>
+  </div>
+</div></aside>
+</div>
+
+<footer>All code and files are on <a href="https://github.com/blazf/robot-arm">GitHub</a>. · <a href="https://blazfortuna.com">blazfortuna.com</a></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  document.querySelectorAll(".gallery img").forEach(img => img.onclick = () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("on");
+  });
+  lb.onclick = () => lb.classList.remove("on");
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+</script>
+</body>
+</html>
