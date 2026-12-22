@@ -6,14 +6,22 @@ Desk robot arm: 4 joints, 25 cm reach, 100 g lift, 4 × DS3218 servos, old Raspb
 - 4 joints: base turn, shoulder, elbow, wrist tilt. The end is a flat plate.
 - DS3218 180° servos on their own 5 V 10 A supply. The Pico runs on USB. Only the grounds are joined.
 - Servo signals on GP2, GP3, GP4, GP5 (base, shoulder, elbow, wrist). No servo board.
-- MicroPython on the Pico, Python on the Mac.
+- The foot is held down so the arm can't tip: two clamps on the desk edge to start with (the foot has clamp pads at the back corners), a wooden board of about 30 × 30 cm later (four screw holes). No weights.
+- MicroPython on the Pico (`firmware/main.py`). On the Mac a native app, Swift with SwiftUI and SceneKit (`mac/`, see `docs/app.md`). Python on the Mac only for tools, such as the CAD script and `firmware/sim.py`.
+- The app shows a 3D twin. The model comes from `hardware/arm/arm.py`, which also writes `mac/RobotArm/Resources`: after changing the model, run it and build the app again.
+- The Pico sends no pulses after power-up, the app asks before powering the servos, STOP (space bar) freezes the arm in place, and speed is capped at 60°/s in both the app and the Pico. Keep all four.
 - Don't print servo holders until a real servo has been measured. `hardware/arm/arm.py` is a draft from listing sizes.
+
+## Website
+- `index.html` in the repo's top folder is the showcase page, served by GitHub Pages from the `main` branch, top folder (`.nojekyll` keeps GitHub from rebuilding it). It embeds `hardware/arm/viewer.html` and pictures from `docs/`.
+- When the status, the parts or the plan change, update the page's Progress, parts table and status line too. No names or email on the page.
+- Preview: the `website` entry in `.claude/launch.json` (port 8766).
 
 ## Working with the user
 - It's a project with their kid: explain things simply and step by step, and define new terms.
 - Use they/them for people whose pronouns weren't given.
 - Commit when asked. Push only after a clear OK, every time.
-- Before anything moves: say what will move, and check that the arm is clear.
+- Before anything moves: say what will move, and check that the arm is clear. The house rules are in `docs/safety.md`; follow them and point to them.
 - Never put the user's email or keys in files or requests to outside services.
 
 ## Tools

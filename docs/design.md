@@ -38,7 +38,7 @@ and open <http://localhost:8765/viewer.html>. The sliders turn the four joints.
 
 Each arm section is 3 printed parts: two flat side plates and a frame between them, which is also the holder for the next servo.
 
-**The base.** The base servo stands upright in a round pedestal on a foot 160 mm wide and 210 mm long. The foot reaches further back than forward, to make room for the electronics. The turret (the red turning part) is screwed to the base servo's horn and slides on a ring on top of the pedestal, so the ring carries the arm and the servo only turns it. Two half rings under the turret hook under the pedestal's rim, so the arm can't lever the turret off. The shoulder servo lies on its side on the turret, which keeps the arm low: the shoulder shaft is 74.5 mm above the table.
+**The base.** The base servo stands upright in a round pedestal on a foot 160 mm wide and 210 mm long, 224 mm wide across the two clamp pads at the back. The foot reaches further back than forward, to make room for the electronics. The turret (the red turning part) is screwed to the base servo's horn and slides on a ring on top of the pedestal, so the ring carries the arm and the servo only turns it. Two half rings under the turret hook under the pedestal's rim, so the arm can't lever the turret off. The shoulder servo lies on its side on the turret, which keeps the arm low: the shoulder shaft is 74.5 mm above the table.
 
 **What the draft shows** (weights are estimates from the model: plastic counted as 60% solid, servos 60 g each):
 
@@ -47,17 +47,19 @@ Each arm section is 3 printed parts: two flat side plates and a frame between th
 | Width of an arm section | 61.5 mm |
 | Moving arm (3 sections with their servos) | about 320 g |
 | Shoulder load, arm straight out with 100 g | **7.0 kg·cm** of the servo's 19, close to the 6.5 guessed below |
-| Printed plastic in total | about 510 g, of which the base is 295 g |
-| Joint ranges without parts touching | base ±90°, shoulder 0–180° (flat forward, over the top, flat back), elbow ±90°, wrist ±90° |
+| Printed plastic in total | about 520 g, of which the base is 308 g |
+| Joint ranges without parts touching | base ±90°, shoulder 0–150° (flat forward, over the top, and part of the way back; flat back it would hit the stop button), elbow ±90°, wrist ±90° |
 
 The script checks that no part sits inside another, as drawn and with each joint turned in 30° steps. It checks one joint at a time. Two joints bent together can still fold the arm into itself or into the table; the limits in the Pico program have to stop that (plan, step 5).
 
-**Not drawn yet:** wires and their tie-down points, hard stops, a gripper. The electronics have a reserved area but no finished tray ([below](#electronics-area-and-the-pico-plug)). The base is a foot with 4 screw holes for a board; clamp or heavy foot is still open.
+**Stop button:** a placeholder socket (68 × 68 × 50 mm, guessed) stands at one back corner of the foot, with the bought yellow lid and red button on top. It is the spot nearest the user and furthest from the moving parts. The terminal block and Pico moved over to make room. Real sizes come when the button is measured. The fit check moves one joint at a time, so reaching back over the button with the base turned still needs a limit in the Pico's program (plan, step 5).
+
+**Not drawn yet:** wires and their tie-down points, hard stops, a gripper. The electronics have a reserved area but no finished tray ([below](#electronics-area-and-the-pico-plug)). The clamps, and the wooden board the foot is screwed to later.
 
 **Choices made in the draft, easy to change:**
 
 - The base turn uses a printed slide ring, not a ball bearing, because a 608 doesn't fit around a servo. So only 3 of the 4 bearings on the parts list are used.
-- The base is a lot of plastic (295 g). It can be hollowed out once the shape is settled. It also wants to be heavy.
+- The base is a lot of plastic (308 g). It can be hollowed out once the shape is settled, since the clamps or the wooden board keep the arm from tipping, not the base's weight.
 
 ## Electronics area and the Pico plug
 
@@ -91,7 +93,9 @@ These are a starting point, not decided.
 
 ## Measure before designing
 
-From a real servo, not from a listing:
+From a real servo, not from a listing. The **[measuring sheets](measuring-sheet.pdf)** have a drawing for every size and a line to write it on: print both pages and fill them in. Sheet 1 is the servo and its horn, sheet 2 the stop button, terminal block and small things. They are drawn by `docs/measure_sheet.py`.
+
+![Measuring sheet 1](measure-1.svg)
 
 - [ ] Body length, width, height
 - [ ] Mounting ears: height, thickness, hole spacing and hole size (standard servos often have holes for M4, so M3 screws may need washers)
@@ -105,7 +109,7 @@ From a real servo, not from a listing:
 - **The base turn rides on its own bearing**, so the shaft doesn't carry the arm's weight.
 - **Screws go into trapped M3 nuts**, not into plastic, so it comes apart easily.
 - **Print direction matters.** Printed parts split between layers, so lay the links flat.
-- **The base needs weight or a clamp**, or the arm tips over when stretched out.
+- **The foot is held down, or the arm tips over when stretched out.** Decided 2026-12-21: first with two clamps on the desk edge, later screwed to a piece of wood of about 30 × 30 cm. The foot has both built in: two flat clamp pads (44 × 32 mm) sticking out at the back corners, and four corner holes (4.5 mm, for wood screws of about 4 mm). With clamps, the back of the foot sits at the desk edge and the arm reaches into the desk.
 - Hard stops in the plastic as well as limits in the code.
 - No supports needed, if possible. Test-print the servo holder first.
 
@@ -118,6 +122,5 @@ From a real servo, not from a listing:
 
 ## Open questions
 
-- Base: clamped to the table, or a wide heavy foot?
 - Does the exact servo have a 180° version with a metal horn in stock?
 - Later, on the rover: does the size still suit its 385 × 121 mm deck?

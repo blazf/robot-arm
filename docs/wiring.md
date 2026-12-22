@@ -16,11 +16,15 @@ Pins 38 and 40 are on the right side, 3rd and 1st from the top, with the USB con
 
 ## The full arm
 
+![Wiring of the full arm](wiring.svg)
+
+The picture is drawn by `docs/wiring_diagram.py`; change the script and run it again when the wiring changes. The same thing in text:
+
 ```
-5 V 10 A supply ── jack ─ + ── 7.5 or 10 A fuse ──▶ terminal block + ──▶ servo red wires
-                        └ − ──────────────────────▶ terminal block − ──▶ servo black/brown wires
-                                                          │
-                                                          └── Pico GND (pin 38)
+5 V 10 A supply ── jack ─ + ── 7.5 or 10 A fuse ── STOP button ──▶ terminal block A (+) ──▶ servo red wires
+                        └ − ────────────────────────────────────▶ terminal block B (−) ──▶ servo black/brown wires
+                                                                        │
+                                                                        └── Pico GND
 ```
 
 | Joint | Signal pin | Pico physical pin |
@@ -30,6 +34,7 @@ Pins 38 and 40 are on the right side, 3rd and 1st from the top, with the USB con
 | Elbow | GP4 | 6 |
 | Wrist tilt | GP5 | 7 |
 
+- **A stop button the adult can reach.** The red emergency stop button sits in the plus wire, after the fuse: supply + → fuse → button terminal 1, button terminal 2 → terminal block A (+). It uses the NC contact (normally closed: current flows until the button is pushed). Pushed, it locks, the servos lose power and the arm goes limp at once; twist to release. The Pico stays on, since it runs from USB. Check with the multimeter which pair is NC before wiring ([safety](safety.md)).
 - **Join the grounds.** Without the wire from Pico GND to the supply's minus, the servos can't read the signals.
 - **Don't join the + sides.** The Pico gets its power from the Mac's USB. The supply's +5 V goes only to the servos.
 - **Capacitors:** both across + and − at the terminal block, stripe to minus. The wrong way round they can burst.

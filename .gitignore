@@ -12,3 +12,9 @@ __pycache__/
 
 # Claude Code: local settings stay local
 .claude/settings.local.json
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+mac/build/

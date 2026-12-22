@@ -10,10 +10,11 @@ Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and t
 
 - [ ] Look at what's on the Pico. It probably still has the rover's `main.py`, which drives GP2, GP3, GP6 and GP7. Replace it **before** connecting a servo.
 - [ ] Wire the servo as in [wiring: one-servo test](wiring.md#one-servo-test).
-- [ ] Pico program (MicroPython): takes text commands over USB and moves the servo gently.
-- [ ] Mac program: sends angles.
+- [x] Pico program (`firmware/main.py`): takes text commands over USB and moves the servos gently. Written and tested on the Mac with a pretend Pico; **not yet on the real Pico**.
+- [x] Mac program: the Robot Arm app (`mac/`), with a 3D twin of the arm and a slider per joint. Tested with the pretend Pico; **not yet with the real one**.
+- [ ] Put the program on the Pico, connect from the app, and move the 9g servo with the Base slider.
 
-**Done when** the Mac can move the servo to an angle, smoothly, and it stays put when commands stop.
+**Done when** the app can move the servo to an angle, smoothly, and it stays put when commands stop or the app is closed.
 
 ## 2. Order the parts
 
@@ -23,7 +24,7 @@ Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and t
 ## 3. Test the real servo and power supply
 
 - [ ] Measure the supply before connecting anything: about 5 V, + and − where expected.
-- [ ] Measure one servo and its horn, and write the sizes in [design notes](design.md#measure-before-designing).
+- [ ] Print the [measuring sheets](measuring-sheet.pdf) and fill them in: sheet 1 for one servo and its horn, sheet 2 for the stop button, terminal block and small things.
 - [ ] Put the measured sizes at the top of `hardware/arm/arm.py` and build the draft again.
 - [ ] Measure the terminal block, fuse holder and barrel jack, and draw the electronics tray with the Pico cradle ([design notes](design.md#electronics-area-and-the-pico-plug)).
 - [ ] Run one DS3218 from the supply, with the Pico on USB and the grounds joined.
@@ -35,6 +36,8 @@ Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and t
 
 - [ ] Print one servo holder first and check that the servo and horn fit.
 - [ ] Design and print the base and shoulder.
+- [ ] Measure the stop button (lid size, screw spacing, how far the contact block hangs down) and draw its real socket.
+- [ ] Clamp the foot to the desk edge with two clamps on its back pads. Later, once the spot is settled: screw it to a piece of wood, about 30 × 30 cm, with four wood screws.
 - [ ] Test with a stick as the arm: 100 g at 25 cm. Hold it for a minute and check the servo isn't getting hot.
 
 **Done when** the shoulder lifts the test weight without shaking, overheating or tipping the base. **Don't print the rest before this passes.**
@@ -46,7 +49,7 @@ Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and t
 
 ## 6. Drive it with the Xbox controller
 
-- [ ] Reuse the controller code from the rover's `mac/drive.py`.
+- [ ] Add the Xbox controller to the Robot Arm app (Apple's GameController framework; the rover's `mac/drive.py` shows which stick did what).
 - [ ] Add saved positions, and a "rest" position to park in before power-off.
 
 ## Later

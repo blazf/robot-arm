@@ -37,7 +37,8 @@ Wire joins are soldered and covered with heat-shrink tube (both at home), so no 
 
 | Part | Qty | What to look for |
 |---|---|---|
-| Black PLA | 1 spool (1 kg) | The 3D draft needs about 510 g, plus test prints. Skip only if well over 650 g is left. |
+| Black PLA | 1 spool (1 kg) | The 3D draft needs about 520 g, plus test prints. Skip only if well over 650 g is left. |
+| Clamps | 2 | Small bar clamps or C-clamps with soft pads. They must open wider than the desk top is thick plus 6 mm for the foot, and reach in about 30 mm. Needed from step 4, not before. |
 
 ## Check when the parts arrive
 
@@ -60,3 +61,9 @@ Wire joins are soldered and covered with heat-shrink tube (both at home), so no 
 | The Mac's USB for the big servos | Far too little current. |
 | MDD20A motor driver | For the rover's DC motors, not for servos. |
 | PCA9685 servo board | Fine, but not needed for 4 servos. |
+
+## Ordered later
+
+| Part | Price | Notes |
+|---|---|---|
+| APIELE emergency stop button XB2-11ZS-BOX, 1NO1NC, 10 A, with box | $9.99 | Ordered 2026-12-21. The off switch for the servo power, so no power strip or outlet switch is needed. We use the NC contact (terminals 1 and 2). The yellow lid goes onto a printed socket at the back of the foot; the black box bottom is spare. |

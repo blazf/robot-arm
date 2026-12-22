@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 1056" width="816" height="1056" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="816" height="1056" fill="white"/>
+<text x="40" y="46" text-anchor="start" font-size="24" fill="#1f2328" font-weight="700">Measuring sheet 1: the big servo</text>
+<text x="40" y="68" text-anchor="start" font-size="13" fill="#555b66" font-weight="400">DS3218 servo and its round metal horn. Each red letter on a drawing is one line in the table.</text>
+<text x="776" y="46" text-anchor="end" font-size="13" fill="#1f2328" font-weight="400">Measured by: ____________________</text>
+<text x="776" y="68" text-anchor="end" font-size="13" fill="#1f2328" font-weight="400">Date: ____________</text>
+<rect x="40" y="84" width="736" height="62" rx="8" fill="#fff8e1" stroke="#e0b84a" stroke-width="1.5"/>
+<text x="54" y="104" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">How to measure</text>
+<text x="54" y="122" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Use the calipers if we have them, a ruler if not. Write millimetres (mm) with one number after the point, like 20.3.</text>
+<text x="54" y="138" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Measure every size twice. Hole to hole means from the middle of one hole to the middle of the other.</text>
+<text x="40" y="178" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">From the side</text>
+<rect x="102" y="308" width="200" height="192" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<rect x="66" y="348" width="272" height="12" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<rect x="120" y="296" width="64" height="12" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<rect x="143" y="288" width="18" height="8" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<rect x="100" y="274" width="104" height="14" rx="3" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<text x="214" y="286" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">horn</text>
+<path d="M302,478 q26,0 30,26 t26,20" fill="none" stroke="#3a3f47" stroke-width="5"/>
+<text x="342" y="496" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">cable</text>
+<line x1="102" y1="500" x2="102" y2="532" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="302" y1="500" x2="302" y2="532" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="102" y1="526" x2="302" y2="526" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M102,526 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M302,526 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="202.0" cy="526" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="202.0" y="530.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">A</text>
+<line x1="66" y1="360" x2="66" y2="562" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="338" y1="360" x2="338" y2="562" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="66" y1="556" x2="338" y2="556" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M66,556 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M338,556 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="202.0" cy="556" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="202.0" y="560.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">D</text>
+<line x1="102" y1="274" x2="102" y2="244" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="152" y1="274" x2="152" y2="244" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="102" y1="250" x2="152" y2="250" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M102,250 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M152,250 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="127.0" cy="250" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="127.0" y="254.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">G</text>
+<line x1="152" y1="250" x2="152" y2="338" stroke="#c2261c" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="66" y1="500" x2="38" y2="500" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="66" y1="360" x2="38" y2="360" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="44" y1="500" x2="44" y2="360" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M44,360 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M44,500 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="44" cy="430.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="44" y="434.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">E</text>
+<line x1="338" y1="348" x2="362" y2="348" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="338" y1="360" x2="362" y2="360" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="356" y1="348" x2="356" y2="360" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M356,348 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M356,360 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="356" cy="332" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="356" y="336.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">F</text>
+<line x1="302" y1="500" x2="394" y2="500" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="302" y1="308" x2="394" y2="308" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="388" y1="500" x2="388" y2="308" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M388,308 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M388,500 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="388" cy="404.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="388" y="408.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">C</text>
+<line x1="204" y1="500" x2="428" y2="500" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="204" y1="274" x2="428" y2="274" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="422" y1="500" x2="422" y2="274" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M422,274 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M422,500 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="422" cy="387.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="422" y="391.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">H</text>
+<text x="40" y="606" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">From above</text>
+<rect x="100" y="640" width="272" height="100" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<line x1="136" y1="640" x2="136" y2="740" stroke="#3a3f47" stroke-width="1.2"/>
+<line x1="336" y1="640" x2="336" y2="740" stroke="#3a3f47" stroke-width="1.2"/>
+<circle cx="112" cy="665" r="9" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="112" cy="715" r="9" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="360" cy="665" r="9" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="360" cy="715" r="9" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="186" cy="690" r="52" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="186" cy="690" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="112" y1="665" x2="112" y2="610" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="360" y1="665" x2="360" y2="610" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="112" y1="616" x2="360" y2="616" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M112,616 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M360,616 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="236.0" cy="616" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="236.0" y="620.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">J</text>
+<line x1="112" y1="665" x2="68" y2="665" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="112" y1="715" x2="68" y2="715" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="74" y1="665" x2="74" y2="715" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M74,665 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M74,715 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="74" cy="690.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="74" y="694.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">K</text>
+<line x1="372" y1="640" x2="410" y2="640" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="372" y1="740" x2="410" y2="740" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="404" y1="640" x2="404" y2="740" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M404,640 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M404,740 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="404" cy="690.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="404" y="694.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">B</text>
+<line x1="368" y1="722" x2="400" y2="772" stroke="#c2261c" stroke-width="1"/>
+<circle cx="406" cy="782" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="406" y="786.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">L</text>
+<text x="40" y="820" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">The horn on its own</text>
+<circle cx="130" cy="930" r="63.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="130" cy="930" r="7" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="172" cy="930" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="88" cy="930" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="130" cy="972" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="130" cy="888" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="67" y1="930" x2="67" y2="1020" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="193" y1="930" x2="193" y2="1020" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="67" y1="1014" x2="193" y2="1014" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M67,1014 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M193,1014 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="130.0" cy="1014" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="130.0" y="1018.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">M</text>
+<line x1="88" y1="930" x2="88" y2="840" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="172" y1="930" x2="172" y2="840" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="88" y1="846" x2="172" y2="846" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M88,846 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M172,846 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="130.0" cy="846" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="130.0" y="850.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">P</text>
+<rect x="270" y="921" width="126" height="18" rx="3" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<text x="333" y="908" text-anchor="middle" font-size="12" fill="#555b66" font-weight="400">from the side</text>
+<line x1="396" y1="921" x2="424" y2="921" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="396" y1="939" x2="424" y2="939" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="418" y1="921" x2="418" y2="939" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M418,921 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M418,939 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="418" cy="905" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="418" y="909.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">N</text>
+<rect x="446" y="176" width="330" height="26" rx="4" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<text x="486" y="194" text-anchor="start" font-size="13" fill="white" font-weight="700">What to measure</text>
+<text x="716" y="194" text-anchor="middle" font-size="12" fill="white" font-weight="400">we measured</text>
+<rect x="446" y="202" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="221.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="225.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">A</text>
+<text x="486" y="220.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Body: how long</text>
+<text x="486" y="233.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 40</text>
+<line x1="676" y1="233" x2="746" y2="233" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="232" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="240" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="259.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="263.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">B</text>
+<text x="486" y="258.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Body: how wide</text>
+<text x="486" y="271.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 20</text>
+<line x1="676" y1="271" x2="746" y2="271" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="270" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="278" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="297.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="301.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">C</text>
+<text x="486" y="296.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Body: bottom to top of case</text>
+<text x="486" y="309.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 38.5</text>
+<line x1="676" y1="309" x2="746" y2="309" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="308" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="316" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="335.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="339.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">D</text>
+<text x="486" y="334.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Ear tip to ear tip</text>
+<text x="486" y="347.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 54.5</text>
+<line x1="676" y1="347" x2="746" y2="347" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="346" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="354" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="373.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="377.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">E</text>
+<text x="486" y="372.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Bottom to underside of ears</text>
+<text x="486" y="385.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 28</text>
+<line x1="676" y1="385" x2="746" y2="385" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="384" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="392" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="411.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="415.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">F</text>
+<text x="486" y="410.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How thick an ear is</text>
+<text x="486" y="423.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 2.5</text>
+<line x1="676" y1="423" x2="746" y2="423" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="422" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="430" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="449.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="453.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">G</text>
+<text x="486" y="448.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Body end to middle of shaft</text>
+<text x="486" y="461.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 10</text>
+<line x1="676" y1="461" x2="746" y2="461" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="460" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="468" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="487.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="491.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">H</text>
+<text x="486" y="486.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Bottom to top of horn (horn on)</text>
+<text x="486" y="499.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 44.5</text>
+<line x1="676" y1="499" x2="746" y2="499" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="498" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="506" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="525.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="529.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">J</text>
+<text x="486" y="524.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Hole to hole, the long way</text>
+<text x="486" y="537.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 49.5</text>
+<line x1="676" y1="537" x2="746" y2="537" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="536" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="544" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="563.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="567.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">K</text>
+<text x="486" y="562.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Hole to hole, the short way</text>
+<text x="486" y="575.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 10</text>
+<line x1="676" y1="575" x2="746" y2="575" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="574" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="582" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="601.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="605.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">L</text>
+<text x="486" y="600.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How wide a hole is</text>
+<text x="486" y="613.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 4.4</text>
+<line x1="676" y1="613" x2="746" y2="613" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="612" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="620" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="639.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="643.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">M</text>
+<text x="486" y="638.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Horn: how wide</text>
+<text x="486" y="651.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 21</text>
+<line x1="676" y1="651" x2="746" y2="651" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="650" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="658" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="677.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="681.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">N</text>
+<text x="486" y="676.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Horn: how thick</text>
+<text x="486" y="689.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="689" x2="746" y2="689" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="688" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="696" width="330" height="38" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="715.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="719.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">P</text>
+<text x="486" y="714.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Horn: hole to opposite hole</text>
+<text x="486" y="727.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 14</text>
+<line x1="676" y1="727" x2="746" y2="727" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="726" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<text x="456" y="764" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">Also find out</text>
+<text x="456" y="790" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How many screw holes does the horn have?   ______</text>
+<text x="456" y="812" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Does an M3 screw fit into a horn hole?    yes  /  no</text>
+<text x="456" y="834" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Which end does the cable come out of? Mark it with</text>
+<text x="456" y="850" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">an X on the drawing if ours is different.</text>
+<text x="456" y="884" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How heavy is one servo with its horn?   ______ g</text>
+</svg>

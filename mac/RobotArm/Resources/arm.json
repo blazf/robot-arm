@@ -1,0 +1,515 @@
+{
+ "groups": [
+  "base",
+  "turret",
+  "upper",
+  "fore",
+  "hand"
+ ],
+ "pivots": {
+  "base": [
+   0,
+   0,
+   0
+  ],
+  "turret": [
+   0,
+   0,
+   0
+  ],
+  "upper": [
+   0,
+   0,
+   74.5
+  ],
+  "fore": [
+   120.0,
+   0,
+   74.5
+  ],
+  "hand": [
+   220.0,
+   0,
+   74.5
+  ]
+ },
+ "joints": [
+  {
+   "name": "Base",
+   "group": "turret",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "min": -90,
+   "max": 90,
+   "home": 0,
+   "colour": [
+    0.803921568627451,
+    0.17647058823529413,
+    0.1568627450980392
+   ]
+  },
+  {
+   "name": "Shoulder",
+   "group": "upper",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "min": 0,
+   "max": 150,
+   "home": 90,
+   "colour": [
+    0.9411764705882353,
+    0.6666666666666666,
+    0.11764705882352941
+   ]
+  },
+  {
+   "name": "Elbow",
+   "group": "fore",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "min": -90,
+   "max": 90,
+   "home": 0,
+   "colour": [
+    0.1568627450980392,
+    0.47058823529411764,
+    0.7843137254901961
+   ]
+  },
+  {
+   "name": "Wrist",
+   "group": "hand",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "min": -90,
+   "max": 90,
+   "home": 0,
+   "colour": [
+    0.23529411764705882,
+    0.6274509803921569,
+    0.35294117647058826
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "base",
+   "group": "base",
+   "kind": "print",
+   "colour": [
+    0.23529411764705882,
+    0.24313725490196078,
+    0.26666666666666666
+   ],
+   "offset": 0,
+   "vertices": 12972
+  },
+  {
+   "name": "base_servo",
+   "group": "base",
+   "kind": "servo",
+   "colour": [
+    0.09803921568627451,
+    0.09803921568627451,
+    0.10980392156862745
+   ],
+   "offset": 311328,
+   "vertices": 5496
+  },
+  {
+   "name": "tray",
+   "group": "base",
+   "kind": "print",
+   "colour": [
+    0.23529411764705882,
+    0.24313725490196078,
+    0.26666666666666666
+   ],
+   "offset": 443232,
+   "vertices": 396
+  },
+  {
+   "name": "pico_space",
+   "group": "base",
+   "kind": "space",
+   "colour": [
+    0.47058823529411764,
+    0.7843137254901961,
+    0.47058823529411764
+   ],
+   "offset": 452736,
+   "vertices": 36
+  },
+  {
+   "name": "block_space",
+   "group": "base",
+   "kind": "space",
+   "colour": [
+    0.47058823529411764,
+    0.7843137254901961,
+    0.47058823529411764
+   ],
+   "offset": 453600,
+   "vertices": 36
+  },
+  {
+   "name": "stop_socket",
+   "group": "base",
+   "kind": "print",
+   "colour": [
+    0.23529411764705882,
+    0.24313725490196078,
+    0.26666666666666666
+   ],
+   "offset": 454464,
+   "vertices": 912
+  },
+  {
+   "name": "stop_lid",
+   "group": "base",
+   "kind": "bought",
+   "colour": [
+    0.9607843137254902,
+    0.7450980392156863,
+    0.11764705882352941
+   ],
+   "offset": 476352,
+   "vertices": 804
+  },
+  {
+   "name": "stop_head",
+   "group": "base",
+   "kind": "bought",
+   "colour": [
+    0.8431372549019608,
+    0.13725490196078433,
+    0.11764705882352941
+   ],
+   "offset": 495648,
+   "vertices": 1500
+  },
+  {
+   "name": "base_horn",
+   "group": "turret",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 531648,
+   "vertices": 744
+  },
+  {
+   "name": "turret",
+   "group": "turret",
+   "kind": "print",
+   "colour": [
+    0.803921568627451,
+    0.17647058823529413,
+    0.1568627450980392
+   ],
+   "offset": 549504,
+   "vertices": 25884
+  },
+  {
+   "name": "retainer",
+   "group": "turret",
+   "kind": "print",
+   "colour": [
+    0.803921568627451,
+    0.17647058823529413,
+    0.1568627450980392
+   ],
+   "offset": 1170720,
+   "vertices": 7404
+  },
+  {
+   "name": "shoulder_servo",
+   "group": "turret",
+   "kind": "servo",
+   "colour": [
+    0.09803921568627451,
+    0.09803921568627451,
+    0.10980392156862745
+   ],
+   "offset": 1348416,
+   "vertices": 5496
+  },
+  {
+   "name": "shoulder_pin_cap",
+   "group": "turret",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1480320,
+   "vertices": 744
+  },
+  {
+   "name": "shoulder_horn",
+   "group": "upper",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1498176,
+   "vertices": 744
+  },
+  {
+   "name": "shoulder_bearing",
+   "group": "upper",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1516032,
+   "vertices": 1512
+  },
+  {
+   "name": "elbow_servo",
+   "group": "upper",
+   "kind": "servo",
+   "colour": [
+    0.09803921568627451,
+    0.09803921568627451,
+    0.10980392156862745
+   ],
+   "offset": 1552320,
+   "vertices": 5496
+  },
+  {
+   "name": "elbow_pin_cap",
+   "group": "upper",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1684224,
+   "vertices": 744
+  },
+  {
+   "name": "elbow_horn",
+   "group": "fore",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1702080,
+   "vertices": 744
+  },
+  {
+   "name": "elbow_bearing",
+   "group": "fore",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1719936,
+   "vertices": 1512
+  },
+  {
+   "name": "wrist_servo",
+   "group": "fore",
+   "kind": "servo",
+   "colour": [
+    0.09803921568627451,
+    0.09803921568627451,
+    0.10980392156862745
+   ],
+   "offset": 1756224,
+   "vertices": 5496
+  },
+  {
+   "name": "wrist_pin_cap",
+   "group": "fore",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1888128,
+   "vertices": 744
+  },
+  {
+   "name": "wrist_horn",
+   "group": "hand",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1905984,
+   "vertices": 744
+  },
+  {
+   "name": "wrist_bearing",
+   "group": "hand",
+   "kind": "metal",
+   "colour": [
+    0.7450980392156863,
+    0.7529411764705882,
+    0.7764705882352941
+   ],
+   "offset": 1923840,
+   "vertices": 1512
+  },
+  {
+   "name": "upper_plate_a",
+   "group": "upper",
+   "kind": "print",
+   "colour": [
+    0.9411764705882353,
+    0.6666666666666666,
+    0.11764705882352941
+   ],
+   "offset": 1960128,
+   "vertices": 8232
+  },
+  {
+   "name": "upper_plate_b",
+   "group": "upper",
+   "kind": "print",
+   "colour": [
+    0.9411764705882353,
+    0.6666666666666666,
+    0.11764705882352941
+   ],
+   "offset": 2157696,
+   "vertices": 5916
+  },
+  {
+   "name": "upper_frame",
+   "group": "upper",
+   "kind": "print",
+   "colour": [
+    0.9411764705882353,
+    0.6666666666666666,
+    0.11764705882352941
+   ],
+   "offset": 2299680,
+   "vertices": 16680
+  },
+  {
+   "name": "fore_plate_a",
+   "group": "fore",
+   "kind": "print",
+   "colour": [
+    0.1568627450980392,
+    0.47058823529411764,
+    0.7843137254901961
+   ],
+   "offset": 2700000,
+   "vertices": 7404
+  },
+  {
+   "name": "fore_plate_b",
+   "group": "fore",
+   "kind": "print",
+   "colour": [
+    0.1568627450980392,
+    0.47058823529411764,
+    0.7843137254901961
+   ],
+   "offset": 2877696,
+   "vertices": 5088
+  },
+  {
+   "name": "fore_frame",
+   "group": "fore",
+   "kind": "print",
+   "colour": [
+    0.1568627450980392,
+    0.47058823529411764,
+    0.7843137254901961
+   ],
+   "offset": 2999808,
+   "vertices": 16680
+  },
+  {
+   "name": "hand",
+   "group": "hand",
+   "kind": "print",
+   "colour": [
+    0.23529411764705882,
+    0.6274509803921569,
+    0.35294117647058826
+   ],
+   "offset": 3400128,
+   "vertices": 31752
+  }
+ ],
+ "poses": [
+  {
+   "name": "Middle",
+   "angles": [
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Ready",
+   "angles": [
+    30,
+    60,
+    -70,
+    -50
+   ]
+  },
+  {
+   "name": "Straight out",
+   "angles": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Bent",
+   "angles": [
+    0,
+    125,
+    -90,
+    -35
+   ]
+  },
+  {
+   "name": "Reach down",
+   "angles": [
+    -40,
+    25,
+    -75,
+    -40
+   ]
+  }
+ ]
+}

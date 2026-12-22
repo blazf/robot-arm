@@ -2,7 +2,8 @@
 
     /Users/blazf/Projects/hobby/mars-rover/.venv-cad/bin/python hardware/arm/arm.py
 
-Writes arm.glb and arm.json for viewer.html, and prints sizes, weights, the shoulder load
+Writes arm.glb and arm.json for viewer.html and the same model for the Mac app (mac/RobotArm/Resources),
+and prints sizes, weights, the shoulder load
 and a check that no part runs into another when the joints turn.
 
 The servo sizes below come from shop listings and typical DS3218 drawings. They get replaced
@@ -64,11 +65,15 @@ FRAME_L = 20.0                               # the hollow block the plates screw
 
 FOOT, FOOT_T, FOOT_R = 160.0, 6.0, 12.0      # foot plate: width, and how far it reaches forward (half of this)
 FOOT_BACK = 130.0                            # the foot reaches further back, for the electronics
+PAD_L, PAD_W = 44.0, 32.0                    # clamp pads: flat ears at the two back corners, clear of everything
 TRAY_X0, TRAY_X1, TRAY_HALF_W = -128.0, -62.0, 72.0   # electronics area on the foot, behind the pedestal
 TRAY_WALL, TRAY_H = 2.0, 14.0
 TRAY_MAX_H = 34.0                            # nothing here may be taller: the turret's rim passes above
 PICO_L, PICO_W, PICO_H = 51.0, 21.0, 12.0    # Pico with its pins and the plug on them
 BLOCK_L, BLOCK_W, BLOCK_H = 70.0, 45.0, 25.0  # terminal block: a GUESS until the real one is measured
+STOP_W, STOP_H = 68.0, 50.0                  # emergency stop: printed socket under the bought yellow lid. GUESSES
+STOP_LID_H, STOP_HEAD_D, STOP_HEAD_H = 20.0, 40.0, 24.0   # until the real button is measured
+STOP_X0, STOP_Y0 = -FOOT_BACK, -TRAY_HALF_W  # at a back corner: nearest the user, furthest from the moving parts
 PED_R = 46.0                                 # round pedestal around the base servo
 RING_IN = 41.0                               # the turret slides on a ring this wide inside
 FLANGE_R, FLANGE_T = 52.0, 4.0               # rim the turret's hooks reach under
@@ -188,6 +193,8 @@ def hand():
 # ============ base and turret, already in table coordinates =================
 def base():
     b = box(-FOOT_BACK, FOOT / 2, -FOOT / 2, FOOT / 2, 0, FOOT_T).edges("|Z").fillet(FOOT_R)
+    pads = box(-FOOT_BACK, -FOOT_BACK + PAD_L, -FOOT / 2 - PAD_W, FOOT / 2 + PAD_W, 0, FOOT_T).edges("|Z").fillet(8)
+    b = b.union(pads)                                                             # a clamp grips each pad from behind
     for x, sy in itertools.product((-FOOT_BACK + 12, FOOT / 2 - 12), (-1, 1)):    # screw it to a board
         b = b.cut(cyl(x, sy * 68, -1, FOOT_T + 1, 4.5))
     seat = FOOT_T + EAR_Z
@@ -207,11 +214,12 @@ def tray():
     z0, z1 = FOOT_T, FOOT_T + TRAY_H
     t = box(TRAY_X0, TRAY_X1, -TRAY_HALF_W, TRAY_HALF_W, z0, z1).edges("|Z").fillet(6)
     t = t.cut(box(TRAY_X0 + TRAY_WALL, TRAY_X1 + 1, -TRAY_HALF_W + TRAY_WALL, TRAY_HALF_W - TRAY_WALL, z0 - 1, z1 + 1))   # open towards the pedestal
+    t = t.cut(box(STOP_X0 - 1, STOP_X0 + STOP_W, STOP_Y0 - 1, STOP_Y0 + STOP_W, z0 - 1, z1 + 1))     # the stop button's socket stands here
     return t.cut(box(TRAY_X0 - 1, TRAY_X0 + TRAY_WALL + 1, PICO_Y - 7, PICO_Y + 7, z0 + 2, z1 + 1))     # the USB cable comes in here
 
 
-PICO_Y = 45.0                                # the Pico lies along x, USB socket at the back wall
-BLOCK_Y = -20.0
+PICO_Y = 58.0                                # the Pico lies along x, USB socket at the back wall
+BLOCK_Y = 21.5                               # the block lies along x now, to leave a corner for the stop button
 
 
 def pico_space():
@@ -220,8 +228,26 @@ def pico_space():
 
 
 def block_space():
-    x0 = TRAY_X0 + TRAY_WALL + 6
-    return box(x0, x0 + BLOCK_W, BLOCK_Y - BLOCK_L / 2, BLOCK_Y + BLOCK_L / 2, FOOT_T, FOOT_T + BLOCK_H)
+    x0 = TRAY_X0 + TRAY_WALL + 2
+    return box(x0, x0 + BLOCK_L, BLOCK_Y - BLOCK_W / 2, BLOCK_Y + BLOCK_W / 2, FOOT_T, FOOT_T + BLOCK_H)
+
+
+def stop_socket():
+    """Printed box on the foot that takes the place of the stop button's own black box. The contact block hangs inside."""
+    x1, y1, z0, z1 = STOP_X0 + STOP_W, STOP_Y0 + STOP_W, FOOT_T, FOOT_T + STOP_H
+    s = box(STOP_X0, x1, STOP_Y0, y1, z0, z1).edges("|Z").fillet(6)
+    s = s.cut(box(STOP_X0 + 3, x1 - 3, STOP_Y0 + 3, y1 - 3, z0, z1 + 1))
+    return s.cut(box(STOP_X0 + 20, x1 - 20, y1 - 4, y1 + 1, z0, z0 + 12))       # the two wires leave towards the fuse and block
+
+
+def stop_lid():
+    z0 = FOOT_T + STOP_H
+    return box(STOP_X0, STOP_X0 + STOP_W, STOP_Y0, STOP_Y0 + STOP_W, z0, z0 + STOP_LID_H).edges("|Z").fillet(6)
+
+
+def stop_head():
+    x, y, z0 = STOP_X0 + STOP_W / 2, STOP_Y0 + STOP_W / 2, FOOT_T + STOP_H + STOP_LID_H
+    return cyl(x, y, z0, z0 + 8, 30).union(cyl(x, y, z0 + 8, z0 + 8 + STOP_HEAD_H, STOP_HEAD_D))
 
 
 def turret():
@@ -260,13 +286,14 @@ ELBOW_X, WRIST_X = L_UPPER, L_UPPER + L_FORE
 PIVOTS = {"base": (0, 0, 0), "turret": (0, 0, 0), "upper": (0, 0, SHOULDER_Z),
           "fore": (ELBOW_X, 0, SHOULDER_Z), "hand": (WRIST_X, 0, SHOULDER_Z)}
 AXES = {"turret": (0, 0, 1), "upper": (0, -1, 0), "fore": (0, -1, 0), "hand": (0, -1, 0)}   # + lifts, + turns left
-LIMITS = {"turret": (-90, 90), "upper": (0, 180), "fore": (-90, 90), "hand": (-90, 90)}
+# The shoulder stops at 150: flat backward (180) it would hit the stop button at the back of the foot.
+LIMITS = {"turret": (-90, 90), "upper": (0, 150), "fore": (-90, 90), "hand": (-90, 90)}
 COLOURS = {"base": (60, 62, 68), "turret": (205, 45, 40), "upper": (240, 170, 30), "fore": (40, 120, 200),
-           "hand": (60, 160, 90), "servo": (25, 25, 28), "metal": (190, 192, 198), "board": (120, 200, 120)}
+           "hand": (60, 160, 90), "lid": (245, 190, 30), "button": (215, 35, 30), "servo": (25, 25, 28), "metal": (190, 192, 198), "board": (120, 200, 120)}
 
 
 def build():
-    """{name: (group, colour, kind, shape)}; kind is 'print', 'servo', 'metal' or 'space' (room kept for a part)."""
+    """{name: (group, colour, kind, shape)}; kind is 'print', 'servo', 'metal', 'bought' (a bought part on the foot) or 'space' (room kept for a part)."""
     z = SHOULDER_Z
     parts = {
         "base": ("base", "base", "print", base()),
@@ -274,6 +301,9 @@ def build():
         "tray": ("base", "base", "print", tray()),
         "pico_space": ("base", "board", "space", pico_space()),
         "block_space": ("base", "board", "space", block_space()),
+        "stop_socket": ("base", "base", "print", stop_socket()),
+        "stop_lid": ("base", "lid", "bought", stop_lid()),
+        "stop_head": ("base", "button", "bought", stop_head()),
         "base_horn": ("turret", "metal", "metal", horn().translate((0, 0, FOOT_T))),
         "turret": ("turret", "turret", "print", turret()),
         "retainer": ("turret", "turret", "print", retainer()),
@@ -337,7 +367,7 @@ def check(parts):
 
 
 def mass(kind, shape):
-    if kind == "space":
+    if kind in ("space", "bought"):
         return 0.0
     return SV_MASS if kind == "servo" else shape.val().Volume() / 1000 * (PLA * FILL if kind == "print" else 7.8)
 
@@ -354,6 +384,39 @@ def export(parts):
     info = {"groups": GROUPS, "pivots": PIVOTS, "limits": LIMITS,
             "reach": L_UPPER + L_FORE + L_HAND, "shoulder_z": SHOULDER_Z}
     (HERE / "arm.json").write_text(json.dumps(info, indent=1))
+
+
+JOINT_NAMES = {"turret": "Base", "upper": "Shoulder", "fore": "Elbow", "hand": "Wrist"}
+HOME = {"turret": 0, "upper": 90, "fore": 0, "hand": 0}       # every servo in its middle: the arm points straight up
+POSES = [("Middle", [0, 90, 0, 0]), ("Ready", [30, 60, -70, -50]), ("Straight out", [0, 0, 0, 0]),
+         ("Bent", [0, 125, -90, -35]), ("Reach down", [-40, 25, -75, -40])]
+TWIN = HERE.parents[1] / "mac" / "RobotArm" / "Resources"
+
+
+def export_twin(parts):
+    """The same model for the Mac app: arm.bin holds the triangles, arm.json says what is where.
+
+    arm.bin: for every triangle corner 6 numbers (x y z, then the direction the face points), 4-byte floats,
+    in the model's own coordinates (mm, z up)."""
+    TWIN.mkdir(parents=True, exist_ok=True)
+    blob, index = bytearray(), []
+    for name, (group, colour, kind, shape) in parts.items():
+        verts, tris = shape.val().tessellate(0.15, 0.3)
+        tri = np.array([(p.x, p.y, p.z) for p in verts], dtype=np.float64)[np.array(tris)]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        length = np.linalg.norm(n, axis=1, keepdims=True)
+        n = n / np.where(length == 0, 1, length)
+        data = np.concatenate([tri.reshape(-1, 3), np.repeat(n, 3, axis=0)], axis=1).astype("<f4")
+        index.append({"name": name, "group": group, "kind": kind, "colour": [c / 255 for c in COLOURS[colour]],
+                      "offset": len(blob), "vertices": len(data)})
+        blob += data.tobytes()
+    joints = [{"name": JOINT_NAMES[g], "group": g, "axis": AXES[g], "min": LIMITS[g][0], "max": LIMITS[g][1],
+               "home": HOME[g], "colour": [c / 255 for c in COLOURS[g]]} for g in GROUPS[1:]]
+    info = {"groups": GROUPS, "pivots": PIVOTS, "joints": joints, "parts": index,
+            "poses": [{"name": n, "angles": a} for n, a in POSES]}
+    (TWIN / "arm.bin").write_bytes(blob)
+    (TWIN / "arm.json").write_text(json.dumps(info, indent=1))
+    return len(blob)
 
 
 def main():
@@ -386,7 +449,8 @@ def main():
     for b in bad:
         print("  !!", b)
     export(parts)
-    print("wrote arm.glb, arm.json")
+    size = export_twin(parts)
+    print(f"wrote arm.glb, arm.json, and the Mac app's model ({size / 1e6:.1f} MB) in {TWIN.relative_to(HERE.parents[1])}")
 
 
 if __name__ == "__main__":

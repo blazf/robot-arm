@@ -2,7 +2,7 @@
 
 A desk-sized, 3D-printed robot arm, built with a kid and controlled from the Mac. It ends in a flat plate for now, ready for a gripper later. Later it could ride on the [Mars rover](https://github.com/blazf/mars-rover).
 
-**Status (2026-12-21):** a first 3D draft of the whole arm exists, and the parts are ordered. Nothing is printed yet.
+**Status (2026-12-21):** a first 3D draft of the whole arm exists, the parts are ordered, and the Mac app and Pico program are written but not yet tried on a real Pico. Nothing is printed yet.
 
 ![First 3D draft of the arm](docs/arm-draft.jpg)
 
@@ -13,7 +13,7 @@ A desk-sized, 3D-printed robot arm, built with a kid and controlled from the Mac
 | Lift | 100 g with the arm straight out |
 | Servos | 4 × DS3218 (20 kg class, 180°) |
 | Brain | Raspberry Pi Pico (the old one, no wireless) |
-| Control | Mac → USB cable → Pico, later with the Xbox controller |
+| Control | A Mac app with a 3D twin of the arm → USB cable → Pico, later with the Xbox controller |
 | Power | 5 V 10 A plug-in supply for the servos; the Mac's USB for the Pico |
 
 ```
@@ -28,8 +28,11 @@ Xbox controller ──▶ Mac ──USB──▶ Pico ──signal wires──�
 |---|---|
 | [Plan](docs/plan.md) | The steps, in order, and when each one is done |
 | [Parts](docs/bom.md) | What we have, what to buy, what to avoid |
+| [Safety](docs/safety.md) | What can hurt, the house rules, and the two ways to stop the arm |
 | [Wiring](docs/wiring.md) | The one-servo test and the full arm |
 | [Design notes](docs/design.md) | Strength numbers, sizes, printing rules, open questions |
+| [Website](index.html) | The project's showcase page, for GitHub Pages: https://blazf.github.io/robot-arm/ once Pages is switched on |
+| [Mac app](docs/app.md) | The Robot Arm app: a 3D twin with a slider per joint, and how it talks to the Pico |
 | [3D draft](hardware/arm/arm.py) | The arm as a 3D model, with a [viewer](docs/design.md#3d-draft) where the joints move |
 | [CLAUDE.md](CLAUDE.md) | Instructions for Claude sessions in this folder |
 

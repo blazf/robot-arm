@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 1056" width="816" height="1056" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="816" height="1056" fill="white"/>
+<text x="40" y="46" text-anchor="start" font-size="24" fill="#1f2328" font-weight="700">Measuring sheet 2: stop button and friends</text>
+<text x="40" y="68" text-anchor="start" font-size="13" fill="#555b66" font-weight="400">The stop button, the terminal block and a few small things. Each red number is one line in the table.</text>
+<text x="776" y="46" text-anchor="end" font-size="13" fill="#1f2328" font-weight="400">Measured by: ____________________</text>
+<text x="776" y="68" text-anchor="end" font-size="13" fill="#1f2328" font-weight="400">Date: ____________</text>
+<rect x="40" y="84" width="736" height="62" rx="8" fill="#fff8e1" stroke="#e0b84a" stroke-width="1.5"/>
+<text x="54" y="104" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">How to measure</text>
+<text x="54" y="122" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Use the calipers if we have them, a ruler if not. Write millimetres (mm) with one number after the point, like 20.3.</text>
+<text x="54" y="138" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Measure every size twice. Hole to hole means from the middle of one hole to the middle of the other.</text>
+<text x="40" y="178" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">Stop button from the side (lid off the black box)</text>
+<rect x="110" y="300" width="176.8" height="52.0" rx="3" fill="#f7d774" stroke="#a37b00" stroke-width="2"/>
+<rect x="159.4" y="279.2" width="78.0" height="20.8" rx="3" fill="#55585e" stroke="#3a3f47" stroke-width="2"/>
+<rect x="146.4" y="216.8" width="104.0" height="62.400000000000006" rx="8" fill="#e4675f" stroke="#9c1f17" stroke-width="2"/>
+<rect x="156.8" y="352.0" width="83.2" height="119.60000000000001" rx="3" fill="#55585e" stroke="#3a3f47" stroke-width="2"/>
+<text x="198.4" y="415.8" text-anchor="middle" font-size="11.5" fill="white" font-weight="400">contact block</text>
+<line x1="110" y1="352.0" x2="110" y2="529.6" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="286.8" y1="352.0" x2="286.8" y2="529.6" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="110" y1="523.6" x2="286.8" y2="523.6" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M110,523.6 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M286.8,523.6 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="198.4" cy="523.6" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="198.4" y="528.1" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">1</text>
+<line x1="110" y1="300" x2="80" y2="300" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="110" y1="352.0" x2="80" y2="352.0" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="86" y1="300" x2="86" y2="352.0" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M86,300 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M86,352.0 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="86" cy="326.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="86" y="330.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">3</text>
+<line x1="240.0" y1="352.0" x2="318.8" y2="352.0" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="240.0" y1="471.6" x2="318.8" y2="471.6" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="312.8" y1="352.0" x2="312.8" y2="471.6" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M312.8,352.0 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M312.8,471.6 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="312.8" cy="411.8" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="312.8" y="416.3" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">7</text>
+<line x1="156.8" y1="471.6" x2="156.8" y2="499.6" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="240.0" y1="471.6" x2="240.0" y2="499.6" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="156.8" y1="493.6" x2="240.0" y2="493.6" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M156.8,493.6 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M240.0,493.6 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="198.4" cy="493.6" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="198.4" y="498.1" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">8</text>
+<line x1="146.4" y1="216.8" x2="146.4" y2="186.8" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="250.4" y1="216.8" x2="250.4" y2="186.8" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="146.4" y1="192.8" x2="250.4" y2="192.8" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M146.4,192.8 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M250.4,192.8 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="198.4" cy="192.8" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="198.4" y="197.3" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">10</text>
+<line x1="250.4" y1="216.8" x2="354.8" y2="216.8" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="250.4" y1="300" x2="354.8" y2="300" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="348.8" y1="216.8" x2="348.8" y2="300" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M348.8,216.8 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M348.8,300 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="348.8" cy="258.4" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="348.8" y="262.9" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">11</text>
+<text x="40" y="556" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">Stop button from above</text>
+<rect x="120" y="590" width="176.8" height="176.8" rx="10" fill="#f7d774" stroke="#a37b00" stroke-width="2"/>
+<circle cx="143.4" cy="613.4" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="143.4" cy="743.4" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="273.4" cy="613.4" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="273.4" cy="743.4" r="6" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="208.4" cy="678.4" r="52.0" fill="#e4675f" stroke="#9c1f17" stroke-width="2"/>
+<line x1="143.4" y1="613.4" x2="143.4" y2="562" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="273.40000000000003" y1="613.4" x2="273.40000000000003" y2="562" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="143.4" y1="568" x2="273.40000000000003" y2="568" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M143.4,568 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M273.40000000000003,568 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="208.40000000000003" cy="568" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="208.40000000000003" y="572.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">4</text>
+<line x1="143.4" y1="613.4" x2="88" y2="613.4" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="143.4" y1="743.4" x2="88" y2="743.4" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="94" y1="613.4" x2="94" y2="743.4" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M94,613.4 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M94,743.4 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="94" cy="678.4" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="94" y="682.9" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">5</text>
+<line x1="296.8" y1="590" x2="330.8" y2="590" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="296.8" y1="766.8" x2="330.8" y2="766.8" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="324.8" y1="590" x2="324.8" y2="766.8" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M324.8,590 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M324.8,766.8 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="324.8" cy="678.4" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="324.8" y="682.9" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">2</text>
+<line x1="278.40000000000003" y1="748.4" x2="318.8" y2="792.8" stroke="#c2261c" stroke-width="1"/>
+<circle cx="326.8" cy="800.8" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="326.8" y="805.3" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">6</text>
+<text x="40" y="806.8" text-anchor="start" font-size="12" fill="#c2261c" font-weight="400">9 is the contact block's other side:</text>
+<text x="40" y="822.8" text-anchor="start" font-size="12" fill="#c2261c" font-weight="400">turn the lid a quarter turn and measure 8 again.</text>
+<text x="40" y="856" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">Terminal block from above</text>
+<rect x="110" y="900" width="182.0" height="117.0" rx="3" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="138.0" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="138.0" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="163.2" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="163.2" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="188.4" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="188.4" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="213.6" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="213.6" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="238.8" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="238.8" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="264.0" cy="935.1" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="264.0" cy="981.9" r="7" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="119" cy="958.5" r="4" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="283.0" cy="958.5" r="4" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="110" y1="1017.0" x2="110" y2="1045.0" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="292.0" y1="1017.0" x2="292.0" y2="1045.0" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="110" y1="1039.0" x2="292.0" y2="1039.0" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M110,1039.0 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M292.0,1039.0 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="201.0" cy="1039.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="201.0" y="1043.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">12</text>
+<line x1="110" y1="900" x2="78" y2="900" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="110" y1="1017.0" x2="78" y2="1017.0" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="84" y1="900" x2="84" y2="1017.0" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M84,900 l-4,7 l8,0 z" fill="#c2261c"/>
+<path d="M84,1017.0 l-4,-7 l8,0 z" fill="#c2261c"/>
+<circle cx="84" cy="958.5" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="84" y="963.0" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">13</text>
+<line x1="119" y1="958.5" x2="119" y2="874" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="283.0" y1="958.5" x2="283.0" y2="874" stroke="#c2261c" stroke-width="0.8"/>
+<line x1="119" y1="880" x2="283.0" y2="880" stroke="#c2261c" stroke-width="1.5"/>
+<path d="M119,880 l7,-4 l0,8 z" fill="#c2261c"/>
+<path d="M283.0,880 l-7,-4 l0,8 z" fill="#c2261c"/>
+<circle cx="201.0" cy="880" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="201.0" y="884.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">15</text>
+<text x="310.0" y="930" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">Ours may look different.</text>
+<text x="310.0" y="946" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">Measure the outside,</text>
+<text x="310.0" y="962" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">and the holes for</text>
+<text x="310.0" y="978" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">screwing it down.</text>
+<rect x="446" y="176" width="330" height="26" rx="4" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<text x="486" y="194" text-anchor="start" font-size="13" fill="white" font-weight="700">What to measure</text>
+<text x="716" y="194" text-anchor="middle" font-size="12" fill="white" font-weight="400">we measured</text>
+<rect x="446" y="202" width="330" height="30" rx="0" fill="#e3e6ea" stroke="#b9bec7" stroke-width="1"/>
+<text x="456" y="221.5" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">Stop button</text>
+<rect x="446" y="232" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="247.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="251.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">1</text>
+<text x="486" y="246.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Yellow lid: how wide</text>
+<text x="486" y="259.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 68</text>
+<line x1="676" y1="255" x2="746" y2="255" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="254" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="262" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="277.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="281.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">2</text>
+<text x="486" y="276.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Yellow lid: the other way</text>
+<text x="486" y="289.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 68</text>
+<line x1="676" y1="285" x2="746" y2="285" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="284" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="292" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="307.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="311.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">3</text>
+<text x="486" y="306.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Yellow lid: how tall</text>
+<text x="486" y="319.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 20</text>
+<line x1="676" y1="315" x2="746" y2="315" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="314" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="322" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="337.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="341.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">4</text>
+<text x="486" y="336.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Lid screw to lid screw</text>
+<text x="486" y="349.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="345" x2="746" y2="345" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="344" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="352" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="367.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="371.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">5</text>
+<text x="486" y="366.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Lid screw to screw, other way</text>
+<text x="486" y="379.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="375" x2="746" y2="375" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="374" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="382" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="397.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="401.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">6</text>
+<text x="486" y="396.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Lid screw hole: how wide</text>
+<text x="486" y="409.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="405" x2="746" y2="405" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="404" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="412" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="427.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="431.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">7</text>
+<text x="486" y="426.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Block hangs under lid by</text>
+<text x="486" y="439.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 46</text>
+<line x1="676" y1="435" x2="746" y2="435" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="434" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="442" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="457.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="461.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">8</text>
+<text x="486" y="456.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Contact block: how wide</text>
+<text x="486" y="469.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="465" x2="746" y2="465" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="464" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="472" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="487.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="491.5" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">9</text>
+<text x="486" y="486.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Contact block: the other way</text>
+<text x="486" y="499.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="495" x2="746" y2="495" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="494" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="502" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="517.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="521.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">10</text>
+<text x="486" y="516.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Red head: how wide</text>
+<text x="486" y="529.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 40</text>
+<line x1="676" y1="525" x2="746" y2="525" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="524" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="532" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="547.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="551.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">11</text>
+<text x="486" y="546.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Lid top to top of red head</text>
+<text x="486" y="559.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 32</text>
+<line x1="676" y1="555" x2="746" y2="555" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="554" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="562" width="330" height="30" rx="0" fill="#e3e6ea" stroke="#b9bec7" stroke-width="1"/>
+<text x="456" y="581.5" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">Terminal block</text>
+<rect x="446" y="592" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="607.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="611.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">12</text>
+<text x="486" y="606.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How long</text>
+<text x="486" y="619.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 70</text>
+<line x1="676" y1="615" x2="746" y2="615" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="614" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="622" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="637.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="641.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">13</text>
+<text x="486" y="636.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How wide</text>
+<text x="486" y="649.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 45</text>
+<line x1="676" y1="645" x2="746" y2="645" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="644" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="652" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="667.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="671.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">14</text>
+<text x="486" y="666.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">How tall, cover on</text>
+<text x="486" y="679.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">our guess: 25</text>
+<line x1="676" y1="675" x2="746" y2="675" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="674" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="682" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="697.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="701.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">15</text>
+<text x="486" y="696.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Screw-down hole to hole</text>
+<text x="486" y="709.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="705" x2="746" y2="705" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="704" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="712" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="727.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="731.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">16</text>
+<text x="486" y="726.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Screw-down hole: how wide</text>
+<text x="486" y="739.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="735" x2="746" y2="735" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="734" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="742" width="330" height="30" rx="0" fill="#e3e6ea" stroke="#b9bec7" stroke-width="1"/>
+<text x="456" y="761.5" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">Small things</text>
+<rect x="446" y="772" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="787.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="791.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">17</text>
+<text x="486" y="786.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Ball bearing: outside width</text>
+<text x="486" y="799.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 22</text>
+<line x1="676" y1="795" x2="746" y2="795" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="794" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="802" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="817.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="821.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">18</text>
+<text x="486" y="816.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Ball bearing: the hole</text>
+<text x="486" y="829.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 8</text>
+<line x1="676" y1="825" x2="746" y2="825" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="824" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="832" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="847.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="851.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">19</text>
+<text x="486" y="846.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Ball bearing: how thick</text>
+<text x="486" y="859.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop says 7</text>
+<line x1="676" y1="855" x2="746" y2="855" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="854" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="862" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="877.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="881.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">20</text>
+<text x="486" y="876.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Fuse holder: how long</text>
+<text x="486" y="889.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="885" x2="746" y2="885" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="884" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="892" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="907.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="911.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">21</text>
+<text x="486" y="906.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Fuse holder: how wide</text>
+<text x="486" y="919.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="915" x2="746" y2="915" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="914" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="922" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="937.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="941.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">22</text>
+<text x="486" y="936.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Power socket: how long</text>
+<text x="486" y="949.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="945" x2="746" y2="945" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="944" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="952" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="967.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="971.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">23</text>
+<text x="486" y="966.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Power socket: how wide</text>
+<text x="486" y="979.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="975" x2="746" y2="975" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="974" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+<rect x="446" y="982" width="330" height="30" rx="0" fill="white" stroke="#b9bec7" stroke-width="1"/>
+<circle cx="465" cy="997.0" r="11" fill="white" stroke="#c2261c" stroke-width="1.5"/>
+<text x="465" y="1001.5" text-anchor="middle" font-size="11" fill="#c2261c" font-weight="700">24</text>
+<text x="486" y="996.0" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">Desk top: thickness at edge</text>
+<text x="486" y="1009.0" text-anchor="start" font-size="10.5" fill="#7a808a" font-weight="400">shop doesn't say</text>
+<line x1="676" y1="1005" x2="746" y2="1005" stroke="#1f2328" stroke-width="1"/>
+<text x="768" y="1004" text-anchor="end" font-size="11" fill="#555b66" font-weight="400">mm</text>
+</svg>
