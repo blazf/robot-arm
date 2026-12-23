@@ -25,7 +25,7 @@ connectors:
 
   FUSE:
     type: Inline fuse holder
-    subtype: 7.5 or 10 A fuse
+    subtype: 10 A blade fuse (red)
     pinlabels: [IN, OUT]
 
   STOP:
@@ -35,14 +35,14 @@ connectors:
     notes: Pushed = servo power OFF, the arm goes limp. Check with the multimeter which pair is NC.
 
   BLOCK:
-    type: Terminal block, 2 x 6
-    subtype: A is +, B is -
-    pinlabels: [A in, A1, A2, A3, A4, A5, B in, B1, B2, B3, B4, B5, B6]
-    notes: No cover. Its bare underside must never rest on metal.
+    type: Terminal block D-1459, 2 x 6
+    subtype: A is +, B is -. Screws alternate A, B, A, B
+    pinlabels: [A in, A1, A2, A3, A4, A5, A6, B in, B1, B2, B3, B4, B5, B6]
+    notes: All A screws are joined, all B screws are joined. No cover. Its bare underside must never rest on metal.
 
   CAPS:
     type: 2 capacitors, 1000 uF 16 V
-    subtype: legs side by side in the same screws
+    subtype: both in A6 and B6, which sit side by side
     pinlabels: [+, "- (stripe)"]
     notes: Stripe to minus. The wrong way round they can burst.
 
@@ -140,32 +140,32 @@ connections:
   # minus line: socket -> terminal block B
   - - JACK: [2]
     - Black power wire: [1]
-    - BLOCK: [7]
+    - BLOCK: [8]
 
-  - - BLOCK: [6, 13]
+  - - BLOCK: [7, 14]
     - Capacitor legs: [1, 2]
     - CAPS: [1, 2]
 
   # each servo: minus and plus from the terminal block, signal from the Pico
-  - - BLOCK: [8, 2]
+  - - BLOCK: [9, 2]
     - Base lead: [1, 2]
     - BASE: [1, 2]
   - - PICO: [4]
     - Base lead: [3]
     - BASE: [3]
-  - - BLOCK: [9, 3]
+  - - BLOCK: [10, 3]
     - Shoulder lead: [1, 2]
     - SHOULDER: [1, 2]
   - - PICO: [5]
     - Shoulder lead: [3]
     - SHOULDER: [3]
-  - - BLOCK: [10, 4]
+  - - BLOCK: [11, 4]
     - Elbow lead: [1, 2]
     - ELBOW: [1, 2]
   - - PICO: [6]
     - Elbow lead: [3]
     - ELBOW: [3]
-  - - BLOCK: [11, 5]
+  - - BLOCK: [12, 5]
     - Wrist lead: [1, 2]
     - WRIST: [1, 2]
   - - PICO: [7]
@@ -175,4 +175,4 @@ connections:
   # the grounds are joined, the plus sides are not
   - - PICO: [3]
     - Ground wire: [1]
-    - BLOCK: [12]
+    - BLOCK: [13]

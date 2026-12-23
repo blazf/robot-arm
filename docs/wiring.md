@@ -54,6 +54,35 @@ The same thing in text:
 - Keep the wire slack at each joint long enough for the full movement, and tie it down on both sides of the joint.
 - In the finished arm the four signal wires and the ground wire are one five-wire plug on Pico pins 3 to 7, held by a printed clip ([design notes](design.md#electronics-area-and-the-pico-plug)). The breadboard is only for testing.
 
+## The terminal block
+
+The block (marked D-1459) shares the power out to the servos. It has two big screws on one end, **A** and **B**, and twelve small screws in two lines of six.
+
+```
+            A1  B1  A2  B2  A3  B3
+  A in  ▶
+  B in  ▶
+            A4  B4  A5  B5  A6  B6
+```
+
+- **The small screws take turns: A, B, A, B.** They are not one line of A and one line of B. Read the white label next to each screw.
+- All seven A screws are joined inside the board, and all seven B screws. **A is plus, B is minus.**
+- Check it with the multimeter set to beep, before any wire goes in: A in to each of A1 to A6 beeps, B in to each of B1 to B6 beeps, and A in to B in stays silent.
+- The underside is bare solder points. Nothing metal may touch it.
+
+| Screws | What goes in |
+|---|---|
+| A in, B in | Red 3 from the stop button, Black from the power socket |
+| A1, B1 | Base servo: red, brown |
+| A2, B2 | Shoulder servo: red, brown |
+| A3, B3 | Elbow servo: red, brown |
+| A4, B4 | Wrist servo: red, brown |
+| A5 | spare |
+| B5 | Ground wire from Pico pin 3 |
+| A6, B6 | Both capacitors: plus legs in A6, stripe legs in B6 |
+
+**The capacitors.** A6 and B6 sit side by side, so the legs go straight in without bending: the longer leg (plus) into A6, the leg by the stripe (minus) into B6. Twist the two plus legs together and the two minus legs together first, so both capacitors share the same two screws. Lay the cans down flat so the cover fits. An adult checks the stripe is on B before the supply is plugged in.
+
 ## Wire lengths
 
 Worked out from the 3D model's sizes on 2026-12-23, before anything was printed. They are cut lengths with slack already added, rounded up. **Lay each wire in the real console before cutting it.**
@@ -79,7 +108,7 @@ Small wires inside the console:
 | Ground | Pico pin 3 → terminal block B5 | a 10 cm jumper |
 | Signal, 4 of them | Each servo's orange wire → Pico pins 4 to 7 | 10 cm jumpers |
 | Servo plus and minus tails | Each lead's red and brown → block A1 to A4, B1 to B4 | about 6 cm each |
-| Capacitors | Legs straight into A5 and B6 | no wire |
+| Capacitors | Legs straight into A6 and B6, which sit side by side | no wire |
 
 Servo leads. Each servo has its own 30 cm cable, and the extension leads are 30 cm:
 
@@ -95,7 +124,7 @@ The paths include a loop of about 5 cm at every joint the cable crosses, and abo
 - **Never cut a servo's own cable.** If a plug has to come off, cut an extension lead; there are 15.
 - **Check the wrist lead by hand.** 7 cm spare isn't much. With the power off, move every joint to both ends and watch that no cable goes tight.
 - **Cut long, trim later.**
-- Two guesses to check on the real parts: which end of the terminal block has the "in" screws, and whether the fuse holder has wire tails or screw ends. Both change Red 1 to Red 3 by a few centimetres.
+- One guess to check on the real part: whether the fuse holder has wire tails or screw ends. It changes Red 1 and Red 2 by a few centimetres.
 
 ## First power-up, every time something was rewired
 

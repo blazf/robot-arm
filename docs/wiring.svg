@@ -67,14 +67,14 @@
 <text x="275.0" y="612" text-anchor="middle" font-size="13" fill="#1f2328">cable</text>
 <rect x="370" y="655" width="90" height="50" rx="8" fill="#fff6d6" stroke="#b58900" stroke-width="2"/>
 <text x="415.0" y="677" text-anchor="middle" font-weight="700" fill="#1f2328">Fuse</text>
-<text x="415.0" y="697" text-anchor="middle" font-size="13" fill="#1f2328">7.5 or 10 A</text>
+<text x="415.0" y="697" text-anchor="middle" font-size="13" fill="#1f2328">10 A, red</text>
 <rect x="500" y="640" width="150" height="80" rx="8" fill="#ffd9d4" stroke="#d4281c" stroke-width="2"/>
 <text x="575.0" y="662" text-anchor="middle" font-weight="700" fill="#1f2328">STOP button</text>
 <text x="575.0" y="682" text-anchor="middle" font-size="13" fill="#1f2328">NC: terminals 1, 2</text>
 <rect x="700" y="560" width="220" height="160" rx="8" fill="#f4f5f7" stroke="#555b66" stroke-width="2"/>
 <text x="810.0" y="582" text-anchor="middle" font-weight="700" fill="#1f2328">Terminal block</text>
-<text x="712" y="605" text-anchor="start" font-size="14" fill="#1f2328" font-weight="700">B row  −</text>
-<text x="712" y="685" text-anchor="start" font-size="14" fill="#d4281c" font-weight="700">A row  +</text>
+<text x="712" y="605" text-anchor="start" font-size="14" fill="#1f2328" font-weight="700">B screws  −</text>
+<text x="712" y="685" text-anchor="start" font-size="14" fill="#d4281c" font-weight="700">A screws  +</text>
 <path d="M320,600 L700,600" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M320,680 L370,680" fill="none" stroke="#d4281c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M460,680 L500,680" fill="none" stroke="#d4281c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>

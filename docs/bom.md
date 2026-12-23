@@ -11,7 +11,7 @@ The main parts were ordered on 2026-12-21.
 | Breadboard, jumper wires (SunFounder Thales kit) | Servo **signals**, and power for the small test servo only |
 | 9g servo (Thales kit) | Step 1 test. Too weak for the arm's joints. |
 | Potentiometers, 2 (Thales kit) | Could turn a joint by hand while testing |
-| Blade fuse holder and fuses, 5–40 A | **7.5 or 10 A** in the 5 V line. Never 20 A or more here. |
+| Blade fuse holder and fuses, 5–40 A | The red **10 A** in the 5 V line (four stuck servos draw about 8.4 A). Never 20 A or more here. |
 | 16 AWG red and black wire | 5 V supply → fuse → terminal block |
 | DFDU M3 screw kit | M3 × 6/8/10/12/16/20/25/30 socket head, nuts, washers, lock washers |
 | Xbox controller, Mac | Steering |
@@ -26,7 +26,7 @@ Ordered from Amazon on 2026-12-21, $133.92 before tax. The servos, stop button, 
 | **20 kg servo, 180° version** (label: MS24; the notes used to call it DS3218, a look-alike) | 5 (4 + a spare) | Miuzei 20 kg digital servo, metal gears, 25T. One 4-pack and one single from the same listing. Listed at 22.8 kg·cm at 6.8 V; Leaflet: MS24-A, 20.5 kg·cm and 2.1 A stall at 4.8 V. Each came with a metal clamping arm horn with two M3 holes (the one we use) and plastic horns: a disc, a 4-arm star, a 6-arm star and arms. | $47.99 + $13.99 |
 | **5 V 10 A power supply** | 1 | Aclorol 5 V 10 A 50 W enclosed brick, 5.5 × 2.1 mm plug | $19.99 |
 | Barrel jack cable | 3 | 16 AWG pigtail, female 5.5 × 2.1 mm socket with red and black wire ends, 0.8 ft, listed at 15 A. Replaces the screw-terminal adapter, which is only made for 3–5 A. | $9.99 |
-| Power distribution terminal block | 1 | OONO 30 A 2 × 6 module: inputs A and B, six outputs each, for 26–10 AWG wire. **A is +, B is −.** No cover; the bare underside must never rest on metal. | $12.99 |
+| Power distribution terminal block | 1 | OONO 30 A 2 × 6 module: inputs A and B, six outputs each, for 26–10 AWG wire. The small screws alternate A, B, A, B. **A is +, B is −.** No cover; the bare underside must never rest on metal. | $12.99 |
 | Capacitors | 240 | ALLECIN 24-value kit. The arm uses two of the 1000 µF 16 V (10 × 16 mm). | $9.99 |
 | Servo extension leads | 15 | 30 cm, 3-pin, male to female, 60-core. Brown = minus, red = +5 V, orange = signal. | $11.99 |
 | 608 2RS bearings | 20 | SHKI, 8 × 22 × 7 mm, rubber seals. The draft uses 3. | $6.99 |

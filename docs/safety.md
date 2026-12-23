@@ -42,7 +42,7 @@ Practise both with the small 9g servo, before the big servos arrive.
 - The app warns before powering the servos and before relaxing them.
 - Joints speed up and slow down gently, and the top speed is capped at 60° a second in the app and again in the Pico.
 - Each joint has limits in the Pico's program. They start narrow, 45° each way.
-- A 7.5 or 10 A fuse sits in the 5 V line.
+- A 10 A fuse (the red one) sits in the 5 V line.
 - The foot is clamped or screwed down, so the arm can't tip over.
 
 ## Still to add
