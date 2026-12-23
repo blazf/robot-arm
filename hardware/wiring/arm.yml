@@ -2,6 +2,7 @@
 #
 # Render:  /Users/blazf/Projects/hobby/mars-rover/.venv/bin/wireviz hardware/wiring/arm.yml
 #
+# Lengths are cut lengths worked out from the 3D model (docs/wiring.md, Wire lengths).
 # docs/wiring.svg shows the same wiring as a simple picture; this one lists every pin and wire.
 
 metadata:
@@ -75,21 +76,27 @@ connectors:
 
 cables:
   Red power wire 1:
+    length: 10 cm
     wirecount: 1
     gauge: 16 AWG
     colors: [RD]
     category: bundle
   Red power wire 2:
+    length: 16 cm
+    notes: 8 cm of it is slack, so the lid can be lifted.
     wirecount: 1
     gauge: 16 AWG
     colors: [RD]
     category: bundle
   Red power wire 3:
+    length: 18 cm
+    notes: 8 cm of it is slack, so the lid can be lifted.
     wirecount: 1
     gauge: 16 AWG
     colors: [RD]
     category: bundle
   Black power wire:
+    length: 8 cm
     wirecount: 1
     gauge: 16 AWG
     colors: [BK]
@@ -99,24 +106,33 @@ cables:
     colors: [RD, BK]
     category: bundle
   Ground wire:
+    length: 10 cm
     wirecount: 1
     type: jumper wire
     colors: [BK]
     category: bundle
     notes: Joins the Pico's ground to the supply's minus. Essential!
   Base lead:
+    length: 30 cm
+    notes: The servo's own cable. The path needs about 14 cm; coil the spare.
     wirecount: 3
     type: servo extension lead
     colors: [BN, RD, OG]
   Shoulder lead:
+    length: 30 cm
+    notes: The servo's own cable. The path needs about 25 cm.
     wirecount: 3
     type: servo extension lead
     colors: [BN, RD, OG]
   Elbow lead:
+    length: 60 cm
+    notes: Own cable + one extension. The path needs about 42 cm.
     wirecount: 3
     type: servo extension lead
     colors: [BN, RD, OG]
   Wrist lead:
+    length: 60 cm
+    notes: Own cable + one extension. The path needs about 53 cm, so check it by hand.
     wirecount: 3
     type: servo extension lead
     colors: [BN, RD, OG]
