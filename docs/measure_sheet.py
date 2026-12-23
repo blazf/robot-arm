@@ -1,4 +1,4 @@
-"""Draws the measuring sheets: docs/measure-1.svg, docs/measure-2.svg and docs/measuring-sheet.pdf.
+"""Draws the measuring sheets: docs/measure-1.svg, -2.svg, -3.svg, docs/measuring-sheet.pdf and measuring-sheet-3.pdf.
 Run: python3 docs/measure_sheet.py   (the PDF needs rsvg-convert)"""
 import pathlib
 import subprocess
@@ -224,6 +224,72 @@ rows = [("", "Stop button", ""),
 s.table(446, 176, 330, rows, 30)
 s.save("measure-2.svg")
 
+# ---------------------------------------------------------------- sheet 3: the metal horn
+s = Sheet("Measuring sheet 3: the metal horn", "The metal horn from the servo's bag, clamped on the shaft. Each red letter is one line in the table.")
+tips(s, 84)
+METAL = "#cfd3d9"
+
+k = 4.5
+ox, yb = 66, 520                        # side view: left ear tip, and the bottom of the servo
+s.text(40, 178, "From the side, horn on the servo", size=15, weight="700")
+bl, top = ox + 34, yb - 185
+br = bl + 180
+s.rect(bl, top, 180, 185)                                   # body
+s.rect(ox, yb - 140, 248, 14)                               # ears
+cx = bl + 45
+s.rect(cx - 30, top - 10, 60, 10)                           # the bump the shaft comes out of
+ht = yb - 220                                               # top of the horn
+s.rect(cx - 32, ht, 64, top - 10 - ht, METAL)               # the round end, on the shaft
+s.rect(cx - 32, ht, 158, 18, METAL)                         # the arm
+s.line(cx + 32, ht + 18, cx + 32, top - 10, PART, 1.2)
+s.text(cx - 40, ht + 14, "horn", "end", 12, "#555b66")
+s.vdim(yb, ht, ox + 330, "R", cx + 126)
+s.vdim(ht, ht + 18, cx + 150, "S", cx + 126)
+gx = cx + 108                                               # the gap under the arm
+s.line(gx, ht + 18, gx, top, DIM, 1.5)
+s.o.append(f'<path d="M{gx},{ht + 18} l-4,6 l8,0 z" fill="{DIM}"/><path d="M{gx},{top} l-4,-6 l8,0 z" fill="{DIM}"/>')
+s.line(gx + 2, top - 8, br + 22, top + 16, DIM, 1)
+s.tag(br + 30, top + 22, "Y")
+
+s.text(40, 640, "The horn from above", size=15, weight="700")
+k = 9
+hx, hy = 173, 770                       # middle of the big screw
+tip = hx + 28 * k
+s.rect(hx, hy - 36, tip - hx, 72, METAL, rx=36)             # the arm
+s.circle(hx, hy, 63, METAL)                                 # the round end
+s.line(hx - 63, hy, hx + 75, hy, PART, 1.5)                 # the slit
+s.circle(hx, hy, 24, "#8d929a")                             # the big screw
+s.line(hx - 9, hy - 9, hx + 9, hy + 9, PART, 2)
+s.line(hx - 9, hy + 9, hx + 9, hy - 9, PART, 2)
+s.circle(hx + 75, hy, 8)                                    # the end of the slit
+h1, h2 = hx + 17 * k, hx + 24 * k
+for x in (h1, h2):                                          # the two threaded holes
+    s.circle(x, hy, 13)
+    s.circle(x, hy, 9, "white", PART, 0.8)
+s.hdim(hx, h1, hy - 86, "V", hy)
+s.hdim(h1, h2, hy - 86, "W", hy)
+s.hdim(hx - 63, tip, hy + 100, "X", hy)
+s.vdim(hy - 63, hy + 63, hx - 92, "U", hx)
+s.vdim(hy - 36, hy + 36, tip + 30, "T", tip - 30)
+for i, t in enumerate(("V starts in the middle of the big screw.",
+                       "The small smooth hole next to the big screw is the end of the slit. It is not for a screw.",
+                       "The two holes with a thread inside are the ones we screw the arm to.")):
+    s.text(40, hy + 150 + i * 18, t, size=12, colour=DIM if i == 0 else "#555b66")
+
+rows = [("R", "Bottom of servo to top of horn", "?"), ("S", "How thick the arm is", "?"),
+        ("T", "How wide the arm is", "?"), ("U", "How wide the round end is", "?"),
+        ("V", "Big screw to nearer threaded hole", "?"), ("W", "Threaded hole to threaded hole", "?"),
+        ("X", "Whole length, end to end", "?"), ("Y", "Gap under the arm, to the servo", "?")]
+y = s.table(446, 176, 330, rows, 38)
+s.text(456, y + 30, "Also find out", size=15, weight="700")
+for i, q in enumerate(("How many metal horns came in all?   ______",
+                       "Does an M3 screw turn easily into both holes?   yes  /  no",
+                       "Do the holes go all the way through?   yes  /  no",
+                       "What is written on the horn?   ______")):
+    s.text(456, y + 56 + i * 24, q, size=12.5)
+s.save("measure-3.svg")
+
+subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(HERE / "measuring-sheet-3.pdf"), str(HERE / "measure-3.svg")], check=True)
 subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(HERE / "measuring-sheet.pdf"),
-                str(HERE / "measure-1.svg"), str(HERE / "measure-2.svg")], check=True)
-print("wrote docs/measure-1.svg, docs/measure-2.svg, docs/measuring-sheet.pdf")
+                str(HERE / "measure-1.svg"), str(HERE / "measure-2.svg"), str(HERE / "measure-3.svg")], check=True)
+print("wrote docs/measure-1.svg, -2.svg, -3.svg, docs/measuring-sheet.pdf (all three) and docs/measuring-sheet-3.pdf (the horn only)")

@@ -1,0 +1,18 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, servo extension lead, 3 wires	0	m	Base lead, Elbow lead, Shoulder lead, Wrist lead
+2	Connector, 2 capacitors, 1000 uF 16 V, legs side by side in the same screws, 2 pins	1		CAPS
+3	Connector, 5 V 10 A power supply, barrel plug 5.5 x 2.1 mm, 2 pins	1		SUPPLY
+4	Connector, Base servo, MS24, 3-pin plug, 3 pins	1		BASE
+5	Connector, Elbow servo, MS24, 3-pin plug, 3 pins	1		ELBOW
+6	Connector, Emergency stop button, NC contact (normally closed), 2 pins	1		STOP
+7	Connector, Inline fuse holder, 7.5 or 10 A fuse, 2 pins	1		FUSE
+8	Connector, Power socket on a short cable, 16 AWG, in the console's back wall, 2 pins	1		JACK
+9	Connector, Raspberry Pi Pico, five pins in a row, one plug, 5 pins	1		PICO
+10	Connector, Shoulder servo, MS24, 3-pin plug, 3 pins	1		SHOULDER
+11	Connector, Terminal block, 2 x 6, A is +, B is -, 13 pins	1		BLOCK
+12	Connector, Wrist servo, MS24, 3-pin plug, 3 pins	1		WRIST
+13	Wire, 16 AWG, BK	0	m	Black power wire
+14	Wire, 16 AWG, RD	0	m	Red power wire 1, Red power wire 2, Red power wire 3
+15	Wire, BK	0	m	Capacitor legs
+16	Wire, RD	0	m	Capacitor legs
+17	Wire, jumper wire, BK	0	m	Ground wire

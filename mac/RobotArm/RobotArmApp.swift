@@ -94,7 +94,7 @@ enum Checks {
         print("wrote", path)
     }
 
-    /// Connect, look at the limits, power on, move two joints, relax. Prints what happens.
+    /// Connect, look at the limits, calibrate a little, power on, move two joints, relax. Prints what happens.
     static func selfTest(port: String) {
         let (info, _) = Loaded.model
         let arm = ArmController(info: info)
@@ -107,11 +107,19 @@ enum Checks {
             let lim = arm.joints.map { "\(Int($0.min))…\(Int($0.max))" }.joined(separator: " ")
             print("\(label): link=\(arm.link) on=\(arm.servosOn) target=[\(t)] actual=[\(a)] limits=[\(lim)] \(arm.message)")
         }
+        func showCal(_ label: String) {
+            let c = arm.cal.map { String(format: "%+.1f/%d/%.3f", $0.trim, $0.direction, $0.scale) }.joined(separator: " ")
+            let lim = arm.joints.map { "\(Int($0.min))…\(Int($0.max))" }.joined(separator: " ")
+            print("\(label): cal=[\(c)] limits=[\(lim)] saved=\(arm.calSaved) \(arm.message)")
+        }
         let steps: [(Double, () -> Void)] = [
-            (1.0, { show("connected") }),
+            (1.0, { show("connected"); arm.nudgeTrim(0, by: 1.5); arm.flipDirection(2); arm.setLimits(1, lowest: 20, highest: 170) }),
+            (1.05, { showCal("calibrated while off") }),
             (1.1, { arm.setTarget(0, 80); arm.setTarget(1, 60) }),
             (1.5, { show("servos off, target set") }),
             (1.6, { arm.powerOn() }),
+            (1.8, { arm.flipDirection(2); arm.nudgeTrim(0, by: 0.5); arm.nudgeScale(3, by: 0.3); arm.saveCal() }),
+            (1.95, { showCal("while powered: flip and big scale step refused") }),
             (2.0, { show("powered"); arm.speed = 500; arm.setTarget(0, -30); arm.setTarget(2, 20) }),
             (2.6, { show("moving"); arm.stop() }),
             (3.2, { show("stopped part way") }),

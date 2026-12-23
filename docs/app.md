@@ -28,8 +28,28 @@ open mac/build/Build/Products/Debug/RobotArm.app
 | Joints | One slider per joint. The first number is where you asked it to go, "now" is where it is on its way there. |
 | Speed | How fast the joints turn, in degrees a second. It tops out at 60, and the Pico refuses anything faster (`MAX_SPEED` in `firmware/main.py`). |
 | Poses | Saved positions. A pose outside a joint's limits stops at the limit. |
+| Move / Calibrate | Switches the left side between the everyday controls and the [Calibrate page](#calibrating). |
 
-When a Pico is connected, the sliders only go as far as the Pico's limits. These start narrow, 45° each way, and are widened in `firmware/main.py` once a servo's real end positions are known.
+When a Pico is connected, the sliders only go as far as the Pico's limits. These start narrow, 45° each way, and are widened on the Calibrate page once a servo's real end positions are known.
+
+## Calibrating
+
+**Calibrating** means teaching the Pico a few numbers for each joint, so that 30° on the slider is really 30° on the arm. Do it once per joint, after that joint is built. It needs a connected Pico. The servos move, so the [house rules](safety.md) apply.
+
+Pick the joint at the top of the Calibrate page, then go through the four steps:
+
+| Step | What you do | Why |
+|---|---|---|
+| 1. Middle | Press Go to middle, then nudge with the ±0.5° and ±1° buttons until the joint is exactly at its middle pose | The horn only fits on the shaft every 14.4°, so it can sit up to 7° off. The nudge is the **trim**. More than 7°: move the horn one tooth. |
+| 2. Direction | Press Move +10°. If the joint goes the wrong way, relax the servos and press Flip direction | Some servos sit mirrored in the arm |
+| 3. Scale | Send the joint 45° from the middle, measure how far it really turned, type that in and press Use | A servo's degrees can be a little bigger or smaller than true degrees |
+| 4. Limits | Step Lowest and Highest outward, 5° at a time, stopping before anything touches | The limits start at 45° each way |
+
+To measure an angle on the shoulder, elbow or wrist, lay a phone on the arm section and use its level app. For the base, use a paper protractor under the arm.
+
+Every change works right away. **Save on the Pico** writes the numbers to the file `cal.json` on the Pico, so they are still there after unplugging.
+
+Two protections: while the servos have power, the Pico refuses a change of direction and takes trim and scale only in small steps, so a calibration can never make the arm jump. And the app never sets limits wider than the 3D model allows.
 
 ## How the parts talk
 
@@ -48,13 +68,18 @@ The app and the Pico send each other short lines of text:
 | `STOP` | Halt every joint where it is, and hold there |
 | `ON` | Start sending pulses to the servos |
 | `OFF` | Stop sending pulses: the arm drops |
-| `?` | Ask for the limits and the state |
+| `?` | Ask for the limits, the calibration and the state |
 | `P` | Ping; the Pico answers `PONG arm 1` |
+| `C` | Ask for the calibration |
+| `C 0 1.5 1 1.000 -45 45` | Set joint 0's calibration: trim in degrees, direction (1 or -1), scale, lowest, highest |
+| `SAVE` | Keep the calibration in the Pico's memory; the Pico answers `SAVED` |
 
 | The Pico sends | Meaning |
 |---|---|
 | `A 1 30.0 60.0 -20.0 0.0` | 1 = servos on, then where each joint is being told to be |
 | `L 0 base -45.0 45.0` | A joint's limits, after `?` |
+| `C 0 1.5 1 1.000 -45.0 45.0` | A joint's calibration, after `?` or `C` |
+| `ERR …` | The Pico didn't understand a line, or refused it |
 
 Four rules are built in on purpose (see also [safety](safety.md)):
 
@@ -73,7 +98,7 @@ Angles are the 3D model's: base 0° is forward, shoulder 0° is flat forward and
 python3 firmware/sim.py
 ```
 
-It prints a port name, such as `port: /dev/ttys012`. Start the app with that port and it appears in the port list:
+It prints a port name, such as `port: /dev/ttys012`, and the folder where it keeps its `cal.json`. Start the app with that port and it appears in the port list:
 
 ```
 ARM_PORT=/dev/ttys012 mac/build/Build/Products/Debug/RobotArm.app/Contents/MacOS/RobotArm
@@ -85,6 +110,7 @@ ARM_PORT=/dev/ttys012 mac/build/Build/Products/Debug/RobotArm.app/Contents/MacOS
 |---|---|
 | `mac/RobotArm/RobotArmApp.swift` | Where the app starts |
 | `mac/RobotArm/ContentView.swift` | The window: controls on the left, 3D view on the right |
+| `mac/RobotArm/CalibrateView.swift` | The Calibrate page |
 | `mac/RobotArm/ArmScene.swift` | Builds the 3D picture, with each section hanging on the joint before it |
 | `mac/RobotArm/ArmController.swift` | Keeps track of targets and positions, and talks to the Pico |
 | `mac/RobotArm/SerialPort.swift` | The USB line |

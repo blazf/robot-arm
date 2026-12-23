@@ -12,13 +12,25 @@ Only for the small **9g servo**, with nothing attached to it.
 
 Pins 38 and 40 are on the right side, 3rd and 1st from the top, with the USB connector up and the chips facing you. Unplug the USB before changing any wire. If the Pico restarts when the servo moves, the servo is pulling too much: stop and use the 5 V supply.
 
-**Never power a DS3218 from the Pico.**
+**Never power a big servo from the Pico.**
 
 ## The full arm
 
 ![Wiring of the full arm](wiring.svg)
 
-The picture is drawn by `docs/wiring_diagram.py`; change the script and run it again when the wiring changes. The same thing in text:
+The picture is drawn by `docs/wiring_diagram.py`; change the script and run it again when the wiring changes.
+
+**Pin by pin**, in the same kind of diagram as the rover's. Every box is a part, every row a pin or screw, every line a wire in its real colour:
+
+[![Pin-by-pin wiring](../hardware/wiring/arm.png)](../hardware/wiring/arm.svg)
+
+Source: [`hardware/wiring/arm.yml`](../hardware/wiring/arm.yml) (WireViz, a program that draws wiring from a text file). After editing it, draw it again with the rover's copy of the program:
+
+```
+/Users/blazf/Projects/hobby/mars-rover/.venv/bin/wireviz hardware/wiring/arm.yml
+```
+
+The same thing in text:
 
 ```
 5 V 10 A supply ── jack ─ + ── 7.5 or 10 A fuse ── STOP button ──▶ terminal block A (+) ──▶ servo red wires

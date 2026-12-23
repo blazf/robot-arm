@@ -19,11 +19,11 @@ The main parts were ordered on 2026-12-21.
 
 ## Ordered
 
-Ordered from Amazon on 2026-12-21, $133.92 before tax. Nothing has arrived or been tested yet.
+Ordered from Amazon on 2026-12-21, $133.92 before tax. The servos, stop button, terminal block and small parts have arrived and been measured (2026-12-22). Nothing is powered or tested yet.
 
 | Part | Qty | What was ordered | Price |
 |---|---|---|---|
-| **DS3218 servo, 180° version** | 5 (4 + a spare) | Miuzei 20 kg digital servo, metal gears, 25T. One 4-pack and one single from the same listing. Listed at 22.8 kg·cm at 6.8 V; **nothing stated for 5 V or for stall current**. Comes with a metal arm-shaped horn (not a disc) and plastic horns. | $47.99 + $13.99 |
+| **20 kg servo, 180° version** (label: MS24; the notes used to call it DS3218, a look-alike) | 5 (4 + a spare) | Miuzei 20 kg digital servo, metal gears, 25T. One 4-pack and one single from the same listing. Listed at 22.8 kg·cm at 6.8 V; Leaflet: MS24-A, 20.5 kg·cm and 2.1 A stall at 4.8 V. Each came with a metal clamping arm horn with two M3 holes (the one we use) and plastic horns: a disc, a 4-arm star, a 6-arm star and arms. | $47.99 + $13.99 |
 | **5 V 10 A power supply** | 1 | Aclorol 5 V 10 A 50 W enclosed brick, 5.5 × 2.1 mm plug | $19.99 |
 | Barrel jack cable | 3 | 16 AWG pigtail, female 5.5 × 2.1 mm socket with red and black wire ends, 0.8 ft, listed at 15 A. Replaces the screw-terminal adapter, which is only made for 3–5 A. | $9.99 |
 | Power distribution terminal block | 1 | OONO 30 A 2 × 6 module: inputs A and B, six outputs each, for 26–10 AWG wire. **A is +, B is −.** No cover; the bare underside must never rest on metal. | $12.99 |
@@ -37,14 +37,14 @@ Wire joins are soldered and covered with heat-shrink tube (both at home), so no 
 
 | Part | Qty | What to look for |
 |---|---|---|
-| Black PLA | 1 spool (1 kg) | The 3D draft needs about 520 g, plus test prints. Skip only if well over 650 g is left. |
-| Clamps | 2 | Small bar clamps or C-clamps with soft pads. They must open wider than the desk top is thick plus 6 mm for the foot, and reach in about 30 mm. Needed from step 4, not before. |
+| Black PLA | 1 spool (1 kg) | The 3D draft needs about 590 g, plus test prints. Skip only if well over 650 g is left. |
+| Clamps | 2 | Small bar clamps or C-clamps with soft pads. The desk top is 16 mm thick and the foot 6 mm, so they must open to at least 25 mm, and reach in about 30 mm. Needed from step 4, not before. |
 
 ## Check when the parts arrive
 
 - The servo label says 180°, and all five are the same.
 - The supply's plug is centre positive, and it measures about 5 V.
-- The horn: the 3D draft assumes a round disc. Measure the arm-shaped one and redraw the side plate around it, or buy 25T metal disc horns.
+- The horn: done. The draft uses the metal arm horn that came with each servo.
 - The barrel jack socket doesn't get warm after the arm has worked for a while.
 
 ## Watch out for, if more servos are ever bought

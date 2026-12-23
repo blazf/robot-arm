@@ -44,7 +44,7 @@ label(335, 292, "GND  pin 3", "middle", 13)
 servos = [("Base", 60), ("Shoulder", 185), ("Elbow", 310), ("Wrist", 435)]
 BROWN_X, RED_X = 1110, 1145
 for (name, y), (gp, _, py), cx in zip(servos, pins, (570, 540, 510, 480)):
-    box(900, y, 180, 100, f"{name} servo", ("DS3218",))
+    box(900, y, 180, 100, f"{name} servo", ("MS24",))
     wire([(430, py), (cx, py), (cx, y + 50), (900, y + 50)], ORANGE)
     label(892, y + 43, f"signal {gp}", "end", 12, "#a35f00")
     wire([(1080, y + 35), (BROWN_X, y + 35)], BLACK)

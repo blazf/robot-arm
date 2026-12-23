@@ -7,6 +7,8 @@ struct ContentView: View {
 
     @State private var askPowerOn = false
     @State private var askRelax = false
+    /// "move" or "calibrate". ARM_PAGE=calibrate starts on the second one (for the layout check).
+    @State private var page = ProcessInfo.processInfo.environment["ARM_PAGE"] == "calibrate" ? "calibrate" : "move"
 
     var body: some View {
         HStack(spacing: 0) {
@@ -57,27 +59,16 @@ struct ContentView: View {
                 .keyboardShortcut(.space, modifiers: [])
                 .help("Halts every joint where it is. The servos keep holding.")
                 connection
-                Divider()
-                jointSliders
-                Divider()
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text("Speed").font(.headline)
-                        Spacer()
-                        Text("\(Int(arm.speed))° a second").foregroundStyle(.secondary).monospacedDigit()
-                    }
-                    Slider(value: $arm.speed, in: 10...ArmController.maxSpeed, step: 5)
+                Picker("Page", selection: $page) {
+                    Text("Move").tag("move")
+                    Text("Calibrate").tag("calibrate")
                 }
-                Divider()
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Poses").font(.headline)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], alignment: .leading, spacing: 6) {
-                        ForEach(arm.poses, id: \.name) { pose in
-                            Button { arm.go(to: pose) } label: {
-                                Text(pose.name).frame(maxWidth: .infinity)
-                            }
-                        }
-                    }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                if page == "calibrate" {
+                    CalibrateView()
+                } else {
+                    movePage
                 }
                 if !arm.message.isEmpty {
                     Text(arm.message)
@@ -87,6 +78,30 @@ struct ContentView: View {
                 }
             }
             .padding(16)
+        }
+    }
+
+    @ViewBuilder private var movePage: some View {
+        jointSliders
+        Divider()
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Speed").font(.headline)
+                Spacer()
+                Text("\(Int(arm.speed))° a second").foregroundStyle(.secondary).monospacedDigit()
+            }
+            Slider(value: $arm.speed, in: 10...ArmController.maxSpeed, step: 5)
+        }
+        Divider()
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Poses").font(.headline)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], alignment: .leading, spacing: 6) {
+                ForEach(arm.poses, id: \.name) { pose in
+                    Button { arm.go(to: pose) } label: {
+                        Text(pose.name).frame(maxWidth: .infinity)
+                    }
+                }
+            }
         }
     }
 

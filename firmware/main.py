@@ -7,13 +7,26 @@
 #   STOP                                  halt every joint where it is, and hold there
 #   ON                                    start sending pulses: the servos take up their positions
 #   OFF                                   stop sending pulses: the servos stop holding and the arm DROPS
-#   ?                                     answers with the limits (L lines) and the state (A line)
+#   ?                                     answers with the limits (L lines), the calibration (C lines) and the state (A line)
 #   P                                     ping, answers "PONG arm 1"
+#   C                                     answers with the calibration, one C line per joint
+#   C <number> <trim> <direction> <scale> <lowest> <highest>     set one joint's calibration (see below)
+#   SAVE                                  keep the calibration in the Pico's memory, answers "SAVED"
 #
 # The Pico answers, 20 times a second while something moves, else twice a second:
 #
 #   A <on> <base> <shoulder> <elbow> <wrist>     on = 1 while pulses are sent
 #   L <number> <name> <lowest> <highest>         once per joint, after "?"
+#   C <number> <trim> <direction> <scale> <lowest> <highest>     once per joint, after "?" or "C"
+#
+# Calibration makes the model's degrees and the real arm agree. Each joint has:
+#   trim        degrees added at the servo, to put its middle exactly right (the horn only fits every 14.4 degrees)
+#   direction   1 or -1: which way the servo turns for "more degrees"
+#   scale       1.0 if the servo's degrees are true; a little more or less if it turns too little or too much
+#   lowest, highest   how far the joint may go
+# It lives in the file cal.json on the Pico after SAVE; until then a change is gone at power-off.
+# While the servos have power, the direction can't change and trim and scale only in small steps,
+# so that a calibration line can never make the arm jump.
 #
 # Different from the rover on purpose: when commands stop coming, the rover stops its
 # motors. An arm must HOLD where it is, or it falls. So there is no timeout here: the
@@ -26,6 +39,7 @@
 # A servo reads its position from the length of a pulse that comes 50 times a second:
 # 1500 microseconds (us) is the middle, about 11 us more or less turns it 1 degree.
 
+import json
 import math
 import sys
 import uselect
@@ -35,8 +49,9 @@ from machine import Pin, PWM
 # One row per joint. Angles are the 3D model's: base 0 = forward, shoulder 0 = flat forward
 # and 90 = straight up, elbow and wrist 0 = in line with the section before.
 #   name, pin, lowest, highest, angle at the servo's middle, direction (1 or -1)
-# The limits start narrow (45 degrees each way, pulses 1000..2000 us). Widen them one
-# servo at a time, once its real end positions have been found.
+# These are the values before calibration. The limits start narrow (45 degrees each way,
+# pulses 1000..2000 us). Widen them one servo at a time, from the app's Calibrate page,
+# once its real end positions have been found.
 JOINTS = (
     ("base", 2, -45.0, 45.0, 0.0, 1),
     ("shoulder", 3, 45.0, 135.0, 90.0, 1),
@@ -49,6 +64,11 @@ US_LOWEST, US_HIGHEST = 500, 2500   # never send a pulse outside this, whatever 
 
 SPEED = 40.0        # degrees per second, changed by V
 MAX_SPEED = 60.0    # V can't go above this. Raise it only when everyone knows the arm.
+CAL_FILE = "cal.json"
+TRIM_MAX = 20.0                 # degrees: more than this means the horn should go on a tooth further
+SCALE_MIN, SCALE_MAX = 0.8, 1.2
+REACH = 90.0                    # a joint can never be allowed further than this from its servo's middle
+TRIM_STEP, SCALE_STEP = 2.0, 0.05   # the biggest change in one C line while the servos have power
 ACCEL = 240.0       # how quickly a joint speeds up and slows down, degrees per second, each second
 TICK_MS = 20        # one step of movement per servo pulse
 N = len(JOINTS)
@@ -71,15 +91,61 @@ target = list(pos)
 on = False
 speed = SPEED
 
+trim = [0.0] * N                             # the calibration, one value per joint
+direction = [j[5] for j in JOINTS]
+scale = [1.0] * N
+lowest = [j[2] for j in JOINTS]
+highest = [j[3] for j in JOINTS]
+
 
 def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
 
 def write_pulses():
-    for i, (_, _, _, _, middle, direction) in enumerate(JOINTS):
-        us = US_MIDDLE + (pos[i] - middle) * direction * US_PER_DEGREE
+    for i in range(N):
+        turn = (pos[i] - JOINTS[i][4]) * scale[i] + trim[i]          # degrees from the servo's middle
+        us = US_MIDDLE + turn * direction[i] * US_PER_DEGREE
         pwms[i].duty_ns(int(clamp(us, US_LOWEST, US_HIGHEST) * 1000) if on else 0)
+
+
+def set_cal(i, t, d, s, lo, hi):
+    """Take one joint's calibration if it is sensible and safe right now. Says whether it did."""
+    middle = JOINTS[i][4]
+    if d not in (1, -1) or abs(t) > TRIM_MAX or not SCALE_MIN <= s <= SCALE_MAX:
+        return False
+    if hi - lo < 1 or lo < middle - REACH or hi > middle + REACH:
+        return False
+    if on and (d != direction[i] or abs(t - trim[i]) > TRIM_STEP + 0.001 or abs(s - scale[i]) > SCALE_STEP + 0.001):
+        return False                         # this would make a powered servo jump
+    trim[i], direction[i], scale[i], lowest[i], highest[i] = t, d, s, lo, hi
+    target[i] = clamp(target[i], lo, hi)     # if the joint is now outside its limits it walks back in, gently
+    if not on:
+        pos[i] = target[i]
+    return True
+
+
+def load_cal():
+    try:
+        with open(CAL_FILE) as f:
+            rows = json.load(f)
+        for i, row in enumerate(rows[:N]):
+            set_cal(i, float(row[0]), int(row[1]), float(row[2]), float(row[3]), float(row[4]))
+    except (OSError, ValueError, TypeError, IndexError):
+        pass                                 # no file yet, or a broken one: keep the values from the table
+
+
+def save_cal():
+    with open(CAL_FILE, "w") as f:
+        json.dump([[trim[i], direction[i], scale[i], lowest[i], highest[i]] for i in range(N)], f)
+
+
+def print_cal(i):
+    print("C", i, "%.1f" % trim[i], direction[i], "%.3f" % scale[i], "%.1f" % lowest[i], "%.1f" % highest[i])
+
+
+def print_limits(i):
+    print("L", i, JOINTS[i][0], lowest[i], highest[i])
 
 
 def step(dt):
@@ -115,7 +181,7 @@ def handle(line):
     try:
         if cmd == "J" and len(parts) == 1 + N:
             for i in range(N):
-                target[i] = clamp(float(parts[1 + i]), JOINTS[i][2], JOINTS[i][3])
+                target[i] = clamp(float(parts[1 + i]), lowest[i], highest[i])
             if not on:                       # nothing is moving: this is only where ON will put the servos
                 for i in range(N):
                     pos[i], vel[i] = target[i], 0.0
@@ -131,8 +197,29 @@ def handle(line):
             for i in range(N):
                 target[i], vel[i] = pos[i], 0.0
         elif cmd == "?":
-            for i, j in enumerate(JOINTS):
-                print("L", i, j[0], j[2], j[3])
+            for i in range(N):
+                print_limits(i)
+            for i in range(N):
+                print_cal(i)
+        elif cmd == "C" and len(parts) == 1:
+            for i in range(N):
+                print_cal(i)
+        elif cmd == "C" and len(parts) == 7:
+            i = int(parts[1])
+            if not 0 <= i < N or not set_cal(i, float(parts[2]), int(parts[3]), float(parts[4]), float(parts[5]), float(parts[6])):
+                print("ERR", line.strip())
+                if 0 <= i < N:
+                    print_cal(i)             # so the Mac shows what is really set
+                return
+            print_limits(i)
+            print_cal(i)
+        elif cmd == "SAVE":
+            try:
+                save_cal()
+                print("SAVED")
+            except OSError:
+                print("ERR SAVE")
+            return
         elif cmd == "P":
             print("PONG arm 1")
             return
@@ -146,6 +233,7 @@ def handle(line):
     report()
 
 
+load_cal()
 poll = uselect.poll()
 poll.register(sys.stdin, uselect.POLLIN)
 

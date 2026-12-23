@@ -4,7 +4,7 @@
 
 A desk-sized, 3D-printed robot arm, built together by a parent and a kid, and controlled from the Mac. It ends in a flat plate for now, ready for a gripper later. Later it could ride on the [Mars rover](https://github.com/blazf/mars-rover).
 
-**Status (2026-12-21):** a first 3D draft of the whole arm exists, the parts are ordered, and the Mac app and Pico program are written but not yet tried on a real Pico. Nothing is printed yet.
+**Status (2026-12-22):** the parts have arrived and been measured, and the 3D model now uses the measured sizes. The Mac app and Pico program are written but not yet tried on a real Pico. Nothing is printed yet.
 
 ![First 3D draft of the arm](docs/arm-draft.jpg)
 
@@ -13,7 +13,7 @@ A desk-sized, 3D-printed robot arm, built together by a parent and a kid, and co
 | Joints | 4: base turn, shoulder, elbow, wrist tilt |
 | Reach | about 25 cm from the shoulder |
 | Lift | 100 g with the arm straight out |
-| Servos | 4 × DS3218 (20 kg class, 180°) |
+| Servos | 4 × Miuzei MS24 (20 kg class, 180°) |
 | Brain | Raspberry Pi Pico (the old one, no wireless) |
 | Control | A Mac app with a 3D twin of the arm → USB cable → Pico, later with the Xbox controller |
 | Power | 5 V 10 A plug-in supply for the servos; the Mac's USB for the Pico |

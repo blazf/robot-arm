@@ -22,12 +22,13 @@
 <main>
 
   <h2>Now</h2>
-  <p>We're building a small robot arm for the desk, together, one small step at a time. The whole arm is drawn in 3D, the parts are ordered, and the Mac app and the Pico program are written. Nothing is printed yet, and nothing has moved yet.</p>
+  <p>We're building a small robot arm for the desk, together, one small step at a time. The whole arm is drawn in 3D, the parts have arrived and been measured, and the Mac app and the Pico program are written. Nothing is printed yet, and nothing has moved yet.</p>
   <ul class="entries">
-    <li><b>Draw the whole arm in 3D</b> <span class="ok">[done]</span>: from the sizes in shop listings, to see the shape and check that nothing bumps into anything.</li>
+    <li><b>Draw the whole arm in 3D</b> <span class="ok">[done]</span>: first from the sizes in shop listings, to see the shape and check that nothing bumps into anything.</li>
     <li><b>Order the parts</b> <span class="ok">[done]</span>: servos, power supply, wires, bearings and a stop button.</li>
     <li><b>Move one small servo</b> [now]: the app and the Pico program are tested against a pretend Pico. Next we try them on the real Pico with a tiny servo.</li>
-    <li><b>Test a real servo and measure it</b> [next]: then the true sizes go into the 3D design.</li>
+    <li><b>Measure the real parts</b> <span class="ok">[done]</span>: the true sizes are in the 3D design now.</li>
+    <li><b>Test a real servo</b> [next]: one big servo on the power supply, and one printed test holder to see if it fits.</li>
     <li><b>Print the base and shoulder</b>: test with a stick and a 100 g weight. Nothing else is printed until this works.</li>
     <li><b>Print the elbow, wrist and end plate</b>: and set safe limits so the arm can't hit itself or the table.</li>
     <li><b>Drive it with an Xbox controller</b>: later a gripper, and maybe a ride on <a href="https://blazf.github.io/mars-rover/">our rover</a>.</li>
@@ -36,7 +37,7 @@
   <h2 id="model">Try it</h2>
   <p>This is the real 3D model, the same one the parts will be printed from. Move a slider to turn a joint, or pick a pose. Drag to look around.</p>
   <div class="viewer"><iframe title="3D model of the robot arm with a slider for each joint" loading="lazy" src="3d/index.html"></iframe></div>
-  <p class="muted">Colours only tell the sections apart: red base, yellow upper arm, blue forearm, green end plate. Black parts are servos. The design is a draft until real parts are measured, so please don't print from it yet.</p>
+  <p class="muted">Colours only tell the sections apart: red base, yellow upper arm, blue forearm, green end plate. Black parts are servos. The sizes were measured with a ruler and no part has been test-printed, so please don't print from it yet.</p>
 
   <h2 id="how">How it works</h2>
   <p>A <b>servo</b> is a small motor that turns to an angle you tell it and then holds there. The arm has one at every joint: the base turns, the shoulder lifts, the elbow bends, and the wrist tilts a flat end plate.</p>
@@ -46,7 +47,7 @@
   <ul class="entries">
     <li><b>The Mac app</b>: we move a slider, and the app sends a short line of text such as <code>J 30 60 -20 0</code>, the angle for each of the four joints.</li>
     <li><b>The Pico</b>: a Raspberry Pi Pico, a tiny computer the size of a stick of gum. It turns the angles into signals, and speeds each joint up and slows it down gently.</li>
-    <li><b>The servos</b>: four DS3218 servos do the moving. They get their own strong 5 V power supply, because the Pico can't feed them.</li>
+    <li><b>The servos</b>: four 20 kg servos (Miuzei MS24) do the moving. They get their own strong 5 V power supply, because the Pico can't feed them.</li>
   </ul>
 
   <h2 id="app">The app and its twin</h2>
@@ -118,10 +119,19 @@
     </div>
   </article>
 
+  <article class="entry">
+    <time>2026-12-22</time>
+    <h3>The parts arrive, and get measured</h3>
+    <p>We filled in the sheets with a ruler: 14 sizes on the servo, 24 on the stop button, the terminal block and the small things, and 8 on the horn. Then the numbers went into the 3D design in place of the guesses.</p>
+    <p>The servo is 4.5 mm taller with its horn than the shop said, so every joint got a little wider. The stop button's inside part is only half as long as we guessed, so its box on the foot is lower now.</p>
+    <p>The back of the foot got tidied up too: one box with a flat cover holds the power socket, the fuse, the terminal block and the Pico, and the red stop button sits on one end of it. The USB and power plugs go in from behind.</p>
+    <div class="lesson"><b>What we learned:</b> the drawing assumed a round metal <b>horn</b> (the piece on the servo's shaft that the arm is fixed to) with four screw holes. The one in the box is a small metal arm with two holes so close together that only one screw head fits. So the printed plate now has two rails that hug the horn and do the turning, and a single screw just holds the plate on.</div>
+  </article>
+
   <h2 id="parts">Parts</h2>
   <table>
     <tr><th>Part</th><th>What it's for</th><th>Price</th></tr>
-    <tr><td>5 × DS3218 servo, 180°</td><td>One per joint, and a spare</td><td>$61.98</td></tr>
+    <tr><td>5 × 20 kg servo (MS24), 180°</td><td>One per joint, and a spare</td><td>$61.98</td></tr>
     <tr><td>5 V 10 A power supply</td><td>Power for the servos</td><td>$19.99</td></tr>
     <tr><td>Terminal block, power cable, capacitors</td><td>Sharing the power out safely</td><td>$32.97</td></tr>
     <tr><td>Servo extension leads</td><td>Reaching the far joints</td><td>$11.99</td></tr>
@@ -149,10 +159,10 @@
   <div class="field"><span class="label">Joints</span>4: base, shoulder, elbow, wrist</div>
   <div class="field"><span class="label">Reach</span>25 cm</div>
   <div class="field"><span class="label">Lift</span>100 g</div>
-  <div class="field"><span class="label">Motors</span>4 × DS3218 servo</div>
+  <div class="field"><span class="label">Motors</span>4 × 20 kg servo (MS24)</div>
   <div class="field"><span class="label">Brain</span>Raspberry Pi Pico</div>
   <div class="field"><span class="label">Control</span>Mac app with a 3D twin</div>
-  <div class="field"><span class="label">Printed plastic</span>about 520 g</div>
+  <div class="field"><span class="label">Printed plastic</span>about 590 g</div>
   <div class="field"><span class="label">Parts so far</span>$144</div>
   <div class="field"><span class="label">Started</span>December 2026</div>
   <div class="links">

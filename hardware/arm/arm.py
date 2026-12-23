@@ -6,8 +6,9 @@ Writes arm.glb and arm.json for viewer.html and the same model for the Mac app (
 and prints sizes, weights, the shoulder load
 and a check that no part runs into another when the joints turn.
 
-The servo sizes below come from shop listings and typical DS3218 drawings. They get replaced
-by sizes measured on a real servo (docs/design.md) before any servo holder is printed.
+The servo, horn, stop button and terminal block sizes below were measured on the real parts with a ruler
+(docs/measuring-sheet-filled.pdf), to about half a millimetre; the servo body is from its leaflet. Check the tight fits with calipers,
+and print one test holder, before printing the rest.
 
 Every arm joint is built the same way:
   HOLDER  a box around the servo. The servo drops in from the horn side and hangs on its ears.
@@ -34,14 +35,22 @@ import trimesh
 
 HERE = Path(__file__).parent
 
-# ---------------- servo: DS3218, sizes NOT measured yet --------------------
-SV_L, SV_W, SV_H = 40.0, 20.0, 38.5          # body: length, width, height of the case
+# ---------------- servo: Miuzei MS24-A (20 kg, 180 degrees, 25T) ------------
+# Body size from the leaflet in the box; the rest measured with a ruler (docs/measuring-sheet-filled.pdf).
+SV_L, SV_W, SV_H = 40.0, 20.5, 40.5          # body: length, width, height of the case
 SV_SHAFT = 10.0                              # shaft centre, from the near end of the body
-EAR_Z, EAR_T, EAR_L = 28.0, 2.5, 54.5        # mounting ears: underside height, thickness, tip to tip
-EAR_HOLES_X, EAR_HOLES_Y, EAR_HOLE_D = 49.5, 10.0, 4.4
-HORN_D, HORN_TOP = 21.0, 44.5                # round metal horn; its top face, from the servo's bottom
-HORN_PCD_R = 7.0                             # horn screw holes: distance from the centre
-SV_MASS = 60.0                               # g
+EAR_Z, EAR_T, EAR_L = 28.0, 3.0, 55.0        # mounting ears: underside height, thickness, tip to tip
+EAR_HOLES_X, EAR_HOLES_Y, EAR_HOLE_D = 48.0, 10.0, 4.0
+# The horn is the METAL arm that came with each servo: it clamps on the shaft and has two M3 threaded holes.
+HORN_TOP = 49.0                              # its top face, from the servo's bottom
+HORN_T, HORN_W, HORN_END_D = 4.0, 8.0, 15.0  # arm thickness, arm width, width of the round end on the shaft
+HORN_LEN = 35.0 - HORN_END_D / 2             # 27.5: shaft centre to the tip
+HORN_HOLE_1, HORN_HOLE_GAP = 20.0, 4.0       # shaft centre to the nearer threaded hole, and on to the next. The gap
+                                             # is too small for two screw heads, so ONE M3 screw goes in, through a
+                                             # slot that reaches both holes; printed rails hug the arm and do the turning
+KEY_FIT, KEY_W, KEY_H = 0.3, 4.5, 3.5        # air beside the horn, width and height of each rail
+KEY_X0, KEY_X1 = HORN_END_D / 2 + 1.5, HORN_LEN + 6.0
+SV_MASS = 69.0                               # g, weighed with a horn (the leaflet says 60 g for the bare servo)
 
 # ---------------- hardware -------------------------------------------------
 M3_CLEAR = 3.4
@@ -51,7 +60,7 @@ BRG_OD, BRG_ID, BRG_W = 22.0, 8.0, 7.0       # 608 bearing
 # ---------------- sizes ----------------------------------------------------
 L_UPPER, L_FORE, L_HAND = 120.0, 100.0, 30.0  # shoulder-elbow, elbow-wrist, wrist-end plate
 FIT = 0.25                                   # air around the servo in its pocket
-WALL = 3.75                                  # holder wall beside the servo
+WALL = 3.5                                   # holder wall beside the servo
 HALF = SV_W / 2 + FIT + WALL                 # 14: half the height of a holder and of a link
 BACK_T = 4.0                                 # holder wall under the servo's bottom
 HOLD_REAR, HOLD_FRONT = -42.0, 20.0          # holder ends, measured from the shaft
@@ -64,23 +73,34 @@ END_R = 15.0                                 # round end of the side plates
 FRAME_L = 20.0                               # the hollow block the plates screw to
 
 FOOT, FOOT_T, FOOT_R = 160.0, 6.0, 12.0      # foot plate: width, and how far it reaches forward (half of this)
-FOOT_BACK = 130.0                            # the foot reaches further back, for the electronics
+FOOT_BACK = 140.0                            # the foot reaches further back, for the console
 PAD_L, PAD_W = 44.0, 32.0                    # clamp pads: flat ears at the two back corners, clear of everything
-TRAY_X0, TRAY_X1, TRAY_HALF_W = -128.0, -62.0, 72.0   # electronics area on the foot, behind the pedestal
-TRAY_WALL, TRAY_H = 2.0, 14.0
-TRAY_MAX_H = 34.0                            # nothing here may be taller: the turret's rim passes above
+# The console: one box across the back of the foot. Electronics under a flat cover, the stop button on one end,
+# the USB and power plugs at the back.
+CON_X0, CON_X1 = -FOOT_BACK, -62.0           # back wall and front wall (the front stays clear of the turret)
+CON_WALL, CON_H, COVER_T = 2.4, 34.0, 2.0    # wall thickness, wall height, cover thickness
 PICO_L, PICO_W, PICO_H = 51.0, 21.0, 12.0    # Pico with its pins and the plug on them
-BLOCK_L, BLOCK_W, BLOCK_H = 70.0, 45.0, 25.0  # terminal block: a GUESS until the real one is measured
-STOP_W, STOP_H = 68.0, 50.0                  # emergency stop: printed socket under the bought yellow lid. GUESSES
-STOP_LID_H, STOP_HEAD_D, STOP_HEAD_H = 20.0, 40.0, 24.0   # until the real button is measured
-STOP_X0, STOP_Y0 = -FOOT_BACK, -TRAY_HALF_W  # at a back corner: nearest the user, furthest from the moving parts
+BLOCK_L, BLOCK_W, BLOCK_H = 57.0, 38.0, 27.0  # terminal block, measured. Screws down at its corners: 50 x 32 mm, 3 mm holes
+FUSE_L, FUSE_W = 41.0, 12.0                  # fuse holder, measured
+JACK_L, JACK_W = 34.0, 12.0                  # power socket on its short cable, measured
+STOP_W = 68.0                                # emergency stop: the bought yellow lid, measured. Its contact block
+STOP_H = CON_H + COVER_T                     # (30 x 30 mm) hangs 24 mm under the lid, into the console
+STOP_LID_H, STOP_HEAD_D, STOP_HEAD_H = 21.0, 40.0, 26.0   # measured: the red head ends 34 mm above the lid
+STOP_SCREWS, STOP_SCREW_D = 50.0, 4.0        # the lid's four screws: 50 x 50 mm
+STOP_X0, STOP_Y0 = CON_X0 + (CON_X1 - CON_X0 - STOP_W) / 2, -FOOT / 2   # at one end: nearest the user, furthest from the moving parts
+BAY_Y = STOP_Y0 + STOP_W                     # the wall between the button's end and the electronics
+JACK_Y = BAY_Y + CON_WALL + 2 + JACK_W / 2   # lanes, side by side from that wall: power socket,
+BLOCK_Y = JACK_Y + JACK_W / 2 + 3 + BLOCK_W / 2      # terminal block,
+PICO_Y = BLOCK_Y + BLOCK_W / 2 + 3 + PICO_W / 2      # Pico. The fuse lies across, in front of the block
+CON_POSTS = [(CON_X0 + 7, FOOT / 2 - 6.4), (CON_X1 - 7, FOOT / 2 - 6.4)]     # two posts at the far end
 PED_R = 46.0                                 # round pedestal around the base servo
 RING_IN = 41.0                               # the turret slides on a ring this wide inside
 FLANGE_R, FLANGE_T = 52.0, 4.0               # rim the turret's hooks reach under
-RING_TOP = FOOT_T + HORN_TOP                 # 50.5: top of the slide ring = top of the base horn
+RING_TOP = FOOT_T + HORN_TOP                 # 55: top of the slide ring = top of the base horn
 TURRET_R, TURRET_T = 60.0, 6.0
+BASE_HORN_TURN = 90                          # degrees: which way the base servo's horn points when the arm faces forward
 PLINTH = 4.0                                 # lifts the shoulder so the arm clears the turret disc
-SHOULDER_Z = RING_TOP + TURRET_T + PLINTH + HALF     # 74.5: height of the shoulder shaft
+SHOULDER_Z = RING_TOP + TURRET_T + PLINTH + HALF     # 79: height of the shoulder shaft
 
 PLA, FILL = 1.24, 0.6                        # g/cm³, and how much of a printed part is plastic (guess)
 
@@ -104,7 +124,6 @@ def revolve(pts):
 
 _mid = SV_SHAFT - SV_L / 2                   # body centre, measured from the shaft (-10)
 EAR_XY = [(_mid + sx * EAR_HOLES_X / 2, sy * EAR_HOLES_Y / 2) for sx in (-1, 1) for sy in (-1, 1)]
-HORN_XY = [(0, 0)] + [(HORN_PCD_R * math.cos(a), HORN_PCD_R * math.sin(a)) for a in (0, math.pi / 2, math.pi, -math.pi / 2)]
 
 
 # ============ parts in the servo's own frame ===============================
@@ -118,13 +137,30 @@ def servo():
 
 
 def horn():
-    return cyl(0, 0, SV_H + 2, HORN_TOP, HORN_D)
+    """The metal horn, pointing along +x."""
+    z0 = HORN_TOP - HORN_T
+    arm = box(0, HORN_LEN - HORN_W / 2, -HORN_W / 2, HORN_W / 2, z0, HORN_TOP).union(cyl(HORN_LEN - HORN_W / 2, 0, z0, HORN_TOP, HORN_W))
+    return cyl(0, 0, SV_H + 2, HORN_TOP, HORN_END_D).union(arm)
+
+
+def horn_key(x1=KEY_X1):
+    """Two printed rails that hug the horn's arm from both sides, hanging under a plate whose face is at z = HORN_TOP."""
+    y0 = HORN_W / 2 + KEY_FIT
+    k = box(KEY_X0, x1, y0, y0 + KEY_W, HORN_TOP - KEY_H, HORN_TOP)
+    return k.union(box(KEY_X0, x1, -y0 - KEY_W, -y0, HORN_TOP - KEY_H, HORN_TOP))
+
+
+def horn_slot(z0, z1, d):
+    """A slot along the horn that reaches both of its threaded holes."""
+    x0, x1 = HORN_HOLE_1, HORN_HOLE_1 + HORN_HOLE_GAP
+    return box(x0, x1, -d / 2, d / 2, z0, z1).union(cyl(x0, 0, z0, z1, d)).union(cyl(x1, 0, z0, z1, d))
 
 
 def holder():
     h = box(HOLD_REAR, HOLD_FRONT, -HALF, HALF, -BACK_T, EAR_Z).edges("|Z").fillet(4)
     h = h.cut(box(SV_SHAFT - SV_L - FIT, SV_SHAFT + FIT, -SV_W / 2 - FIT, SV_W / 2 + FIT, 0, EAR_Z + 1))
-    h = h.cut(box(-24, 4, -HALF - 1, HALF + 1, 5, 20).edges("|Y").fillet(3))      # windows: lighter, and for the cable
+    h = h.cut(box(-24, 4, -HALF - 1, HALF + 1, 5, 20).edges("|Y").fillet(3))      # windows: lighter
+    h = h.cut(box(SV_SHAFT - 1, SV_SHAFT + 6, -4, HALF + 1, 0, 10))               # the cable leaves the servo at the shaft end, low down, and turns out to the side
     for x, y in EAR_XY:
         h = h.cut(cyl(x, y, EAR_Z - 16, EAR_Z + 1, M3_CLEAR))
     for x in sorted({x for x, _ in EAR_XY}):                                      # one slot takes both nuts of an ear
@@ -145,9 +181,9 @@ def bearing():
 
 def plate_a(length):
     p = box(0, length, -HALF, HALF, A0, A1).union(cyl(0, 0, A0, A1, 2 * END_R))
-    p = p.cut(cyl(0, 0, A0 - 1, A1 + 1, 7))                                       # the horn's middle screw shows through
-    for x, y in HORN_XY[1:]:
-        p = p.cut(cyl(x, y, A0 - 1, A1 + 1, M3_CLEAR))
+    p = p.union(horn_key(min(KEY_X1, length)))                                    # rails that hug the horn
+    p = p.cut(cyl(0, 0, A0 - 1, A1 + 1, 8))                                       # the horn's middle screw shows through
+    p = p.cut(horn_slot(A0 - 1, A1 + 1, M3_CLEAR))                                # one M3 screw into the horn
     return _plate_cuts(p, length, A0, A1)
 
 
@@ -159,8 +195,8 @@ def plate_b(length):
 
 
 def _plate_cuts(p, length, z0, z1):
-    if length > FRAME_L + 40:                                                     # long plates get a window
-        p = p.cut(box(END_R + 7, length - FRAME_L - 5, -6, 6, z0 - 1, z1 + 1).edges("|Z").fillet(5))
+    if length - FRAME_L - 5 > KEY_X1 + 16:                                        # long plates get a window, past the horn
+        p = p.cut(box(KEY_X1 + 4, length - FRAME_L - 5, -6, 6, z0 - 1, z1 + 1).edges("|Z").fillet(5))
     for x, y in frame_screws(length):
         p = p.cut(cyl(x, y, z0 - 1, z1 + 1, M3_CLEAR))
     return p
@@ -184,6 +220,7 @@ def hand():
     h = plate_a(L_HAND - 4).union(plate_b(L_HAND - 4))
     mid = (A1 + B0) / 2
     end = box(L_HAND - 4, L_HAND, -25, 25, B0, A1)
+    end = end.cut(box(L_HAND - 5, HORN_LEN + 1, -HORN_W / 2 - 1, HORN_W / 2 + 1, A0 - HORN_T - 1, A0))   # the horn's tip reaches into the end plate
     for y in range(-20, 21, 10):
         for dz in range(-20, 21, 10):
             end = end.cut(cq.Workplane("YZ").circle(M3_CLEAR / 2).extrude(6).translate((L_HAND - 5, y, mid + dz)))
@@ -195,8 +232,11 @@ def base():
     b = box(-FOOT_BACK, FOOT / 2, -FOOT / 2, FOOT / 2, 0, FOOT_T).edges("|Z").fillet(FOOT_R)
     pads = box(-FOOT_BACK, -FOOT_BACK + PAD_L, -FOOT / 2 - PAD_W, FOOT / 2 + PAD_W, 0, FOOT_T).edges("|Z").fillet(8)
     b = b.union(pads)                                                             # a clamp grips each pad from behind
-    for x, sy in itertools.product((-FOOT_BACK + 12, FOOT / 2 - 12), (-1, 1)):    # screw it to a board
-        b = b.cut(cyl(x, sy * 68, -1, FOOT_T + 1, 4.5))
+    for x, y in [(FOOT / 2 - 12, 68), (-FOOT_BACK + PAD_L / 2, FOOT / 2 + PAD_W / 2)]:   # screw it to a board: two holes
+        for sy in (-1, 1):                                                        # in front, one on each pad
+            b = b.cut(cyl(x, sy * y, -1, FOOT_T + 1, 4.5))
+    for x, y in console_screws():                                                 # M3 screws come up into the console's posts
+        b = b.cut(cyl(x, y, -1, FOOT_T + 1, M3_CLEAR)).cut(cyl(x, y, -1, 3, 6.5))
     seat = FOOT_T + EAR_Z
     b = b.union(cyl(0, 0, FOOT_T, seat, 2 * PED_R)).union(ring(seat, RING_TOP, 2 * PED_R, 2 * RING_IN))
     under = RING_TOP - FLANGE_T
@@ -206,38 +246,80 @@ def base():
         b = b.cut(cyl(x, y, seat - 16, seat + 1, M3_CLEAR))
         to_pocket = sorted((x + math.copysign(NUT_SLOT_W / 2, x - _mid), _mid + math.copysign(SV_L / 2, x - _mid)))
         b = b.cut(box(*to_pocket, y - NUT_SLOT_W / 2, y + NUT_SLOT_W / 2, seat - 9, seat - 9 + NUT_SLOT_T))   # nut goes in from the pocket
-    return b.cut(box(-PED_R - 2, SV_SHAFT - SV_L, -4, 4, FOOT_T, FOOT_T + 9))     # the cable leaves at the back
+    side = SV_W / 2 + FIT                                                         # the cable leaves the servo at the shaft end:
+    b = b.cut(box(SV_SHAFT - 1, SV_SHAFT + 7, -4, side + 7, FOOT_T, FOOT_T + 9))  # a channel takes it round the side ...
+    return b.cut(box(-PED_R - 2, SV_SHAFT + 7, side - 1, side + 7, FOOT_T, FOOT_T + 9))     # ... and out at the back
 
 
-def tray():
-    """Low wall around the space kept for the electronics. The real tray and its cover come once the parts are measured."""
-    z0, z1 = FOOT_T, FOOT_T + TRAY_H
-    t = box(TRAY_X0, TRAY_X1, -TRAY_HALF_W, TRAY_HALF_W, z0, z1).edges("|Z").fillet(6)
-    t = t.cut(box(TRAY_X0 + TRAY_WALL, TRAY_X1 + 1, -TRAY_HALF_W + TRAY_WALL, TRAY_HALF_W - TRAY_WALL, z0 - 1, z1 + 1))   # open towards the pedestal
-    t = t.cut(box(STOP_X0 - 1, STOP_X0 + STOP_W, STOP_Y0 - 1, STOP_Y0 + STOP_W, z0 - 1, z1 + 1))     # the stop button's socket stands here
-    return t.cut(box(TRAY_X0 - 1, TRAY_X0 + TRAY_WALL + 1, PICO_Y - 7, PICO_Y + 7, z0 + 2, z1 + 1))     # the USB cable comes in here
+def stop_posts():
+    cx, cy = STOP_X0 + STOP_W / 2, STOP_Y0 + STOP_W / 2
+    return [(cx + sx * STOP_SCREWS / 2, cy + sy * STOP_SCREWS / 2) for sx in (-1, 1) for sy in (-1, 1)]
 
 
-PICO_Y = 58.0                                # the Pico lies along x, USB socket at the back wall
-BLOCK_Y = 21.5                               # the block lies along x now, to leave a corner for the stop button
+def console_screws():
+    """Where the foot's four screws come up into the console: two of the button's posts, and the two far posts."""
+    sp = stop_posts()
+    return [sp[0], sp[3]] + CON_POSTS
+
+
+def console():
+    """One printed box across the back of the foot. The button's contact block hangs in one end; the rest holds
+    the power socket, the fuse, the terminal block and the Pico. No floor: it stands on the foot."""
+    z0, z1, w = FOOT_T, FOOT_T + CON_H, CON_WALL
+    c = box(CON_X0, CON_X1, -FOOT / 2, FOOT / 2, z0, z1).edges("|Z").fillet(8)
+    c = c.cut(box(CON_X0 + w, CON_X1 - w, -FOOT / 2 + w, BAY_Y, z0 - 1, z1 + 1).edges("|Z").fillet(5))            # the button's end
+    c = c.cut(box(CON_X0 + w, CON_X1 - w, BAY_Y + w, FOOT / 2 - w, z0 - 1, z1 + 1).edges("|Z").fillet(2))          # the electronics
+    for x, y in stop_posts():                                                     # a post under each of the lid's screws
+        c = c.union(cyl(x, y, z0, z1, 10)).cut(cyl(x, y, z1 - 14, z1 + 1, STOP_SCREW_D - 0.8))
+    for x, y in CON_POSTS:                                                        # two posts for the cover's other end
+        c = c.union(cyl(x, y, z0, z1, 8)).cut(cyl(x, y, z1 - 12, z1 + 1, 2.6))
+    for x, y in console_screws():
+        c = c.cut(cyl(x, y, z0 - 1, z0 + 10, 2.6))                                # the foot's screws bite in here
+    back = CON_X0 + w
+    for y in (JACK_Y + JACK_W / 2 + 1.5, BLOCK_Y + BLOCK_W / 2 + 1.5):            # low ribs keep each part in its lane
+        c = c.union(box(back, back + BLOCK_L, y - 0.8, y + 0.8, z0, z0 + 6))
+    fx = CON_X1 - w - FUSE_W - 1
+    c = c.union(box(fx - 1.6, fx, BLOCK_Y - FUSE_L / 2, BLOCK_Y + FUSE_L / 2, z0, z0 + 6))
+    c = c.cut(box(CON_X0 - 1, back + 1, PICO_Y - 7, PICO_Y + 7, z0 + 4, z0 + 15))                   # USB cable, at the back
+    c = c.cut(box(CON_X0 - 1, back + 1, JACK_Y - 6.5, JACK_Y + 6.5, z0, z0 + 13))                   # power plug, at the back
+    c = c.cut(box(CON_X1 - w - 1, CON_X1 + 1, BLOCK_Y - 14, BLOCK_Y + 14, z1 - 12, z1 + 1))         # servo cables, towards the arm
+    c = c.cut(box(CON_X1 - w - 1, CON_X1 + 1, 4, 22, z0, z0 + 9))                                   # the base servo's cable, low down
+    mid = (CON_X0 + CON_X1) / 2
+    return c.cut(box(mid - 10, mid + 10, BAY_Y - 1, BAY_Y + w + 1, z0 + 6, z0 + 22))                # two wires from the button
+
+
+def console_cover():
+    """Flat cover over the whole console. The yellow lid sits on top of it and its four screws hold this end down;
+    two M3 screws hold the other end."""
+    z0, z1 = FOOT_T + CON_H, FOOT_T + CON_H + COVER_T
+    c = box(CON_X0, CON_X1, -FOOT / 2, FOOT / 2, z0, z1).edges("|Z").fillet(8)
+    cx, cy = STOP_X0 + STOP_W / 2, STOP_Y0 + STOP_W / 2
+    c = c.cut(box(cx - 17, cx + 17, cy - 17, cy + 17, z0 - 1, z1 + 1))            # the contact block comes down through
+    for x, y in stop_posts():
+        c = c.cut(cyl(x, y, z0 - 1, z1 + 1, STOP_SCREW_D + 0.4))
+    for x, y in CON_POSTS:
+        c = c.cut(cyl(x, y, z0 - 1, z1 + 1, M3_CLEAR))
+    return c.cut(box(CON_X1 - CON_WALL - 1, CON_X1 + 1, BLOCK_Y - 14, BLOCK_Y + 14, z0 - 1, z1 + 1))   # servo cables
 
 
 def pico_space():
-    x0 = TRAY_X0 + TRAY_WALL + 1
+    x0 = CON_X0 + CON_WALL + 0.5                 # the Pico lies along x, USB socket at the back wall
     return box(x0, x0 + PICO_L, PICO_Y - PICO_W / 2, PICO_Y + PICO_W / 2, FOOT_T + 3, FOOT_T + 3 + PICO_H)
 
 
 def block_space():
-    x0 = TRAY_X0 + TRAY_WALL + 2
+    x0 = CON_X0 + CON_WALL + 0.5
     return box(x0, x0 + BLOCK_L, BLOCK_Y - BLOCK_W / 2, BLOCK_Y + BLOCK_W / 2, FOOT_T, FOOT_T + BLOCK_H)
 
 
-def stop_socket():
-    """Printed box on the foot that takes the place of the stop button's own black box. The contact block hangs inside."""
-    x1, y1, z0, z1 = STOP_X0 + STOP_W, STOP_Y0 + STOP_W, FOOT_T, FOOT_T + STOP_H
-    s = box(STOP_X0, x1, STOP_Y0, y1, z0, z1).edges("|Z").fillet(6)
-    s = s.cut(box(STOP_X0 + 3, x1 - 3, STOP_Y0 + 3, y1 - 3, z0, z1 + 1))
-    return s.cut(box(STOP_X0 + 20, x1 - 20, y1 - 4, y1 + 1, z0, z0 + 12))       # the two wires leave towards the fuse and block
+def jack_space():
+    x0 = CON_X0 + CON_WALL + 0.5
+    return box(x0, x0 + JACK_L, JACK_Y - JACK_W / 2, JACK_Y + JACK_W / 2, FOOT_T, FOOT_T + JACK_W)
+
+
+def fuse_space():
+    x1 = CON_X1 - CON_WALL - 0.5
+    return box(x1 - FUSE_W, x1, BLOCK_Y - FUSE_L / 2, BLOCK_Y + FUSE_L / 2, FOOT_T, FOOT_T + FUSE_W)
 
 
 def stop_lid():
@@ -255,9 +337,10 @@ def turret():
     t = cyl(0, 0, z0, z1, 2 * TURRET_R)
     t = t.union(box(HOLD_REAR, HOLD_FRONT, B0 + 9 + Y_SHIFT, EAR_Z + Y_SHIFT, z1, z1 + PLINTH + 1).edges("|Z").fillet(4))
     t = t.union(on_arm(holder(), 0, SHOULDER_Z))
-    for x, y in HORN_XY:                                                          # screws down into the base horn;
-        t = t.cut(cyl(x, y, z0 - 1, z0 + 3, M3_CLEAR))                            # the screwdriver comes down through
-        t = t.cut(cyl(x, y, z0 + 3, SHOULDER_Z + HALF + 1, 6.5))                  # the empty shoulder holder
+    lift, turn = (0, 0, FOOT_T), ((0, 0, 0), (0, 0, 1), BASE_HORN_TURN)           # the base horn points sideways,
+    t = t.union(horn_key().translate(lift).rotate(*turn))                         # out from under the shoulder holder
+    t = t.cut(horn_slot(0, HORN_TOP + TURRET_T + 1, M3_CLEAR).translate(lift).rotate(*turn))
+    t = t.cut(horn_slot(HORN_TOP + TURRET_T - 3, HORN_TOP + TURRET_T + 1, 6.5).translate(lift).rotate(*turn))   # the screw head sinks in
     for a in range(0, 360, 60):
         x, y = 56.5 * math.cos(math.radians(a + 30)), 56.5 * math.sin(math.radians(a + 30))
         t = t.cut(cyl(x, y, z0 - 1, z1 + 1, M3_CLEAR))
@@ -298,13 +381,15 @@ def build():
     parts = {
         "base": ("base", "base", "print", base()),
         "base_servo": ("base", "servo", "servo", servo().translate((0, 0, FOOT_T))),
-        "tray": ("base", "base", "print", tray()),
+        "console": ("base", "base", "print", console()),
+        "console_cover": ("base", "base", "print", console_cover()),
         "pico_space": ("base", "board", "space", pico_space()),
         "block_space": ("base", "board", "space", block_space()),
-        "stop_socket": ("base", "base", "print", stop_socket()),
+        "jack_space": ("base", "board", "space", jack_space()),
+        "fuse_space": ("base", "board", "space", fuse_space()),
         "stop_lid": ("base", "lid", "bought", stop_lid()),
         "stop_head": ("base", "button", "bought", stop_head()),
-        "base_horn": ("turret", "metal", "metal", horn().translate((0, 0, FOOT_T))),
+        "base_horn": ("turret", "metal", "bought", horn().translate((0, 0, FOOT_T)).rotate((0, 0, 0), (0, 0, 1), BASE_HORN_TURN)),
         "turret": ("turret", "turret", "print", turret()),
         "retainer": ("turret", "turret", "print", retainer()),
     }
@@ -312,7 +397,7 @@ def build():
     for name, fixed, moving, x in joints:
         parts[f"{name}_servo"] = (fixed, "servo", "servo", on_arm(servo(), x, z))
         parts[f"{name}_pin_cap"] = (fixed, "metal", "metal", on_arm(pin_cap(), x, z))
-        parts[f"{name}_horn"] = (moving, "metal", "metal", on_arm(horn(), x, z))
+        parts[f"{name}_horn"] = (moving, "metal", "bought", on_arm(horn(), x, z))
         parts[f"{name}_bearing"] = (moving, "metal", "metal", on_arm(bearing(), x, z))
     for link, x, length in (("upper", 0, L_UPPER), ("fore", ELBOW_X, L_FORE)):
         lp = length + HOLD_REAR                                   # the plates end where the holder begins
@@ -438,13 +523,13 @@ def main():
         print(line)
     obj = 0.1 * (L_UPPER + L_FORE + L_HAND) / 10
     print(f"  object    100 g   at {L_UPPER + L_FORE + L_HAND:.0f} mm            {obj:4.1f} kg·cm")
-    print(f"  shoulder load {load + obj:.1f} kg·cm of 19 (design notes guessed 6.5)")
+    print(f"  shoulder load {load + obj:.1f} kg·cm of 20.5 (the leaflet's stall torque at 4.8 V; design notes estimated 6.8)")
     print(f"\nshoulder shaft {SHOULDER_Z:g} mm above the table, link width {A1 - B0:g} mm, reach {L_UPPER + L_FORE + L_HAND:g} mm")
     bad = check(parts)
-    for name in ("tray", "pico_space", "block_space"):
+    for name in ("pico_space", "block_space", "jack_space", "fuse_space"):
         top = parts[name][3].val().BoundingBox().zmax
-        if top > TRAY_MAX_H:
-            bad.append(f"{name} is {top:g} mm tall, the limit there is {TRAY_MAX_H:g}")
+        if top > FOOT_T + CON_H - 1:
+            bad.append(f"{name} is {top:g} mm tall, the console's cover is at {FOOT_T + CON_H:g}")
     print("\nfit check:", "nothing overlaps" if not bad else "")
     for b in bad:
         print("  !!", b)

@@ -1,0 +1,178 @@
+# Robot arm wiring, pin by pin. Same kind of diagram as the rover's (WireViz).
+#
+# Render:  /Users/blazf/Projects/hobby/mars-rover/.venv/bin/wireviz hardware/wiring/arm.yml
+#
+# docs/wiring.svg shows the same wiring as a simple picture; this one lists every pin and wire.
+
+metadata:
+  title: Robot arm wiring
+
+options:
+  fontname: arial
+  bgcolor: WH
+
+connectors:
+  SUPPLY:
+    type: 5 V 10 A power supply
+    subtype: barrel plug 5.5 x 2.1 mm
+    pinlabels: [+ (centre), "- (sleeve)"]
+    notes: Plug in LAST. Measure about 5 V before the first use.
+
+  JACK:
+    type: Power socket on a short cable
+    subtype: 16 AWG, in the console's back wall
+    pinlabels: [+ (red), "- (black)"]
+
+  FUSE:
+    type: Inline fuse holder
+    subtype: 7.5 or 10 A fuse
+    pinlabels: [IN, OUT]
+
+  STOP:
+    type: Emergency stop button
+    subtype: NC contact (normally closed)
+    pinlabels: ["1", "2"]
+    notes: Pushed = servo power OFF, the arm goes limp. Check with the multimeter which pair is NC.
+
+  BLOCK:
+    type: Terminal block, 2 x 6
+    subtype: A is +, B is -
+    pinlabels: [A in, A1, A2, A3, A4, A5, B in, B1, B2, B3, B4, B5, B6]
+    notes: No cover. Its bare underside must never rest on metal.
+
+  CAPS:
+    type: 2 capacitors, 1000 uF 16 V
+    subtype: legs side by side in the same screws
+    pinlabels: [+, "- (stripe)"]
+    notes: Stripe to minus. The wrong way round they can burst.
+
+  BASE:
+    type: Base servo
+    subtype: MS24, 3-pin plug
+    pinlabels: ["- (brown)", + (red), signal (orange)]
+
+  SHOULDER:
+    type: Shoulder servo
+    subtype: MS24, 3-pin plug
+    pinlabels: ["- (brown)", + (red), signal (orange)]
+
+  ELBOW:
+    type: Elbow servo
+    subtype: MS24, 3-pin plug
+    pinlabels: ["- (brown)", + (red), signal (orange)]
+
+  WRIST:
+    type: Wrist servo
+    subtype: MS24, 3-pin plug
+    pinlabels: ["- (brown)", + (red), signal (orange)]
+
+  PICO:
+    type: Raspberry Pi Pico
+    subtype: five pins in a row, one plug
+    pins: [3, 4, 5, 6, 7]
+    pinlabels: [GND, GP2, GP3, GP4, GP5]
+    notes: Power and commands come over the USB cable from the Mac. Never join the supply's + to the Pico.
+
+cables:
+  Red power wire 1:
+    wirecount: 1
+    gauge: 16 AWG
+    colors: [RD]
+    category: bundle
+  Red power wire 2:
+    wirecount: 1
+    gauge: 16 AWG
+    colors: [RD]
+    category: bundle
+  Red power wire 3:
+    wirecount: 1
+    gauge: 16 AWG
+    colors: [RD]
+    category: bundle
+  Black power wire:
+    wirecount: 1
+    gauge: 16 AWG
+    colors: [BK]
+    category: bundle
+  Capacitor legs:
+    wirecount: 2
+    colors: [RD, BK]
+    category: bundle
+  Ground wire:
+    wirecount: 1
+    type: jumper wire
+    colors: [BK]
+    category: bundle
+    notes: Joins the Pico's ground to the supply's minus. Essential!
+  Base lead:
+    wirecount: 3
+    type: servo extension lead
+    colors: [BN, RD, OG]
+  Shoulder lead:
+    wirecount: 3
+    type: servo extension lead
+    colors: [BN, RD, OG]
+  Elbow lead:
+    wirecount: 3
+    type: servo extension lead
+    colors: [BN, RD, OG]
+  Wrist lead:
+    wirecount: 3
+    type: servo extension lead
+    colors: [BN, RD, OG]
+
+connections:
+  - - SUPPLY
+    - ==>
+    - JACK
+
+  # plus line: socket -> fuse -> stop button -> terminal block A
+  - - JACK: [1]
+    - Red power wire 1: [1]
+    - FUSE: [1]
+  - - FUSE: [2]
+    - Red power wire 2: [1]
+    - STOP: [1]
+  - - STOP: [2]
+    - Red power wire 3: [1]
+    - BLOCK: [1]
+
+  # minus line: socket -> terminal block B
+  - - JACK: [2]
+    - Black power wire: [1]
+    - BLOCK: [7]
+
+  - - BLOCK: [6, 13]
+    - Capacitor legs: [1, 2]
+    - CAPS: [1, 2]
+
+  # each servo: minus and plus from the terminal block, signal from the Pico
+  - - BLOCK: [8, 2]
+    - Base lead: [1, 2]
+    - BASE: [1, 2]
+  - - PICO: [4]
+    - Base lead: [3]
+    - BASE: [3]
+  - - BLOCK: [9, 3]
+    - Shoulder lead: [1, 2]
+    - SHOULDER: [1, 2]
+  - - PICO: [5]
+    - Shoulder lead: [3]
+    - SHOULDER: [3]
+  - - BLOCK: [10, 4]
+    - Elbow lead: [1, 2]
+    - ELBOW: [1, 2]
+  - - PICO: [6]
+    - Elbow lead: [3]
+    - ELBOW: [3]
+  - - BLOCK: [11, 5]
+    - Wrist lead: [1, 2]
+    - WRIST: [1, 2]
+  - - PICO: [7]
+    - Wrist lead: [3]
+    - WRIST: [3]
+
+  # the grounds are joined, the plus sides are not
+  - - PICO: [3]
+    - Ground wire: [1]
+    - BLOCK: [12]

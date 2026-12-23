@@ -33,7 +33,8 @@ shutil.copy(DOCS / "arm-draft.jpg", SITE / "img" / "draft.jpg")
 shutil.copy(DOCS / "wiring.svg", SITE / "img" / "wiring.svg")
 
 # measuring sheets: the PDF to print, and a picture of each page
-shutil.copy(DOCS / "measuring-sheet.pdf", SITE / "measuring-sheet.pdf")
+if (DOCS / "measuring-sheet.pdf").exists():        # else keep the copy the site already has
+    shutil.copy(DOCS / "measuring-sheet.pdf", SITE / "measuring-sheet.pdf")
 with tempfile.TemporaryDirectory() as tmp:
     for n in (1, 2):
         png = pathlib.Path(tmp) / f"m{n}.png"

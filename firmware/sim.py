@@ -15,6 +15,7 @@ import os
 import pty
 import select
 import sys
+import tempfile
 import time
 import tty
 import types
@@ -93,6 +94,12 @@ sys.stdin = Stdin()
 builtins.print, real_print = pico_print, print
 print = real_print                          # this file's own messages still go to the terminal
 code = (Path(__file__).parent / "main.py").read_text()
+# The pretend Pico keeps its files (cal.json) in a folder of its own, not in the project.
+# Set ARM_SIM_DIR to use the same folder again, to check that a saved calibration comes back.
+home = os.environ.get("ARM_SIM_DIR") or tempfile.mkdtemp(prefix="pretend-pico-")
+os.makedirs(home, exist_ok=True)
+os.chdir(home)
+print("files:", home, flush=True)
 try:
     exec(compile(code, "main.py", "exec"), {"__name__": "__main__"})
 except KeyboardInterrupt:

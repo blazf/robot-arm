@@ -24,7 +24,17 @@ final class ArmController: ObservableObject {
         var max: Double
     }
 
+    /// One joint's calibration, as the Pico holds it (firmware/main.py explains each value).
+    struct Cal: Equatable {
+        var trim = 0.0          // degrees added at the servo, to put its middle exactly right
+        var direction = 1       // 1 or -1
+        var scale = 1.0         // 1.0 if the servo's degrees are true
+    }
+
     @Published var joints: [Joint]
+    @Published var cal: [Cal]
+    /// False after a change, until the Pico says it has saved it.
+    @Published var calSaved = true
     @Published var target: [Double]
     @Published var actual: [Double]
     @Published var link: Link = .practice
@@ -54,6 +64,7 @@ final class ArmController: ObservableObject {
             Joint(id: i, name: j.name, colour: j.colour, home: j.home,
                   modelMin: j.min, modelMax: j.max, min: j.min, max: j.max)
         }
+        cal = info.joints.map { _ in Cal() }
         let home = info.joints.map(\.home)
         target = home
         actual = home
@@ -128,6 +139,64 @@ final class ArmController: ObservableObject {
         port.send("OFF")
     }
 
+    // MARK: - Calibration
+
+    /// The same bounds as TRIM_MAX, SCALE_MIN and SCALE_MAX in firmware/main.py.
+    static let trimMax = 20.0
+    static let scaleRange = 0.8...1.2
+
+    var canCalibrate: Bool { link == .connected }
+
+    func nudgeTrim(_ i: Int, by step: Double) {
+        guard cal.indices.contains(i) else { return }
+        var c = cal[i]
+        c.trim = Swift.min(Self.trimMax, Swift.max(-Self.trimMax, c.trim + step))
+        sendCal(i, c, joints[i].min, joints[i].max)
+    }
+
+    /// Only while the servos are off: a powered servo would swing to the mirrored side.
+    func flipDirection(_ i: Int) {
+        guard cal.indices.contains(i), !servosOn else { return }
+        var c = cal[i]
+        c.direction = -c.direction
+        sendCal(i, c, joints[i].min, joints[i].max)
+    }
+
+    func nudgeScale(_ i: Int, by step: Double) {
+        guard cal.indices.contains(i) else { return }
+        var c = cal[i]
+        c.scale = Swift.min(Self.scaleRange.upperBound, Swift.max(Self.scaleRange.lowerBound, c.scale + step))
+        sendCal(i, c, joints[i].min, joints[i].max)
+    }
+
+    /// The joint was told to turn `asked` degrees from its middle and really turned `measured`.
+    /// Returns the scale that would make them agree, or nil if the numbers make no sense.
+    func scaleFix(_ i: Int, asked: Double, measured: Double) -> Double? {
+        guard cal.indices.contains(i), abs(asked) >= 10, abs(measured) >= 5 else { return nil }
+        let s = cal[i].scale * abs(asked) / abs(measured)
+        return Self.scaleRange.contains(s) ? s : nil
+    }
+
+    func setLimits(_ i: Int, lowest: Double, highest: Double) {
+        guard cal.indices.contains(i) else { return }
+        let lo = Swift.max(joints[i].modelMin, lowest)      // never wider than the 3D model allows
+        let hi = Swift.min(joints[i].modelMax, highest)
+        guard hi - lo >= 1 else { return }
+        sendCal(i, cal[i], lo, hi)
+    }
+
+    func saveCal() {
+        guard canCalibrate else { return }
+        port.send("SAVE")
+    }
+
+    private func sendCal(_ i: Int, _ c: Cal, _ lo: Double, _ hi: Double) {
+        guard canCalibrate else { return }
+        if message.hasPrefix("The Pico") { message = "" }
+        port.send(String(format: "C %d %.1f %d %.3f %.1f %.1f", i, c.trim, c.direction, c.scale, lo, hi))
+        calSaved = false
+    }
+
     // MARK: - The Pico
 
     private func jLine() -> String {
@@ -141,6 +210,7 @@ final class ArmController: ObservableObject {
         case "PONG", "ARM":
             if link == .connecting {
                 link = .connected
+                calSaved = true
                 adoptNextReport = true
                 speedDirty = true
                 message = ""
@@ -167,8 +237,26 @@ final class ArmController: ObservableObject {
             } else if !servosOn && !targetDirty {
                 target = angles             // the Pico clipped a target to its limits
             }
+        case "C":
+            // C <number> <trim> <direction> <scale> <lowest> <highest>
+            if parts.count == 7, let i = Int(parts[1]), cal.indices.contains(i), let t = Double(parts[2]),
+               let d = Int(parts[3]), let sc = Double(parts[4]), let lo = Double(parts[5]), let hi = Double(parts[6]) {
+                cal[i] = Cal(trim: t, direction: d, scale: sc)
+                joints[i].min = lo
+                joints[i].max = hi
+                target[i] = Swift.min(hi, Swift.max(lo, target[i]))
+            }
+        case "SAVED":
+            calSaved = true
         case "ERR":
-            message = "The Pico didn't understand: " + parts.dropFirst().joined(separator: " ")
+            let what = parts.dropFirst().joined(separator: " ")
+            if what.hasPrefix("C ") {
+                message = "The Pico refused that change. While the servos have power it only takes small steps, and no change of direction."
+            } else if what == "SAVE" {
+                message = "The Pico could not save the calibration."
+            } else {
+                message = "The Pico didn't understand: " + what
+            }
         default:
             break
         }
@@ -187,7 +275,9 @@ final class ArmController: ObservableObject {
         for i in joints.indices {
             joints[i].min = joints[i].modelMin
             joints[i].max = joints[i].modelMax
+            cal[i] = Cal()
         }
+        calSaved = true
     }
 
     // MARK: - 60 times a second
