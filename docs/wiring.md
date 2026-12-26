@@ -39,12 +39,14 @@ The same thing in text:
                                                                         └── Pico GND
 ```
 
-| Joint | Signal pin | Pico physical pin |
-|---|---|---|
-| Base turn | GP2 | 4 |
-| Shoulder | GP3 | 5 |
-| Elbow | GP4 | 6 |
-| Wrist tilt | GP5 | 7 |
+| Joint | Signal pin | Pico physical pin | Jumper colour |
+|---|---|---|---|
+| Base turn | GP2 | 4 | orange |
+| Shoulder | GP3 | 5 | yellow |
+| Elbow | GP4 | 6 | green |
+| Wrist tilt | GP5 | 7 | blue |
+
+The colour is that of the short jumper wire between the Pico and the servo's lead. A different colour for each joint makes it easy to see which is which. The servo's own signal wire is always orange.
 
 - **A stop button the adult can reach.** The red emergency stop button sits in the plus wire, after the fuse: supply + → fuse → button terminal 1, button terminal 2 → terminal block A (+). It uses the NC contact (normally closed: current flows until the button is pushed). Pushed, it locks, the servos lose power and the arm goes limp at once; twist to release. The Pico stays on, since it runs from USB. Check with the multimeter which pair is NC before wiring ([safety](safety.md)).
 - **Join the grounds.** Without the wire from Pico GND to the supply's minus, the servos can't read the signals.
@@ -106,7 +108,7 @@ Small wires inside the console:
 | Wire | From → to | Use |
 |---|---|---|
 | Ground | Pico pin 3 → terminal block B5 | a 10 cm jumper |
-| Signal, 4 of them | Each servo's orange wire → Pico pins 4 to 7 | 10 cm jumpers |
+| Signal, 4 of them | Each servo's orange wire → Pico pins 4 to 7 | 10 cm jumpers: orange, yellow, green, blue |
 | Servo plus and minus tails | Each lead's red and brown → block A1 to A4, B1 to B4 | about 6 cm each |
 | Capacitors | Legs straight into A6 and B6, which sit side by side | no wire |
 

@@ -4,7 +4,7 @@
 
 A desk-sized, 3D-printed robot arm, built together by a parent and a kid, and controlled from the Mac. It ends in a flat plate for now, ready for a gripper later. Later it could ride on the [Mars rover](https://github.com/blazf/mars-rover).
 
-**Status (2026-12-22):** the parts have arrived and been measured, and the 3D model now uses the measured sizes. The Mac app and Pico program are written but not yet tried on a real Pico. Nothing is printed yet.
+**Status (2026-12-25):** the electronics are wired, the Pico runs the arm program, and the first big servo has moved (the base servo, loose on the desk). The 3D model uses the measured sizes. The Mac app has not driven a real servo yet. Nothing is printed yet.
 
 ![First 3D draft of the arm](docs/arm-draft.jpg)
 

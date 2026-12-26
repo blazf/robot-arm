@@ -2,6 +2,8 @@
 import pathlib
 
 RED, BLACK, ORANGE, GREY, INK = "#d4281c", "#222222", "#e8890c", "#8a8f98", "#1f2328"
+# signal jumpers, GP2 to GP5: orange, yellow, green, blue
+SIGNALS = (ORANGE, "#e0b400", "#2e9e44", "#1f6fd6")
 out = []
 
 
@@ -43,10 +45,10 @@ label(335, 292, "GND  pin 3", "middle", 13)
 # Servos
 servos = [("Base", 60), ("Shoulder", 185), ("Elbow", 310), ("Wrist", 435)]
 BROWN_X, RED_X = 1110, 1145
-for (name, y), (gp, _, py), cx in zip(servos, pins, (570, 540, 510, 480)):
+for (name, y), (gp, _, py), cx, sig in zip(servos, pins, (570, 540, 510, 480), SIGNALS):
     box(900, y, 180, 100, f"{name} servo", ("MS24",))
-    wire([(430, py), (cx, py), (cx, y + 50), (900, y + 50)], ORANGE)
-    label(892, y + 43, f"signal {gp}", "end", 12, "#a35f00")
+    wire([(430, py), (cx, py), (cx, y + 50), (900, y + 50)], sig)
+    label(892, y + 43, f"signal {gp}", "end", 12, "#555b66")
     wire([(1080, y + 35), (BROWN_X, y + 35)], BLACK)
     # the red wire hops over the brown/black one: they are not joined there
     out.append(f'<path d="M1080,{y + 70} L{BROWN_X - 8},{y + 70} A8,8 0 0 1 {BROWN_X + 8},{y + 70} L{RED_X},{y + 70}" fill="none" stroke="{RED}" stroke-width="4"/>')
@@ -88,10 +90,15 @@ label(345, 520, "ground wire: joins the Pico's GND to the supply's −")
 
 # Legend and rules
 y = 760
-for i, (c, t) in enumerate(((RED, "+5 V for the servos"), (BLACK, "− (ground, GND)"), (ORANGE, "signal"), (GREY, "cable"))):
+for i, (c, t) in enumerate(((RED, "+5 V for the servos"), (BLACK, "− (ground, GND)"), (GREY, "cable"))):
     x = 30 + i * 230
     wire([(x, y), (x + 40, y)], c, 5)
     label(x + 50, y + 5, t, size=14)
+for i, (c, t) in enumerate(zip(SIGNALS, ("GP2", "GP3", "GP4", "GP5"))):
+    x = 720 + i * 95
+    wire([(x, y), (x + 30, y)], c, 5)
+    label(x + 38, y + 5, t, size=14)
+label(712, y + 5, "signal:", "end", size=14)
 label(30, 800, "The red + never goes to the Pico.   Pushing STOP cuts the servo power only: the arm goes limp, the Pico stays on.", size=14, weight="700")
 label(30, 822, "On the diagram the Pico's GND is drawn at the bottom to keep the wires apart. On the real board it is pin 3, next to GP2.", size=13, colour="#555b66")
 out.append("</svg>")

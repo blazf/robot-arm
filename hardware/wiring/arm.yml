@@ -3,6 +3,7 @@
 # Render:  /Users/blazf/Projects/hobby/mars-rover/.venv/bin/wireviz hardware/wiring/arm.yml
 #
 # Lengths are cut lengths worked out from the 3D model (docs/wiring.md, Wire lengths).
+# Signal jumpers: GP2 orange, GP3 yellow, GP4 green, GP5 blue. The servo's own signal wire is always orange.
 # docs/wiring.svg shows the same wiring as a simple picture; this one lists every pin and wire.
 
 metadata:
@@ -114,28 +115,28 @@ cables:
     notes: Joins the Pico's ground to the supply's minus. Essential!
   Base lead:
     length: 30 cm
-    notes: The servo's own cable. The path needs about 14 cm; coil the spare.
+    notes: The servo's own cable. The path needs about 14 cm; coil the spare. Signal jumper to the Pico is orange.
     wirecount: 3
     type: servo extension lead
     colors: [BN, RD, OG]
   Shoulder lead:
     length: 30 cm
-    notes: The servo's own cable. The path needs about 25 cm.
+    notes: The servo's own cable. The path needs about 25 cm. Signal jumper to the Pico is yellow.
     wirecount: 3
     type: servo extension lead
-    colors: [BN, RD, OG]
+    colors: [BN, RD, YE]
   Elbow lead:
     length: 60 cm
-    notes: Own cable + one extension. The path needs about 42 cm.
+    notes: Own cable + one extension. The path needs about 42 cm. Signal jumper to the Pico is green.
     wirecount: 3
     type: servo extension lead
-    colors: [BN, RD, OG]
+    colors: [BN, RD, GN]
   Wrist lead:
     length: 60 cm
-    notes: Own cable + one extension. The path needs about 53 cm, so check it by hand.
+    notes: Own cable + one extension. The path needs about 53 cm, so check it by hand. Signal jumper to the Pico is blue.
     wirecount: 3
     type: servo extension lead
-    colors: [BN, RD, OG]
+    colors: [BN, RD, BU]
 
 connections:
   - - SUPPLY

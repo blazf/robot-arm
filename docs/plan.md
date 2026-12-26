@@ -8,9 +8,9 @@
 
 Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and the 9g servo from the Thales kit.
 
-- [ ] Look at what's on the Pico. It probably still has the rover's `main.py`, which drives GP2, GP3, GP6 and GP7. Replace it **before** connecting a servo.
+- [x] Look at what's on the Pico. It had the rover's old `main.py` (MicroPython 1.17) and a traffic-light `test.py`. Replaced `main.py` with the arm's on 2026-12-25; `test.py` is still there.
 - [ ] Wire the servo as in [wiring: one-servo test](wiring.md#one-servo-test).
-- [x] Pico program (`firmware/main.py`): takes text commands over USB and moves the servos gently. Written and tested on the Mac with a pretend Pico; **not yet on the real Pico**.
+- [x] Pico program (`firmware/main.py`): takes text commands over USB and moves the servos gently. Tested on the Mac with a pretend Pico, and on the real Pico with the servos off (2026-12-25: ping, limits, calibration list and targets answer). The first servo moved the same day.
 - [x] Mac program: the Robot Arm app (`mac/`), with a 3D twin of the arm and a slider per joint. Tested with the pretend Pico; **not yet with the real one**.
 - [ ] Put the program on the Pico, connect from the app, and move the 9g servo with the Base slider.
 
@@ -30,7 +30,7 @@ Needs nothing new: the old Pico, micro-USB cable, breadboard, jumper wires and t
 - [ ] Check the tight fits (ear holes, bearing, the horn's 4 mm hole gap) with calipers if we get some.
 - [x] Draw the console: one box across the back for the stop button, power socket, fuse, terminal block and Pico, with a cover.
 - [ ] Still to draw inside it: the Pico cradle, the terminal block's four screws (50 × 32 mm), a clip for the fuse holder ([design notes](design.md#electronics-area-and-the-pico-plug)).
-- [ ] Run one big servo from the supply, with the Pico on USB and the grounds joined.
+- [x] Run one big servo from the supply, with the Pico on USB and the grounds joined. Done 2026-12-25 with the base servo, loose on the desk: 20° each way at 20° a second, sent as text commands. Not yet from the app.
 - [ ] Find its real end positions, starting in the middle.
 
 **Done when** one big servo moves smoothly and the sizes are written down.

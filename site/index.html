@@ -28,7 +28,8 @@
     <li><b>Order the parts</b> <span class="ok">[done]</span>: servos, power supply, wires, bearings and a stop button.</li>
     <li><b>Move one small servo</b> [now]: the app and the Pico program are tested against a pretend Pico. Next we try them on the real Pico with a tiny servo.</li>
     <li><b>Measure the real parts</b> <span class="ok">[done]</span>: the true sizes are in the 3D design now.</li>
-    <li><b>Test a real servo</b> [next]: one big servo on the power supply, and one printed test holder to see if it fits.</li>
+    <li><b>Test a real servo</b> <span class="ok">[done]</span>: the first big servo turns, driven by the Pico.</li>
+    <li><b>Print a test holder</b> [next]: one printed holder, to see if a servo fits before printing the rest.</li>
     <li><b>Print the base and shoulder</b>: test with a stick and a 100 g weight. Nothing else is printed until this works.</li>
     <li><b>Print the elbow, wrist and end plate</b>: and set safe limits so the arm can't hit itself or the table.</li>
     <li><b>Drive it with an Xbox controller</b>: later a gripper, and maybe a ride on <a href="https://blazf.github.io/mars-rover/">our rover</a>.</li>
@@ -126,6 +127,14 @@
     <p>The servo is 4.5 mm taller with its horn than the shop said, so every joint got a little wider. The stop button's inside part is only half as long as we guessed, so its box on the foot is lower now.</p>
     <p>The back of the foot got tidied up too: one box with a flat cover holds the power socket, the fuse, the terminal block and the Pico, and the red stop button sits on one end of it. The USB and power plugs go in from behind.</p>
     <div class="lesson"><b>What we learned:</b> the drawing assumed a round metal <b>horn</b> (the piece on the servo's shaft that the arm is fixed to) with four screw holes. The one in the box is a small metal arm with two holes so close together that only one screw head fits. So the printed plate now has two rails that hug the horn and do the turning, and a single screw just holds the plate on.</div>
+  </article>
+
+  <article class="entry">
+    <time>2026-12-25</time>
+    <h3>Wired up, and the first servo moves</h3>
+    <p>We wired the electronics on the desk: power socket, red 10 A fuse, stop button, terminal block, two capacitors and the first servo. Then the arm program went onto the Pico, in place of an old program from the rover.</p>
+    <p>First we only talked to the Pico, with the servos off. Then, with the servo taped down and the horn clear, it turned 20° one way, back, 20° the other way and back, slowly.</p>
+    <div class="lesson"><b>What we learned:</b> at first the Mac could not see the Pico at all. Plugging it in again a different way fixed it. Many USB cables only charge and carry no data, so that is the first thing to check. Also: the terminal block's screws take turns, plus, minus, plus, minus, and not one row of each as we had drawn it.</div>
   </article>
 
   <h2 id="parts">Parts</h2>
