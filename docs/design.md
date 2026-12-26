@@ -38,7 +38,9 @@ and open <http://localhost:8765/viewer.html>. The sliders turn the four joints.
 
 Each arm section is 3 printed parts: two flat side plates and a frame between them, which is also the holder for the next servo.
 
-**The base.** The base servo stands upright in a round pedestal on a foot 160 mm wide and 220 mm long, 224 mm wide across the two clamp pads at the back. The foot reaches further back than forward, to make room for the electronics. The turret (the red turning part) sits on the base servo's horn the same way, with rails underneath and one sunk M3 screw from above; the horn points sideways there, so the screw is not under the shoulder servo. The turret slides on a ring on top of the pedestal, so the ring carries the arm and the servo only turns it. Two half rings under the turret hook under the pedestal's rim, so the arm can't lever the turret off. The shoulder servo lies on its side on the turret, which keeps the arm low: the shoulder shaft is 79 mm above the table.
+**Which way the horns point.** With every servo at its middle the arm stands straight up, facing forward. The base horn then points to the arm's left; the shoulder horn points straight up, square to its servo's body; the elbow and wrist horns point straight on, away from their servo's body. The [assembly sheet](assembly-sheet.pdf) shows it in pictures, with the steps for putting a horn on.
+
+**The base.** The base servo stands upright in a round pedestal on a foot 160 mm wide and 220 mm long, 224 mm wide across the two clamp pads at the back. The foot reaches further back than forward, to make room for the electronics. The turret (the red turning part) sits on the base servo's horn with one sunk M3 screw from above. Here the horn lies in a groove in the turret's flat underside instead of between rails, so the turret can print flat on the bed; the horn points sideways there, so the screw is not under the shoulder servo. The turret slides on a ring on top of the pedestal, so the ring carries the arm and the servo only turns it. Two half rings under the turret hook under the pedestal's rim, so the arm can't lever the turret off. The shoulder servo lies on its side on the turret, which keeps the arm low: the shoulder shaft is 79 mm above the table.
 
 **What the draft shows** (weights are estimates from the model: plastic counted as 60% solid, servos 69 g each as weighed):
 
@@ -54,7 +56,7 @@ The script checks that no part sits inside another, as drawn and with each joint
 
 **The console:** one printed box across the back of the foot, 160 × 78 mm and 36 mm tall, with a flat cover. The stop button's yellow lid sits on top at one end, the end nearest the user and furthest from the moving parts; its contact block hangs down into the box, and its four screws also hold that end of the cover. The other end holds the electronics ([below](#electronics-area-and-the-pico-plug)). The fit check moves one joint at a time, so reaching back over the button with the base turned still needs a limit in the Pico's program (plan, step 5).
 
-**Not drawn yet:** wires and their tie-down points, hard stops, a gripper. The Pico's cradle inside the console ([below](#electronics-area-and-the-pico-plug)). The clamps, and the wooden board the foot is screwed to later.
+**Not drawn yet:** wires and their tie-down points, hard stops, a gripper. The clamps, and the wooden board the foot is screwed to later.
 
 **Choices made in the draft, easy to change:**
 
@@ -76,7 +78,7 @@ Measured on 2026-12-22 with a ruler, to about half a millimetre ([filled-in shee
 | Plastic disc horn (not used) | | 20 mm wide, 2 mm thick, 12 holes; 2 × 12 mm pointed screws |
 | Stop button: block under the lid | 46 | 24 (block 30 × 30; lid screws 50 × 50, 4 mm holes) |
 | Terminal block | 70 × 45 × 25 | 57 × 38 × 27 (screws 50 × 32, 3 mm holes) |
-| Fuse holder, power socket | | 41 × 12, 34 × 12 |
+| Fuse holder, power socket | | 41 × 12, 34 long and round, 13 across |
 | Desk top at the edge | | 16 |
 
 The cable leaves the servo at the shaft end, low down, so each holder and the base have a channel there.
@@ -89,12 +91,21 @@ The cable leaves the servo at the shaft end, low down, so each holder and the ba
 
 ![The console from behind](mac-app-twin-rear.png)
 
-Under the console's cover, side by side from the button's end: the **power socket** (its opening is in the back wall, so the plug goes in from behind), the **terminal block**, and the **Pico** with its USB socket at the back wall. The **fuse holder** lies across in front of the terminal block. Low ribs keep each part in its lane. The light green blocks in the model are the measured sizes of these parts.
+Under the console's cover, side by side from the button's end: the **power socket** (its opening is in the back wall, so the plug goes in from behind), the **terminal block**, and the **Pico** with its USB socket at the back wall. The **fuse holder** lies across at the front wall, in front of the block and the Pico, clear of the corner where the base servo's cable comes in.
+
+![Inside the console, seen from above](console-inside.svg)
+
+- **Power socket** (round, 13 mm): pokes into a round hole in the back wall, its mouth level with the outside, so the plug goes in fully. A printed fork behind it takes the push; its two wires leave through the fork. A zip tie holds it down: it goes through two slots in the foot, with a groove underneath so the foot still sits flat.
+- **Terminal block:** stands on four low bosses on the foot. Four M3 screws come up through the foot (heads sunk underneath), with a nut on top of each corner. Its bare underside only ever touches plastic.
+- **Pico:** lies pins up, on two ledges between two lips, its USB socket at the back wall. The pin names are printed on that side of the board. The board lies 9.5 mm above the foot, so the three debug pins at its far end (they point the other way from the rest) hang free underneath. A small hook and a zip tie hold the far end down, away from the five wires. The tie runs under both ledges and over the pins.
+- **Fuse holder:** lies loose in a pocket of low ribs, so the fuse can be changed.
+
+Low ribs keep each part in its lane. The light green blocks in the model are the measured sizes of these parts.
 
 - Power comes in at the back, goes through the fuse, then through a notch in the inner wall to the stop button and back, then to the terminal block.
 - The servo cables come in through a notch at the top of the front wall. The base servo's cable comes in low down.
 - The cover is held by the button's four screws at one end and two M3 screws at the other. Four M3 screws come up through the foot into the console's posts.
-- Not drawn yet: the Pico's cradle, the screws for the terminal block (50 × 32 mm), a clip for the fuse holder.
+- Not drawn yet: a comb that holds the wires behind the Pico's plug. Until then, tie the wires together so a tug doesn't reach the pins.
 
 **No breadboard and no breakout board in the finished arm.** The five wires the arm needs sit on five Pico pins in a row:
 
@@ -108,7 +119,7 @@ Under the console's cover, side by side from the button's end: the **power socke
 
 The breadboard is still used for the first tests (plan, steps 1 and 3).
 
-**Still to do, once the terminal block has been measured:** draw the real tray with the cradle, clip, comb, mounts and cover, and replace the guessed block size in `arm.py`.
+**Still to do:** the clip on the plug and the comb for the wires.
 
 ## Starting sizes
 

@@ -32,6 +32,8 @@ The arm is small, but it is strong enough to pinch hard, and it can't feel when 
 | **STOP in the app, or the space bar** | Every joint halts where it is and keeps holding. Nothing drops. | The arm is heading somewhere it shouldn't, or you just want it to wait. |
 | **The red stop button on the foot** | The servos lose power and the arm goes limp and drops. | Something or someone is caught, the app or the Mac has frozen, anything smells or smokes. |
 
+**After pushing the red button, don't twist it out straight away.** The Pico runs on USB and keeps sending its signals, so the servos would jump back at full speed. First press Relax servos… in the app, then release the button.
+
 The space bar depends on the Mac, the app, the cable and the Pico all working. The red button depends on nothing: it cuts the servo power itself. That is why it has to be within the adult's reach, and why it is the one to use when someone is caught: a limp arm lets go, a frozen arm keeps squeezing.
 
 Practise both with the small 9g servo, before the big servos arrive.

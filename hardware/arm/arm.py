@@ -82,22 +82,28 @@ CON_WALL, CON_H, COVER_T = 2.4, 34.0, 2.0    # wall thickness, wall height, cove
 PICO_L, PICO_W, PICO_H = 51.0, 21.0, 12.0    # Pico with its pins and the plug on them
 BLOCK_L, BLOCK_W, BLOCK_H = 57.0, 38.0, 27.0  # terminal block, measured. Screws down at its corners: 50 x 32 mm, 3 mm holes
 FUSE_L, FUSE_W = 41.0, 12.0                  # fuse holder, measured
-JACK_L, JACK_W = 34.0, 12.0                  # power socket on its short cable, measured
+JACK_L, JACK_W = 34.0, 13.0                  # power socket on its short cable: round, 13 mm across (measured again)
+TIE_W = 5.5                                  # slots for zip ties up to 4.8 mm wide
 STOP_W = 68.0                                # emergency stop: the bought yellow lid, measured. Its contact block
 STOP_H = CON_H + COVER_T                     # (30 x 30 mm) hangs 24 mm under the lid, into the console
 STOP_LID_H, STOP_HEAD_D, STOP_HEAD_H = 21.0, 40.0, 26.0   # measured: the red head ends 34 mm above the lid
 STOP_SCREWS, STOP_SCREW_D = 50.0, 4.0        # the lid's four screws: 50 x 50 mm
 STOP_X0, STOP_Y0 = CON_X0 + (CON_X1 - CON_X0 - STOP_W) / 2, -FOOT / 2   # at one end: nearest the user, furthest from the moving parts
 BAY_Y = STOP_Y0 + STOP_W                     # the wall between the button's end and the electronics
-JACK_Y = BAY_Y + CON_WALL + 2 + JACK_W / 2   # lanes, side by side from that wall: power socket,
+JACK_Y = BAY_Y + CON_WALL + 1 + JACK_W / 2   # lanes, side by side from that wall: power socket,
 BLOCK_Y = JACK_Y + JACK_W / 2 + 3 + BLOCK_W / 2      # terminal block,
-PICO_Y = BLOCK_Y + BLOCK_W / 2 + 3 + PICO_W / 2      # Pico. The fuse lies across, in front of the block
+PICO_Y = BLOCK_Y + BLOCK_W / 2 + 3 + PICO_W / 2      # Pico. The fuse lies across, in front of the block and the Pico
+FUSE_Y = 24.0 + FUSE_L / 2                   # ... but clear of y = 4..22, where the base servo's cable comes in
+PICO_Z = 9.5                                 # the Pico lies pins up (its pin names are printed on that side); this is how
+                                             # high its board lies above the foot. Under it hang the USB socket and, at the far end, the three debug pins (8.5 mm)
+BLOCK_Z = 2.0                                # the terminal block stands on four low bosses on the foot
+BLOCK_SCREWS = (50.0, 32.0)                  # its corner holes
 CON_POSTS = [(CON_X0 + 7, FOOT / 2 - 6.4), (CON_X1 - 7, FOOT / 2 - 6.4)]     # two posts at the far end
 PED_R = 46.0                                 # round pedestal around the base servo
 RING_IN = 41.0                               # the turret slides on a ring this wide inside
 FLANGE_R, FLANGE_T = 52.0, 4.0               # rim the turret's hooks reach under
-RING_TOP = FOOT_T + HORN_TOP                 # 55: top of the slide ring = top of the base horn
-TURRET_R, TURRET_T = 60.0, 6.0
+RING_TOP = FOOT_T + HORN_TOP - HORN_T        # 51: top of the slide ring = underside of the base horn's arm
+TURRET_R, TURRET_T = 60.0, 10.0              # thick enough that the horn lies in a groove in its flat underside
 BASE_HORN_TURN = 90                          # degrees: which way the base servo's horn points when the arm faces forward
 PLINTH = 4.0                                 # lifts the shoulder so the arm clears the turret disc
 SHOULDER_Z = RING_TOP + TURRET_T + PLINTH + HALF     # 79: height of the shoulder shaft
@@ -237,6 +243,12 @@ def base():
             b = b.cut(cyl(x, sy * y, -1, FOOT_T + 1, 4.5))
     for x, y in console_screws():                                                 # M3 screws come up into the console's posts
         b = b.cut(cyl(x, y, -1, FOOT_T + 1, M3_CLEAR)).cut(cyl(x, y, -1, 3, 6.5))
+    for y in jack_tie_y():                                                        # a zip tie holds the power socket down:
+        b = b.cut(box(JACK_TIE_X - TIE_W / 2, JACK_TIE_X + TIE_W / 2, y - 1, y + 1, -1, FOOT_T + 1))   # two slots ...
+    b = b.cut(box(JACK_TIE_X - TIE_W / 2, JACK_TIE_X + TIE_W / 2, jack_tie_y()[0] - 1, jack_tie_y()[1] + 1, -1, 1.6))   # ... and a groove underneath
+    for x, y in block_screws():                                                   # the terminal block: an M3 screw comes up
+        b = b.union(cyl(x, y, FOOT_T, FOOT_T + BLOCK_Z, 7))                       # through a low boss, with a nut on top
+        b = b.cut(cyl(x, y, -1, FOOT_T + BLOCK_Z + 1, M3_CLEAR)).cut(cyl(x, y, -1, 3, 6.5))
     seat = FOOT_T + EAR_Z
     b = b.union(cyl(0, 0, FOOT_T, seat, 2 * PED_R)).union(ring(seat, RING_TOP, 2 * PED_R, 2 * RING_IN))
     under = RING_TOP - FLANGE_T
@@ -256,6 +268,19 @@ def stop_posts():
     return [(cx + sx * STOP_SCREWS / 2, cy + sy * STOP_SCREWS / 2) for sx in (-1, 1) for sy in (-1, 1)]
 
 
+JACK_TIE_X = CON_X0 + JACK_L / 2              # the tie goes round the middle of the socket
+PICO_TIE_X = CON_X0 + CON_WALL + 0.5 + PICO_L - 9    # and one round the Pico's far end, away from the five wires
+
+
+def jack_tie_y():
+    return JACK_Y - JACK_W / 2 - 1.5, JACK_Y + JACK_W / 2 + 1.5
+
+
+def block_screws():
+    cx, cy = CON_X0 + CON_WALL + 0.5 + BLOCK_L / 2, BLOCK_Y
+    return [(cx + sx * BLOCK_SCREWS[0] / 2, cy + sy * BLOCK_SCREWS[1] / 2) for sx in (-1, 1) for sy in (-1, 1)]
+
+
 def console_screws():
     """Where the foot's four screws come up into the console: two of the button's posts, and the two far posts."""
     sp = stop_posts()
@@ -269,19 +294,50 @@ def console():
     c = box(CON_X0, CON_X1, -FOOT / 2, FOOT / 2, z0, z1).edges("|Z").fillet(8)
     c = c.cut(box(CON_X0 + w, CON_X1 - w, -FOOT / 2 + w, BAY_Y, z0 - 1, z1 + 1).edges("|Z").fillet(5))            # the button's end
     c = c.cut(box(CON_X0 + w, CON_X1 - w, BAY_Y + w, FOOT / 2 - w, z0 - 1, z1 + 1).edges("|Z").fillet(2))          # the electronics
-    for x, y in stop_posts():                                                     # a post under each of the lid's screws
-        c = c.union(cyl(x, y, z0, z1, 10)).cut(cyl(x, y, z1 - 14, z1 + 1, STOP_SCREW_D - 0.8))
-    for x, y in CON_POSTS:                                                        # two posts for the cover's other end
-        c = c.union(cyl(x, y, z0, z1, 8)).cut(cyl(x, y, z1 - 12, z1 + 1, 2.6))
+    mid_x = (CON_X0 + CON_X1) / 2
+    for x, y in stop_posts():                                                     # a post under each of the lid's screws,
+        wall = CON_X0 + w / 2 if x < mid_x else CON_X1 - w / 2                    # joined to the nearest wall by a web
+        c = c.union(cyl(x, y, z0, z1, 10)).union(box(min(x, wall), max(x, wall), y - 1.5, y + 1.5, z0, z1))
+        c = c.cut(cyl(x, y, z1 - 14, z1 + 1, STOP_SCREW_D - 0.8))
+    for x, y in CON_POSTS:                                                        # two posts for the cover's other end,
+        c = c.union(cyl(x, y, z0, z1, 8)).union(box(x - 4, x + 4, y, FOOT / 2 - w / 2, z0, z1))   # grown into the end wall
+        c = c.cut(cyl(x, y, z1 - 12, z1 + 1, 2.6))
     for x, y in console_screws():
         c = c.cut(cyl(x, y, z0 - 1, z0 + 10, 2.6))                                # the foot's screws bite in here
     back = CON_X0 + w
-    for y in (JACK_Y + JACK_W / 2 + 1.5, BLOCK_Y + BLOCK_W / 2 + 1.5):            # low ribs keep each part in its lane
-        c = c.union(box(back, back + BLOCK_L, y - 0.8, y + 0.8, z0, z0 + 6))
+    y = JACK_Y + JACK_W / 2 + 1.5                                                 # a low rib between socket and block
+    c = c.union(box(back, back + BLOCK_L, y - 0.8, y + 0.8, z0, z0 + 6))
+    # the power socket pokes into a round hole in the back wall, its mouth level with the outside. A fork behind it
+    # takes the push of the plug, and a zip tie through the foot holds it down and against the pull
+    jx = CON_X0 + 0.2 + JACK_L + 0.5
+    c = c.union(box(jx, jx + 3, BAY_Y + w / 2, y, z0, z0 + JACK_W))
+    c = c.cut(box(jx - 1, jx + 4, JACK_Y - 4, JACK_Y + 4, z0 + 2, z0 + JACK_W + 1))                 # its two wires leave through the fork
+    c = c.cut(cq.Workplane("YZ").circle(JACK_W / 2 + 0.4).extrude(w + 2).translate((CON_X0 - 1, JACK_Y, z0 + JACK_W / 2)))
+    t0, t1 = JACK_TIE_X - TIE_W / 2 - 0.5, JACK_TIE_X + TIE_W / 2 + 0.5
+    c = c.cut(box(t0, t1, BAY_Y - 1, BAY_Y + w + 1.2, z0 - 1, z0 + 9))            # the tie comes up through the dividing wall ...
+    c = c.cut(box(t0, t1, y - 1, y + 1, z0 - 1, z0 + 7))                          # ... and through a gap in the rib
+    # the Pico's cradle: it lies pins up on two ledges, between two lips, its USB socket at the back wall
+    xe = back + 0.5 + PICO_L + 0.3
+    for sy in (-1, 1):
+        y_in, y_mid, y_out = (PICO_Y + sy * d for d in (9.0, PICO_W / 2 + 0.2, PICO_W / 2 + 1.8))
+        c = c.union(box(back, xe + 1.5, min(y_in, y_mid), max(y_in, y_mid), z0, z0 + PICO_Z))
+        c = c.union(box(back, xe + 1.5, min(y_mid, y_out), max(y_mid, y_out), z0, z0 + PICO_Z + 2.5))
+    t0, t1 = PICO_TIE_X - TIE_W / 2, PICO_TIE_X + TIE_W / 2                       # a zip tie over the Pico: it runs under
+    for sy in (-1, 1):                                                            # both rails and up through a gap in each lip
+        y_a, y_b = sorted((PICO_Y + sy * 8.9, PICO_Y + sy * (PICO_W / 2 + 1.9)))
+        c = c.cut(box(t0, t1, y_a, y_b, z0 - 1, z0 + 2))
+        y_a, y_b = sorted((PICO_Y + sy * (PICO_W / 2 + 0.2), PICO_Y + sy * (PICO_W / 2 + 1.9)))
+        c = c.cut(box(t0, t1, y_a, y_b, z0 - 1, z0 + PICO_Z + 3))
+    c = c.union(box(xe, xe + 1.5, PICO_Y - 9.5, PICO_Y + 9.5, z0, z0 + PICO_Z))  # end stop ...
+    hook = cq.Workplane("XZ").polyline([(xe, z0), (xe + 1.5, z0), (xe + 1.5, z0 + PICO_Z + 3), (xe - 0.6, z0 + PICO_Z + 3),
+                                        (xe - 0.6, z0 + PICO_Z + 2), (xe, z0 + PICO_Z + 1.3)]).close().extrude(-12)
+    c = c.union(hook.translate((0, PICO_Y - 6, 0)))                               # ... with a hook over the board's end
+    # the fuse holder lies in a pocket against the front wall
     fx = CON_X1 - w - FUSE_W - 1
-    c = c.union(box(fx - 1.6, fx, BLOCK_Y - FUSE_L / 2, BLOCK_Y + FUSE_L / 2, z0, z0 + 6))
-    c = c.cut(box(CON_X0 - 1, back + 1, PICO_Y - 7, PICO_Y + 7, z0 + 4, z0 + 15))                   # USB cable, at the back
-    c = c.cut(box(CON_X0 - 1, back + 1, JACK_Y - 6.5, JACK_Y + 6.5, z0, z0 + 13))                   # power plug, at the back
+    c = c.union(box(fx - 1.6, fx, FUSE_Y - FUSE_L / 2 - 2.1, FUSE_Y + FUSE_L / 2 + 2.1, z0, z0 + 8))
+    c = c.union(box(fx - 1.6, CON_X1 - w / 2, FUSE_Y + FUSE_L / 2 + 0.5, FUSE_Y + FUSE_L / 2 + 2.1, z0, z0 + 6))   # ties that rib to the wall
+    c = c.union(box(fx - 1.6, fx + 3, FUSE_Y - FUSE_L / 2 - 2.1, FUSE_Y - FUSE_L / 2 - 0.5, z0, z0 + 8))
+    c = c.cut(box(CON_X0 - 1, back + 1, PICO_Y - 6.5, PICO_Y + 6.5, z0, z0 + PICO_Z + 4))           # USB plug, at the back
     c = c.cut(box(CON_X1 - w - 1, CON_X1 + 1, BLOCK_Y - 14, BLOCK_Y + 14, z1 - 12, z1 + 1))         # servo cables, towards the arm
     c = c.cut(box(CON_X1 - w - 1, CON_X1 + 1, 4, 22, z0, z0 + 9))                                   # the base servo's cable, low down
     mid = (CON_X0 + CON_X1) / 2
@@ -304,22 +360,27 @@ def console_cover():
 
 def pico_space():
     x0 = CON_X0 + CON_WALL + 0.5                 # the Pico lies along x, USB socket at the back wall
-    return box(x0, x0 + PICO_L, PICO_Y - PICO_W / 2, PICO_Y + PICO_W / 2, FOOT_T + 3, FOOT_T + 3 + PICO_H)
+    z = FOOT_T + PICO_Z                          # pins up: the board, the parts hanging under it, the pins above it
+    p = box(x0, x0 + PICO_L, PICO_Y - PICO_W / 2, PICO_Y + PICO_W / 2, z, z + 1)
+    for sy in (-1, 1):
+        p = p.union(box(x0, x0 + PICO_L, PICO_Y + sy * 9 - 1.5, PICO_Y + sy * 9 + 1.5, z + 1, z + PICO_H - 3))
+    p = p.union(box(x0, x0 + PICO_L, PICO_Y - 8, PICO_Y + 8, z - 3, z))
+    return p.union(box(x0 + PICO_L - 4, x0 + PICO_L, PICO_Y - 4.5, PICO_Y + 4.5, z - 8.5, z))     # the three debug pins
 
 
 def block_space():
     x0 = CON_X0 + CON_WALL + 0.5
-    return box(x0, x0 + BLOCK_L, BLOCK_Y - BLOCK_W / 2, BLOCK_Y + BLOCK_W / 2, FOOT_T, FOOT_T + BLOCK_H)
+    return box(x0, x0 + BLOCK_L, BLOCK_Y - BLOCK_W / 2, BLOCK_Y + BLOCK_W / 2, FOOT_T + BLOCK_Z, FOOT_T + BLOCK_Z + BLOCK_H)
 
 
 def jack_space():
     x0 = CON_X0 + CON_WALL + 0.5
-    return box(x0, x0 + JACK_L, JACK_Y - JACK_W / 2, JACK_Y + JACK_W / 2, FOOT_T, FOOT_T + JACK_W)
+    return cq.Workplane("YZ").circle(JACK_W / 2).extrude(JACK_L).translate((CON_X0 + 0.2, JACK_Y, FOOT_T + JACK_W / 2))
 
 
 def fuse_space():
     x1 = CON_X1 - CON_WALL - 0.5
-    return box(x1 - FUSE_W, x1, BLOCK_Y - FUSE_L / 2, BLOCK_Y + FUSE_L / 2, FOOT_T, FOOT_T + FUSE_W)
+    return box(x1 - FUSE_W, x1, FUSE_Y - FUSE_L / 2, FUSE_Y + FUSE_L / 2, FOOT_T, FOOT_T + FUSE_W)
 
 
 def stop_lid():
@@ -338,7 +399,11 @@ def turret():
     t = t.union(box(HOLD_REAR, HOLD_FRONT, B0 + 9 + Y_SHIFT, EAR_Z + Y_SHIFT, z1, z1 + PLINTH + 1).edges("|Z").fillet(4))
     t = t.union(on_arm(holder(), 0, SHOULDER_Z))
     lift, turn = (0, 0, FOOT_T), ((0, 0, 0), (0, 0, 1), BASE_HORN_TURN)           # the base horn points sideways,
-    t = t.union(horn_key().translate(lift).rotate(*turn))                         # out from under the shoulder holder
+    groove = box(0, HORN_LEN - HORN_W / 2, -HORN_W / 2 - KEY_FIT, HORN_W / 2 + KEY_FIT, HORN_TOP - HORN_T - 1, HORN_TOP + 0.2)
+    groove = groove.union(cyl(HORN_LEN - HORN_W / 2, 0, HORN_TOP - HORN_T - 1, HORN_TOP + 0.2, HORN_W + 2 * KEY_FIT))
+    groove = groove.union(cyl(0, 0, HORN_TOP - HORN_T - 1, HORN_TOP + 0.2, HORN_END_D + 1))
+    t = t.cut(groove.translate(lift).rotate(*turn))                               # out from under the shoulder holder. It lies in
+                                                                                  # a groove, so the underside prints flat on the bed
     t = t.cut(horn_slot(0, HORN_TOP + TURRET_T + 1, M3_CLEAR).translate(lift).rotate(*turn))
     t = t.cut(horn_slot(HORN_TOP + TURRET_T - 3, HORN_TOP + TURRET_T + 1, 6.5).translate(lift).rotate(*turn))   # the screw head sinks in
     for a in range(0, 360, 60):

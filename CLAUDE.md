@@ -12,6 +12,7 @@ Desk robot arm: 4 joints, 25 cm reach, 100 g lift, 4 × Miuzei MS24 servos (20 k
 - The Pico sends no pulses after power-up, the app asks before powering the servos, STOP (space bar) freezes the arm in place, and speed is capped at 60°/s in both the app and the Pico. Keep all four.
 - Calibration (trim, direction, scale, limits per joint) lives on the Pico in `cal.json` and is set from the app's Calibrate page. While the servos have power the Pico refuses a direction change and big trim or scale steps: keep that too.
 - `hardware/arm/arm.py` uses sizes measured with a ruler on 2026-12-22 (`docs/design.md`, Measured sizes). Print one test holder and try a servo in it before printing the rest.
+- Print files: `hardware/arm/plates.py` writes the 3MF plates to `hardware/arm/print/` (run it after changing the model). Every printed part must be one solid piece and sit on the bed without the slicer inventing supports; check both before handing over a plate.
 - The horn is the metal clamping arm that came with each servo. Printed rails hug it and one M3 screw (6 or 8 mm) holds the plate on; its two threaded holes are too close for two screw heads.
 
 ## Website

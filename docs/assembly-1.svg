@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 1056" width="816" height="1056" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13">
+<rect width="816" height="1056" fill="white"/>
+<text x="40" y="46" text-anchor="start" font-size="24" fill="#1f2328" font-weight="700">Assembly sheet 1: which way the horns point</text>
+<text x="40" y="68" text-anchor="start" font-size="13" fill="#555b66" font-weight="400">The horn is the metal arm on the servo's shaft. It must point the right way when the joint is at its middle.</text>
+<rect x="40" y="84" width="736" height="118" rx="8" fill="#fff8e1" stroke="#e0b84a" stroke-width="1.5"/>
+<text x="54" y="104" text-anchor="start" font-size="13" fill="#1f2328" font-weight="700">Putting a horn on, every time</text>
+<text x="54" y="123" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">1.  Send the servo to its MIDDLE: power it with the app in the pose called Middle. After that, don't turn the shaft by hand.</text>
+<text x="54" y="140" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">2.  Take out the black screw in the middle of the horn, loosen the clamp screw in the side of its round end, and pull the horn off.</text>
+<text x="54" y="157" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">3.  Push it back on, pointing as in the picture for that joint. It only fits every 14°, so take the nearest tooth.</text>
+<text x="54" y="174" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">4.  Tighten the clamp screw, then the black screw. Up to 7° off is normal: the app's Calibrate page fixes the rest (trim).</text>
+<text x="54" y="194" text-anchor="start" font-size="12" fill="#c2261c" font-weight="400">An adult checks: the arm is clear and the stop button is in reach before any servo gets power.</text>
+<rect x="40" y="218" width="360" height="318" rx="8" fill="white" stroke="#b9bec7" stroke-width="1.5"/>
+<rect x="40" y="218" width="360" height="30" rx="8" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<rect x="40" y="234" width="360" height="14" rx="0" fill="#2a2c31" stroke="#2a2c31" stroke-width="0"/>
+<text x="54" y="238" text-anchor="start" font-size="14" fill="white" font-weight="700">1. Base</text>
+<text x="386" y="238" text-anchor="end" font-size="12" fill="white" font-weight="400">seen from ABOVE</text>
+<g transform="translate(245,340) rotate(-270)">
+<path d="M-30.0,0 q-22,0 -26,16 t-26,14" fill="none" stroke="#3a3f47" stroke-width="5" stroke-linecap="round"/>
+<rect x="-52.5" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="90.0" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="-30.0" y="-30.75" width="120.0" height="61.5" rx="4" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+</g>
+<g transform="translate(245,340) rotate(-180)">
+<rect x="0" y="-12.0" width="70.5" height="24.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="70.5" cy="0" r="12.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<rect x="1" y="-11.0" width="70.5" height="22.0" fill="#cfd3d9"/>
+<circle cx="0" cy="0" r="22.5" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="0" cy="0" r="9.600000000000001" fill="#8f949c" stroke="#3a3f47" stroke-width="1.5"/>
+<circle cx="60.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+<circle cx="72.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+</g>
+<line x1="358" y1="368" x2="358" y2="288" stroke="#555b66" stroke-width="2"/>
+<path d="M358.0,288.0 L353.7,298.1 L362.3,298.1 z" fill="#555b66"/>
+<text x="358" y="278" text-anchor="middle" font-size="12" fill="#555b66" font-weight="400">front</text>
+<text x="358" y="384" text-anchor="middle" font-size="12" fill="#555b66" font-weight="400">of the arm</text>
+<line x1="205" y1="306" x2="149" y2="306" stroke="#c2261c" stroke-width="2.5"/>
+<path d="M149.0,306.0 L159.1,310.3 L159.1,301.7 z" fill="#c2261c"/>
+<text x="177" y="298" text-anchor="middle" font-size="12" fill="#c2261c" font-weight="700">horn</text>
+<text x="245" y="476" text-anchor="middle" font-size="11.5" fill="#555b66" font-weight="400">console and stop button are at this end (the back)</text>
+<text x="54" y="498" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">The horn points to the arm's LEFT, square to the body.</text>
+<text x="54" y="515" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">The body lies towards the back, the cable end to the front.</text>
+<rect x="416" y="218" width="360" height="318" rx="8" fill="white" stroke="#b9bec7" stroke-width="1.5"/>
+<rect x="416" y="218" width="360" height="30" rx="8" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<rect x="416" y="234" width="360" height="14" rx="0" fill="#2a2c31" stroke="#2a2c31" stroke-width="0"/>
+<text x="430" y="238" text-anchor="start" font-size="14" fill="white" font-weight="700">2. Shoulder</text>
+<text x="762" y="238" text-anchor="end" font-size="12" fill="white" font-weight="400">seen from the arm's LEFT side</text>
+<g transform="translate(566,408) rotate(0)">
+<path d="M-30.0,0 q-22,0 -26,16 t-26,14" fill="none" stroke="#3a3f47" stroke-width="5" stroke-linecap="round"/>
+<rect x="-52.5" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="90.0" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="-30.0" y="-30.75" width="120.0" height="61.5" rx="4" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+</g>
+<g transform="translate(566,408) rotate(-90)">
+<rect x="0" y="-12.0" width="70.5" height="24.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="70.5" cy="0" r="12.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<rect x="1" y="-11.0" width="70.5" height="22.0" fill="#cfd3d9"/>
+<circle cx="0" cy="0" r="22.5" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="0" cy="0" r="9.600000000000001" fill="#8f949c" stroke="#3a3f47" stroke-width="1.5"/>
+<circle cx="60.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+<circle cx="72.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+</g>
+<line x1="600" y1="368" x2="600" y2="312" stroke="#c2261c" stroke-width="2.5"/>
+<path d="M600.0,312.0 L595.7,322.1 L604.3,322.1 z" fill="#c2261c"/>
+<text x="608" y="338" text-anchor="start" font-size="12" fill="#c2261c" font-weight="700">horn: straight UP</text>
+<line x1="486" y1="280" x2="440" y2="280" stroke="#555b66" stroke-width="2"/>
+<path d="M440.0,280.0 L450.1,284.3 L450.1,275.7 z" fill="#555b66"/>
+<text x="492" y="284" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">front of the arm</text>
+<text x="760" y="284" text-anchor="end" font-size="12" fill="#555b66" font-weight="400">back</text>
+<text x="430" y="498" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">The servo lies on its side, body towards the back.</text>
+<text x="430" y="515" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">The horn points straight up, square to the body.</text>
+<rect x="40" y="552" width="360" height="318" rx="8" fill="white" stroke="#b9bec7" stroke-width="1.5"/>
+<rect x="40" y="552" width="360" height="30" rx="8" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<rect x="40" y="568" width="360" height="14" rx="0" fill="#2a2c31" stroke="#2a2c31" stroke-width="0"/>
+<text x="54" y="572" text-anchor="start" font-size="14" fill="white" font-weight="700">3. Elbow   4. Wrist</text>
+<text x="386" y="572" text-anchor="end" font-size="12" fill="white" font-weight="400">both the same</text>
+<g transform="translate(160,692) rotate(-270)">
+<path d="M-30.0,0 q-22,0 -26,16 t-26,14" fill="none" stroke="#3a3f47" stroke-width="5" stroke-linecap="round"/>
+<rect x="-52.5" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="90.0" y="-30.75" width="22.5" height="61.5" rx="2" fill="#dfe2e6" stroke="#3a3f47" stroke-width="1.5"/>
+<rect x="-30.0" y="-30.75" width="120.0" height="61.5" rx="4" fill="#eceef1" stroke="#3a3f47" stroke-width="2"/>
+</g>
+<g transform="translate(160,692) rotate(-90)">
+<rect x="0" y="-12.0" width="70.5" height="24.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="70.5" cy="0" r="12.0" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<rect x="1" y="-11.0" width="70.5" height="22.0" fill="#cfd3d9"/>
+<circle cx="0" cy="0" r="22.5" fill="#cfd3d9" stroke="#3a3f47" stroke-width="2"/>
+<circle cx="0" cy="0" r="9.600000000000001" fill="#8f949c" stroke="#3a3f47" stroke-width="1.5"/>
+<circle cx="60.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+<circle cx="72.0" cy="0" r="4.5" fill="white" stroke="#3a3f47" stroke-width="1.2"/>
+</g>
+<line x1="194" y1="662" x2="194" y2="606" stroke="#c2261c" stroke-width="2.5"/>
+<path d="M194.0,606.0 L189.7,616.1 L198.3,616.1 z" fill="#c2261c"/>
+<text x="202" y="632" text-anchor="start" font-size="12" fill="#c2261c" font-weight="700">horn: straight ON</text>
+<text x="202" y="648" text-anchor="start" font-size="12" fill="#c2261c" font-weight="400">towards the hand</text>
+<text x="206" y="762" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">the servo's body points</text>
+<text x="206" y="778" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">back towards the shoulder</text>
+<text x="54" y="832" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">The horn points away from the body, in line with it,</text>
+<text x="54" y="849" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">out past the end where the cable leaves.</text>
+<rect x="416" y="552" width="360" height="318" rx="8" fill="white" stroke="#b9bec7" stroke-width="1.5"/>
+<rect x="416" y="552" width="360" height="30" rx="8" fill="#2a2c31" stroke="#2a2c31" stroke-width="1"/>
+<rect x="416" y="568" width="360" height="14" rx="0" fill="#2a2c31" stroke="#2a2c31" stroke-width="0"/>
+<text x="430" y="572" text-anchor="start" font-size="14" fill="white" font-weight="700">The whole arm at Middle</text>
+<text x="762" y="572" text-anchor="end" font-size="12" fill="white" font-weight="400">seen from the arm's LEFT side</text>
+<rect x="546" y="830" width="170" height="14" rx="3" fill="#3c3e44"/>
+<rect x="658" y="808" width="58" height="22" rx="3" fill="#3c3e44"/>
+<circle cx="698" cy="800" r="9" fill="#d7231e"/>
+<rect x="582" y="806" width="48" height="24" rx="4" fill="#cd2d28"/>
+<rect x="597" y="745.6" width="18" height="74.4" rx="5" fill="#f0aa1e" opacity="0.9"/>
+<rect x="597" y="683.6" width="18" height="62.0" rx="5" fill="#2878c8" opacity="0.9"/>
+<rect x="597" y="657.0" width="18" height="26.6" rx="5" fill="#3ca05a" opacity="0.9"/>
+<circle cx="606" cy="820" r="6.5" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="622" y1="816" x2="622" y2="786" stroke="#c2261c" stroke-width="2"/>
+<path d="M622.0,786.0 L617.7,796.1 L626.3,796.1 z" fill="#c2261c"/>
+<text x="572" y="824" text-anchor="end" font-size="12" fill="#555b66" font-weight="400">shoulder</text>
+<circle cx="606" cy="745.6" r="6.5" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="622" y1="741.6" x2="622" y2="711.6" stroke="#c2261c" stroke-width="2"/>
+<path d="M622.0,711.6 L617.7,721.7 L626.3,721.7 z" fill="#c2261c"/>
+<text x="572" y="749.6" text-anchor="end" font-size="12" fill="#555b66" font-weight="400">elbow</text>
+<circle cx="606" cy="683.6" r="6.5" fill="white" stroke="#3a3f47" stroke-width="2"/>
+<line x1="622" y1="679.6" x2="622" y2="649.6" stroke="#c2261c" stroke-width="2"/>
+<path d="M622.0,649.6 L617.7,659.7 L626.3,659.7 z" fill="#c2261c"/>
+<text x="572" y="687.6" text-anchor="end" font-size="12" fill="#555b66" font-weight="400">wrist</text>
+<text x="632" y="729.6" text-anchor="start" font-size="12" fill="#c2261c" font-weight="700">every horn</text>
+<text x="632" y="745.6" text-anchor="start" font-size="12" fill="#c2261c" font-weight="700">points up</text>
+<line x1="486" y1="614" x2="440" y2="614" stroke="#555b66" stroke-width="2"/>
+<path d="M440.0,614.0 L450.1,618.3 L450.1,609.7 z" fill="#555b66"/>
+<text x="492" y="618" text-anchor="start" font-size="12" fill="#555b66" font-weight="400">front</text>
+<text x="596.0" y="858" text-anchor="middle" font-size="12" fill="#1f2328" font-weight="400">Middle = the arm stands straight up, facing forward.</text>
+<text x="40" y="890" text-anchor="start" font-size="15" fill="#1f2328" font-weight="700">Then the printed part goes on</text>
+<text x="40" y="912" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">•  Two printed rails under the plate hug the horn from both sides. Slide the plate on so the horn sits between them.</text>
+<text x="40" y="930" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">•  ONE M3 screw, 6 or 8 mm long, goes through the slot into one of the horn's two threaded holes. Snug, not hard.</text>
+<text x="40" y="948" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">•  On the base the screw goes in from above, through the red turret, and its head sinks into the turret.</text>
+<text x="40" y="966" text-anchor="start" font-size="12.5" fill="#1f2328" font-weight="400">•  Not sure the servo is still at its middle? Take the horn off, power the servo to Middle again, and put it back.</text>
+<text x="40" y="1024" text-anchor="start" font-size="11" fill="#555b66" font-weight="400">The directions come from the 3D model (hardware/arm/arm.py). Nothing was printed when this sheet was made: check the first joint against the model.</text>
+</svg>

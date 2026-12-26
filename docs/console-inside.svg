@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 638" width="1040" height="638" font-family="Helvetica,Arial" font-size="15">
+<rect width="1040" height="638" fill="white"/>
+<rect x="40.0" y="90.0" width="960.0" height="468.0" fill="#d9d9d9" stroke="#333" stroke-width="1.5"/>
+<rect x="54.4" y="104.4" width="393.6" height="439.2" fill="white" stroke="#333" stroke-width="1.5"/>
+<rect x="462.4" y="104.4" width="523.2" height="439.2" fill="white" stroke="#333" stroke-width="1.5"/>
+<circle cx="94.0" cy="474.0" r="30" fill="#d9d9d9" stroke="#333"/>
+<circle cx="394.0" cy="474.0" r="30" fill="#d9d9d9" stroke="#333"/>
+<circle cx="94.0" cy="174.0" r="30" fill="#d9d9d9" stroke="#333"/>
+<circle cx="394.0" cy="174.0" r="30" fill="#d9d9d9" stroke="#333"/>
+<circle cx="961.5999999999999" cy="516.0" r="24" fill="#d9d9d9" stroke="#333"/>
+<circle cx="961.5999999999999" cy="132.0" r="24" fill="#d9d9d9" stroke="#333"/>
+<rect x="154.0" y="234.0" width="180.0" height="180.0" fill="#f6d94a" stroke="#333" stroke-width="1.5"/>
+<text x="244.0" y="324.0" text-anchor="middle" font-weight="bold">Stop button</text>
+<text x="244.0" y="342.0" text-anchor="middle" font-size="12">contact block</text>
+<rect x="468.4" y="354.0" width="78.0" height="204.0" fill="#bfe3c0" stroke="#333" stroke-width="1.5"/>
+<text transform="translate(512.4000000000001,402.0) rotate(-90)" text-anchor="middle" font-weight="bold">Socket</text>
+<rect x="564.4" y="198.6" width="228.0" height="342.0" fill="#bfe3c0" stroke="#333" stroke-width="1.5"/>
+<text x="678.4" y="369.6" text-anchor="middle" font-weight="bold">Terminal block</text>
+<text x="678.4" y="387.6" text-anchor="middle" font-size="12">4 screws into the foot</text>
+<circle cx="582.4000000000001" cy="519.5999999999999" r="10.2" fill="#555"/>
+<circle cx="774.4000000000001" cy="519.5999999999999" r="10.2" fill="#555"/>
+<circle cx="582.4000000000001" cy="219.59999999999997" r="10.2" fill="#555"/>
+<circle cx="774.4000000000001" cy="219.59999999999997" r="10.2" fill="#555"/>
+<rect x="810.4" y="234.6" width="126.0" height="306.0" fill="#bfe3c0" stroke="#333" stroke-width="1.5"/>
+<text x="873.4" y="387.6" text-anchor="middle" font-weight="bold">Pico</text>
+<text x="873.4" y="405.6" text-anchor="middle" font-size="12">pins up</text>
+<rect x="664.0" y="107.4" width="246.0" height="72.0" fill="#f2b8b8" stroke="#333" stroke-width="1.5"/>
+<text x="787.0" y="148.4" text-anchor="middle" font-weight="bold">Fuse</text>
+<rect x="799.6" y="223.8" width="9.6" height="319.8" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="937.6" y="223.8" width="9.6" height="319.8" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="837.4" y="223.8" width="72.0" height="9.0" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="462.4" y="331.8" width="21.0" height="18.0" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="531.4" y="331.8" width="24.0" height="18.0" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="651.4" y="182.4" width="271.2" height="9.6" fill="#888" stroke="#333" stroke-width="0.8"/>
+<rect x="453.4" y="444.0" width="108.0" height="24.0" fill="#1f6fd6" stroke="none" stroke-width="0"/>
+<rect x="799.0" y="276.6" width="148.8" height="24.0" fill="#1f6fd6" stroke="none" stroke-width="0"/>
+<line x1="507.40000000000003" y1="566.0" x2="507.40000000000003" y2="596.0" stroke="#c0392b" stroke-width="3"/>
+<path d="M500.40000000000003,578.0 L507.40000000000003,564.0 L514.4000000000001,578.0 Z" fill="#c0392b"/>
+<text x="507.40000000000003" y="614.0" text-anchor="middle" fill="#c0392b">power plug</text>
+<line x1="873.4000000000001" y1="566.0" x2="873.4000000000001" y2="596.0" stroke="#c0392b" stroke-width="3"/>
+<path d="M866.4000000000001,578.0 L873.4000000000001,564.0 L880.4000000000001,578.0 Z" fill="#c0392b"/>
+<text x="873.4000000000001" y="614.0" text-anchor="middle" fill="#c0392b">USB cable</text>
+<line x1="598" y1="82.0" x2="598" y2="52.0" stroke="#c0392b" stroke-width="3"/>
+<path d="M591,70.0 L598,84.0 L605,70.0 Z" fill="#c0392b"/>
+<text x="598" y="40.0" text-anchor="middle" fill="#c0392b">base servo cable (low)</text>
+<text x="858.4000000000001" y="60.0" text-anchor="middle" fill="#c0392b">other servo cables (over the top edge)</text>
+<text x="40" y="24" font-size="17" font-weight="bold">Inside the console, seen from above (cover off)</text>
+<text x="1000" y="24" text-anchor="end" font-size="13">the arm is this way ↑    grey = printed, green and red = bought, <tspan fill="#1f6fd6" font-weight="bold">blue = zip tie</tspan></text>
+</svg>

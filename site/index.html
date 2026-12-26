@@ -29,7 +29,7 @@
     <li><b>Move one small servo</b> [now]: the app and the Pico program are tested against a pretend Pico. Next we try them on the real Pico with a tiny servo.</li>
     <li><b>Measure the real parts</b> <span class="ok">[done]</span>: the true sizes are in the 3D design now.</li>
     <li><b>Test a real servo</b> <span class="ok">[done]</span>: the first big servo turns, driven by the Pico.</li>
-    <li><b>Print a test holder</b> [next]: one printed holder, to see if a servo fits before printing the rest.</li>
+    <li><b>Print a test plate</b> [next]: the print files are ready. Three small test pieces go first, to see if a servo and its horn fit before we print the big parts.</li>
     <li><b>Print the base and shoulder</b>: test with a stick and a 100 g weight. Nothing else is printed until this works.</li>
     <li><b>Print the elbow, wrist and end plate</b>: and set safe limits so the arm can't hit itself or the table.</li>
     <li><b>Drive it with an Xbox controller</b>: later a gripper, and maybe a ride on <a href="https://blazf.github.io/mars-rover/">our rover</a>.</li>
@@ -135,6 +135,14 @@
     <p>We wired the electronics on the desk: power socket, red 10 A fuse, stop button, terminal block, two capacitors and the first servo. Then the arm program went onto the Pico, in place of an old program from the rover.</p>
     <p>First we only talked to the Pico, with the servos off. Then, with the servo taped down and the horn clear, it turned 20° one way, back, 20° the other way and back, slowly.</p>
     <div class="lesson"><b>What we learned:</b> at first the Mac could not see the Pico at all. Plugging it in again a different way fixed it. Many USB cables only charge and carry no data, so that is the first thing to check. Also: the terminal block's screws take turns, plus, minus, plus, minus, and not one row of each as we had drawn it.</div>
+  </article>
+
+  <article class="entry">
+    <time>2026-12-26</time>
+    <h3>Two servos dance, and the print files are ready</h3>
+    <p>The shoulder servo joined the base servo, and both moved together. We pushed the red stop button in the middle of a move: the servos went limp at once. Then both swung all the way, 90° each way, without buzzing.</p>
+    <p>After that we got the base ready for the printer: a test plate, the foot, the turret that turns on it, and the console for the electronics. Inside the console the Pico lies in a cradle, the terminal block screws to the foot, and zip ties hold the Pico and the power socket.</p>
+    <div class="lesson"><b>What we learned:</b> a part can look fine on the screen and still be impossible to print. The turret would have started in mid-air, and the console's screw posts stood loose, not joined to anything. Now every part gets two checks before it goes to the printer: is it one solid piece, and does it sit flat on the bed? Also: after pushing the stop button, switch the servos off before twisting it out again, or they jump.</div>
   </article>
 
   <h2 id="parts">Parts</h2>
